@@ -323,6 +323,15 @@ footer,.foot{color:var(--muted)}
 @media (prefers-reduced-motion: reduce){ .view.active .card{animation:none} }
 @media print{ .hero{box-shadow:none} .card{box-shadow:none} }
 
+
+.namerow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 16px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.namerow label{font-weight:700;color:#fff}
+.namerow input{flex:1 1 200px;min-width:0;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.95);
+  color:#16283c;border-radius:999px;padding:9px 16px;font-weight:600}
+.namerow input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(242,181,68,.3)}
+.controls button:disabled{opacity:.55;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -331,7 +340,8 @@ footer,.foot{color:var(--muted)}
   <div class="wrap">
     <p class="kicker">3-Month Online Training · 12 Weeks · 72 Hours · No Coding Needed</p>
     <h1>AI &amp; Automation Training Portal</h1>
-    <p class="lede">Welcome, Bolajoko. A beginner-friendly course for students, job seekers, creators and small business owners: 3 sessions a week, 2 hours each (30 minutes teaching, 75 minutes practice, 15 minutes review). Build real outputs every week, finish with a capstone project and demo day — and earn your certificate.</p>
+    <p class="lede">Welcome, <span id="welcomeName">Learner</span>. A beginner-friendly course for students, job seekers, creators and small business owners: 3 sessions a week, 2 hours each (30 minutes teaching, 75 minutes practice, 15 minutes review). Build real outputs every week, finish with a capstone project and demo day — and earn your certificate.</p>
+    <div class="namerow" id="nameRow"><label for="learnerName">👤 Your name</label><input type="text" id="learnerName" placeholder="Enter your name" autocomplete="name" maxlength="60"><button type="button" class="btn amber small" id="saveNameBtn">Save name</button><span class="savestatus" id="nameHint">It personalises your portal and your certificate.</span></div>
     <div class="dash" aria-label="Your progress dashboard">
       <div class="ring" role="img" aria-label="Overall course progress">
         <svg width="128" height="128" viewBox="0 0 128 128">
@@ -699,7 +709,7 @@ var PROMPT_LIBRARY=[
  {name:"Iteration: shorten & warm",use:"Week 2 · refining drafts",text:"Improve the draft above: keep every fact exactly as it is, shorten it to under 120 words, and make the tone warmer. Do not add any new claims, numbers or promises. Show me only the revised draft."},
  {name:"Fact-check my draft",use:"Week 3 · before approval",text:"You are my fact-checker. Compare this draft against the source details below. List every claim that is not supported by the source, every promise or commitment it makes, and anything that sounds unlike a real person. Do not rewrite yet — only report. [Paste draft] [Paste source details]"}];
 /* ================= CURRICULUM ALIGNMENT + EXPANSION =================
-   Aligned to Bolajoko's "AI & Automation — 3-Month Training" outline
+   Aligned to the "AI & Automation — 3-Month Training" outline
    (12 weeks · 3 sessions/week · 2 hours/session · 72 hours · no coding)
    and expanded into a fuller course: session breakdowns, weekly outputs
    with quality rubrics, worked examples, stretch tasks, capstone and
@@ -718,7 +728,7 @@ var WEEK_EXTRA={
  sessions:[["AI without the hype","Teach: what AI is/is not; the golden chain Trigger → AI → you approve → action","Practice: list three repetitive tasks from your week; star the frequent, rule-based, low-risk one","Review: explain AI in one sentence, out loud, without jargon"],
  ["Files, accounts & safety","Teach: folder structure, clear filenames, strong passwords, two-step verification, spotting scams","Practice: create your course folders (Lessons, Outputs, Portfolio, Private) and tidy ten files","Review: run the safety checklist on every account you will use"],
  ["Compare two assistants","Teach: how to judge an assistant — accuracy, honesty about gaps, tone, cost, privacy","Practice: give Muse and one other assistant (ChatGPT, Claude or Gemini) the same email to summarise and the same question; score both fairly","Review: choose your main assistant and write why"]],
- example:"Your tutor Muse is part of this course: ask Muse to teach a topic in plain English, fact-check a draft, or plan your next automation — then approve before anything sends. Bolajoko's running project: a new email arrives (trigger), AI summarises and drafts a reply, Bolajoko checks and approves, then it sends. Every automation in this course keeps that approval step — draft → approve → send.",
+ example:"Your tutor Muse is part of this course: ask Muse to teach a topic in plain English, fact-check a draft, or plan your next automation — then approve before anything sends. Your running project: a new email arrives (trigger), AI summarises and drafts a reply, you check and approve, then it sends. Every automation in this course keeps that approval step — draft → approve → send.",
  mistakes:["Believing AI 'knows' things — it predicts plausible text, so it can invent facts","Pasting passwords, bank details or ID numbers into a chat","Collecting ten AI apps instead of learning one assistant deeply"],
  terms:[["Generative AI","AI that creates new content: text, images, audio, video."],["LLM","Large language model — the text brain inside chat assistants."],["Two-step verification","A second proof it is you, beyond your password."]],
  rubric:["Setup sheet lists accounts and folders clearly","Safety rules written in my own words","Both assistants tested on the identical task","Verdict gives a reason, not just a name"],
@@ -863,7 +873,7 @@ var DEMO_RUBRIC=["Problem explained in one minute","Live demo of the working cap
 var PLAN_FIELDS=[["problem","The problem — who struggles, with what, how often?"],["users","Users — who will use it, and who tests it in Week 11?"],["workflow","Workflow sketch — trigger → steps → approval → result"],["tools","Tools — which apps, free or paid, current limits checked?"],["approval","Approval point — what must a human check before it sends/acts?"],["tests","Test plan — practice cases, edge cases, success measures"],["offer","Service offer & pricing — who pays, setup + monthly, what is excluded?"]];
 var SETUP_ITEMS=["Laptop (or a reliable computer you can use for 2-hour sessions)","Email account you control, with two-step verification on","Internet access for sessions, plus a data backup plan","Power backup plan (charged battery, power bank or alternative venue)","Muse ready as your tutor, plus accounts: one other AI assistant to compare, Google Docs/Sheets/Forms, Canva/CapCut","Offline handouts saved: course handbook and your prompt library","A notebook or notes app for session reviews"];
 var TOOLS_LIST=[
- ["⭐ Muse — your tutor & automation partner (start here)","Muse, Meta's personal AI agent","Bolajoko, this is me — your personal tutor for this course. I teach you chapter by chapter in plain English, build your ebooks, workbooks and this portal, draft emails and job/grant applications for your approval, remember where you left off, and help you plan automations with our golden rule: draft → approve → send. Bring me your practice tasks, your drafts to fact-check, and your capstone questions — we learn together, one lesson at a time."],
+ ["⭐ Muse — your tutor & automation partner (start here)","Muse, Meta's personal AI agent","This is me — your personal tutor for this course. I teach you chapter by chapter in plain English, build your ebooks, workbooks and this portal, draft emails and job/grant applications for your approval, remember where you left off, and help you plan automations with our golden rule: draft → approve → send. Bring me your practice tasks, your drafts to fact-check, and your capstone questions — we learn together, one lesson at a time."],
  ["Other AI assistants","ChatGPT · Claude · Gemini","Writing, research, prompting, drafting. Compare them fairly in Week 1 (Muse included), pick the ones that earn their place, start free and check current limits."],
  ["Design & video","Canva · CapCut","Flyers, social posts, captions and 30-second videos. Free plans cover this course."],
  ["Documents & data","Google Docs · Sheets · Forms","Letters, trackers and enquiry forms that automations can connect to."],
@@ -961,7 +971,7 @@ GLOSSARY.push(
  ["Service offer","A clear package: who it helps, what it does, result, price, boundaries."],
  ["Session","One 2-hour study block: 30 min teaching, 75 min practice, 15 min review. Three per week."],
  ["Weekly output","The tangible thing each week produces — counted toward 30% of your grade."],
- ["Muse","Meta's personal AI agent and Bolajoko's tutor for this course: teaches in plain English, builds learning materials, drafts for approval, and helps plan automations — draft → approve → send."]);
+ ["Muse","Meta's personal AI agent and your tutor for this course: teaches in plain English, builds learning materials, drafts for approval, and helps plan automations — draft → approve → send."]);
 FINAL_EXAM.push(
  ["Before publishing a campaign video featuring a customer's face, you must have…",["A filter","Their consent","More captions","AI approval"],1,"Consent and ownership apply even when AI helped make it."],
  ["A tracker's category totals should come from…",["Typed answers","Formulas like SUMIF, verified by hand","AI's mental maths","Guesses"],1,"AI suggests formulas; the sheet calculates; you verify."],
@@ -974,7 +984,7 @@ var STORAGE_KEY="ai-automation-3-month-training-portal:v1";
 function defaultState(){return {completed:{},quiz:{},monthTest:{},checks:{},notes:{},quizDrafts:{},
  sessions:{},rubric:{},setupChecks:{},capstone:{choice:"",working:false,checks:{}},
  capstonePlan:{},demo:{checks:{}},
- final:null,finalAttempts:0,activity:[],name:"Bolajoko",certDate:""}}
+ final:null,finalAttempts:0,activity:[],name:"",certDate:"",voice:true}}
 function normalizeState(s){
  var d=defaultState();if(!s||typeof s!=="object"||Array.isArray(s))return d;
  ["completed","quiz","monthTest","checks","notes","quizDrafts","sessions","rubric","setupChecks","capstonePlan"].forEach(function(k){
@@ -987,7 +997,8 @@ function normalizeState(s){
  if(typeof s.final==="number"&&isFinite(s.final))d.final=s.final;
  if(typeof s.finalAttempts==="number"&&isFinite(s.finalAttempts))d.finalAttempts=s.finalAttempts;
  if(Array.isArray(s.activity))d.activity=s.activity.filter(function(x){return typeof x==="string"});
- if(typeof s.name==="string"&&s.name)d.name=s.name;
+ if(typeof s.name==="string"&&s.name&&s.name!=="Bolajoko")d.name=s.name;
+ if(typeof s.voice==="boolean")d.voice=s.voice;
  if(typeof s.certDate==="string")d.certDate=s.certDate;
  return d}
 var storageOK=true;
@@ -1014,6 +1025,8 @@ document.addEventListener("visibilitychange",function(){
 var playerTimer=null;
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function learnerName(){var n=(state.name||"").trim();return n||"Learner"}
+function applyName(){var w=document.getElementById("welcomeName");if(w)w.textContent=learnerName();var inp=document.getElementById("learnerName");if(inp&&document.activeElement!==inp)inp.value=state.name||"";var hint=document.getElementById("nameHint");if(hint)hint.textContent=state.name?("Learning as "+state.name+" — change it any time."):"It personalises your portal and your certificate."}
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function markActivity(){var d=todayStr();if(state.activity.indexOf(d)<0)state.activity.push(d);saveState()}
@@ -1066,7 +1079,7 @@ function assessHTML(){
 function download(name,content,type){var b=new Blob([content],{type:type||"text/plain"});var a=document.createElement("a");
  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
-function stopPlayer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null}}
+function stopPlayer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
 function showView(name){stopPlayer();document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
  document.querySelectorAll("#tabRow button").forEach(function(b){
    if(b.dataset.view===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -1143,7 +1156,7 @@ function renderMap(){
  $("#resetBtn").addEventListener("click",function(){confirmBox("Reset all progress?",
   "Lessons, quiz and checkpoint scores, practical notes and checklists, and final-exam results saved on this device will be cleared. Export a backup first if you want to keep them.",
   function(){state=defaultState();updateDash();renderMap();saveState();
-   toast("Progress reset. Fresh start, Bolajoko.")})});
+   toast("Progress reset. Fresh start, "+learnerName()+".")})});
 }
 function exportProgress(){saveState();
  download("ai-automation-progress.json",JSON.stringify(state,null,2),"application/json");
@@ -1183,8 +1196,8 @@ function playerHTML(w){
  '<div class="controls"><button type="button" id="prevScene" aria-label="Previous scene">← Prev</button>'+
  '<button type="button" class="play" id="playBtn">▶ Play explainer</button>'+
  '<button type="button" id="nextScene" aria-label="Next scene">Next →</button>'+
- '<span class="small" id="sceneCount"></span><span class="dots" id="sceneDots"></span></div></div>'+
- '<p class="small muted">Built-in animated explainer — no internet or video hosting needed. Captions carry the full narration.</p>';
+ '<button type="button" id="voiceBtn" aria-pressed="true">🔊 Voice on</button>'+'<span class="small" id="sceneCount"></span><span class="dots" id="sceneDots"></span></div></div>'+
+ '<p class="small muted">Built-in animated explainer with voice narration — tap Play and listen. The captions carry the full narration too, so you can also read along in silence.</p>';
 }
 function wirePlayer(w){
  var idx=0,playing=false;
@@ -1202,10 +1215,46 @@ function wirePlayer(w){
   count.textContent="Scene "+(idx+1)+" of "+w.scenes.length;
   dots.querySelectorAll("button").forEach(function(d,i){d.setAttribute("aria-current",i===idx?"true":"false")});
  }
+ var voiceBtn=$("#voiceBtn");
+ function voiceOn(){return state.voice!==false&&!!window.speechSynthesis}
+ function paintVoiceBtn(){if(!voiceBtn)return;
+   if(!window.speechSynthesis){voiceBtn.textContent="🔇 No voice on this device";voiceBtn.disabled=true;return}
+   voiceBtn.textContent=state.voice===false?"🔇 Voice off":"🔊 Voice on";
+   voiceBtn.setAttribute("aria-pressed",state.voice===false?"false":"true")}
+ function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];
+   var en=vs.filter(function(v){return /^en[-_]/i.test(v.lang||"")});
+   var pref=["en-NG","en-GB","en-US"];
+   for(var i=0;i<pref.length;i++){var m=en.filter(function(v){return (v.lang||"").replace("_","-").toLowerCase()===pref[i].toLowerCase()});
+     if(m.length)return m[0]}
+   return en[0]||vs[0]||null}catch(e){return null}}
+ function advance(){if(!playing)return;
+   if(idx>=w.scenes.length-1){setPlaying(false);return}
+   idx++;draw();speakScene()}
+ function speakScene(){
+   stopPlayer();
+   if(!playing)return;
+   if(!voiceOn()){playerTimer=setTimeout(advance,4200);return}
+   var text=w.scenes[idx][0]+". "+w.scenes[idx][1];
+   var u=new SpeechSynthesisUtterance(text);
+   u.rate=0.95;u.pitch=1;u.lang="en-GB";
+   var v=pickVoice();if(v){u.voice=v;u.lang=v.lang}
+   var done=false;
+   function fin(){if(done)return;done=true;advance()}
+   u.onend=fin;u.onerror=fin;
+   playerTimer=setTimeout(fin,Math.max(5000,text.length*95));
+   try{speechSynthesis.speak(u)}catch(e){fin()}}
  function setPlaying(p){playing=p;playBtn.textContent=p?"⏸ Pause":"▶ Play explainer";stopPlayer();
-  if(p)playerTimer=setInterval(function(){if(idx>=w.scenes.length-1){setPlaying(false);return}idx++;draw()},3600)}
+  if(p)speakScene()}
  playBtn.addEventListener("click",function(){
-   if(!playing&&idx>=w.scenes.length-1)idx=0; setPlaying(!playing);draw()});
+   if(!playing&&idx>=w.scenes.length-1)idx=0;
+   draw();setPlaying(!playing)});
+ if(voiceBtn)voiceBtn.addEventListener("click",function(){
+   state.voice=state.voice===false?true:false;saveState();paintVoiceBtn();
+   if(playing)speakScene();
+   toast(state.voice===false?"Voice off — captions only.":"Voice on.")});
+ paintVoiceBtn();
+ if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)
+   speechSynthesis.onvoiceschanged=function(){paintVoiceBtn()};
  $("#prevScene").addEventListener("click",function(){setPlaying(false);idx=Math.max(0,idx-1);draw()});
  $("#nextScene").addEventListener("click",function(){setPlaying(false);idx=Math.min(w.scenes.length-1,idx+1);draw()});
  dots.querySelectorAll("button").forEach(function(d){d.addEventListener("click",function(){setPlaying(false);idx=+d.dataset.scene;draw()})});
@@ -1233,7 +1282,7 @@ function renderQuiz(el,questions,opts){
   var pct=Math.round(correct/questions.length*100);
   var pass=pct>=(opts.pass||60);
   $("#"+opts.id+"-result").innerHTML='<div class="scorebox"><span>'+(opts.label||"Your score")+'</span><b>'+pct+'%</b>'+
-   '<p>'+correct+' of '+questions.length+' correct — '+(pass?"passed. Well done, Bolajoko! 🎉":"not yet at "+(opts.pass||60)+"%. Re-read the explanations and retake — you have got this.")+'</p>'+
+   '<p>'+correct+' of '+questions.length+' correct — '+(pass?"passed. Well done, "+learnerName()+"! 🎉":"not yet at "+(opts.pass||60)+"%. Re-read the explanations and retake — you have got this.")+'</p>'+
    '<button type="button" class="btn small ghost" id="'+opts.id+'-retake">Retake</button></div>';
   $("#"+opts.id+"-retake").addEventListener("click",function(){
    if(state.quizDrafts)delete state.quizDrafts[opts.id];saveState();
@@ -1354,7 +1403,7 @@ function openLesson(id){
  $("#backMap").addEventListener("click",function(){renderMap();showView("map")});
  $("#completeBtn").addEventListener("click",function(){
   state.completed[id]=!state.completed[id];markActivity();saveState();updateDash();openLesson(id);
-  toast(state.completed[id]?"Lesson complete. Proud of you, Bolajoko.":"Lesson marked not complete.")});
+  toast(state.completed[id]?"Lesson complete. Proud of you, "+learnerName()+".":"Lesson marked not complete.")});
  document.querySelectorAll("[data-check]").forEach(function(c){c.addEventListener("change",function(){
   state.checks[id]=state.checks[id]||[];state.checks[id][+c.dataset.check]=c.checked;
   c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash()})});
@@ -1422,7 +1471,7 @@ function renderCert(){
   assessHTML()+
   '<button type="button" class="btn" id="certContinue">Continue learning →</button>';
  }else{
-  html+='<p>🎉 <strong>You earned it, Bolajoko.</strong> Personalise your certificate, then download it or print this page from your browser.</p>'+
+  html+='<p>🎉 <strong>You earned it, '+esc(learnerName())+'.</strong> Personalise your certificate, then download it or print this page from your browser.</p>'+
   '<div class="rowflex"><label>Your name<br><input type="text" id="certName" value="'+esc(state.name)+'"></label>'+
   '<label>Date<br><input type="text" id="certDate" value="'+esc(today)+'"></label>'+
   '<button type="button" class="btn" id="certDownload">⬇ Download certificate</button></div>';
@@ -1441,10 +1490,10 @@ function renderCert(){
  }
  $("#view-certificate").innerHTML=html;
  if(!unlocked){$("#certContinue").addEventListener("click",function(){$("#continueBtn").click()});return}
- $("#certName").addEventListener("input",function(e){state.name=e.target.value;saveStateSoon();$("#certNameOut").textContent=e.target.value||"Bolajoko"});
+ $("#certName").addEventListener("input",function(e){state.name=e.target.value;saveStateSoon();applyName();$("#certNameOut").textContent=e.target.value||"Your Name"});
  $("#certDate").addEventListener("input",function(e){state.certDate=e.target.value;saveStateSoon();$("#certDateOut").textContent=e.target.value});
  $("#certDownload").addEventListener("click",function(){
-  var name=esc(state.name||"Bolajoko"),date=esc($("#certDate").value);
+  var name=esc(state.name||"Your Name"),date=esc($("#certDate").value);
   var doc="<!doctype html><html><head><meta charset='utf-8'><title>Certificate — "+name+"</title>"+
    "<style>body{font-family:Georgia,serif;background:#eef3f6;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}"+
    ".cert{background:#fff;border:6px double #0e9594;border-radius:10px;padding:50px 40px;text-align:center;max-width:760px;margin:20px;color:#16283c}"+
@@ -1579,6 +1628,8 @@ function renderGlossary(){
  draw("");$("#glossSearch").addEventListener("input",function(e){draw(e.target.value)});
 }
 /* ================= INIT ================= */
+applyName();
+(function(){var inp=document.getElementById("learnerName"),btn=document.getElementById("saveNameBtn");function saveName(){state.name=inp.value.trim();saveState();applyName();toast(state.name?("Welcome, "+state.name+"! Your name is saved."):"Name cleared.")}if(btn)btn.addEventListener("click",saveName);if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveName()}});})();
 renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();updateDash();saveState();
 </script>
 </body>
