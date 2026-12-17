@@ -369,7 +369,6 @@ footer,.foot{color:var(--muted)}
       <button type="button" data-view="ebooks">Ebooks &amp; Resources</button>
       <button type="button" data-view="prompts">Prompt Library</button>
       <button type="button" data-view="glossary">Glossary</button>
-      <button type="button" data-view="hosting">Host on GitHub</button>
     </div>
   </div>
 </nav>
@@ -385,7 +384,6 @@ footer,.foot{color:var(--muted)}
   <section class="view" id="view-ebooks" aria-label="Ebooks and resources"></section>
   <section class="view" id="view-prompts" aria-label="Prompt library"></section>
   <section class="view" id="view-glossary" aria-label="Glossary"></section>
-  <section class="view" id="view-hosting" aria-label="GitHub hosting instructions"></section>
 </main>
 
 <footer>AI &amp; Automation 3-Month Training · Golden rule: <strong>AI drafts, you verify, you approve — then it sends.</strong></footer>
@@ -1580,26 +1578,8 @@ function renderGlossary(){
    :'<p class="muted">No term matches “'+esc(q)+'” yet.</p>'}
  draw("");$("#glossSearch").addEventListener("input",function(e){draw(e.target.value)});
 }
-function renderHosting(){
- $("#view-hosting").innerHTML='<div class="card"><h2>🌐 Host this portal on GitHub Pages</h2>'+
- '<p class="muted">This portal is one self-contained HTML file — no backend, no external APIs. It works offline after loading, which makes GitHub Pages hosting simple and free.</p>'+
- '<ol class="steps">'+
- '<li>Tap <strong>Download portal file</strong> below. You will get a file named <code>index.html</code>.</li>'+
- '<li>On <strong>github.com</strong>, create a new repository — for example <code>ai-automation-portal</code> (public).</li>'+
- '<li>In the repository, choose <strong>Add file → Upload files</strong> and upload <code>index.html</code>. Commit the change.</li>'+
- '<li>Open <strong>Settings → Pages</strong>. Under “Build and deployment”, set Source to <strong>Deploy from a branch</strong>, branch <strong>main</strong>, folder <strong>/ (root)</strong>. Save.</li>'+
- '<li>Wait a minute, refresh the Pages settings, and GitHub shows your live address — something like <code>https://your-username.github.io/ai-automation-portal/</code>.</li>'+
- '<li>Open that address on your phone or laptop and bookmark it. To update the portal later, upload a fresh <code>index.html</code> over the old one.</li></ol>'+
- '<div class="rowflex"><button type="button" class="btn" id="dlPortal">⬇ Download portal file (index.html)</button>'+
- '<button type="button" class="btn ghost" id="expBtn2">⬇ Export backup</button></div>'+
- '<p class="small muted">Progress saves automatically in the browser on each copy of the portal. Browser storage is separate for each device and web address, so to carry your current progress to the hosted copy, export a backup here and import it once there from the Course Map — after that, the hosted copy saves automatically too.</p></div>';
- $("#dlPortal").addEventListener("click",function(){
-  download("index.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html");
-  toast("Portal file downloaded — upload it to GitHub as index.html.")});
- $("#expBtn2").addEventListener("click",exportProgress);
-}
 /* ================= INIT ================= */
-renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();renderHosting();updateDash();saveState();
+renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();updateDash();saveState();
 </script>
 </body>
 </html>
