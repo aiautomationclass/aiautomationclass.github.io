@@ -455,6 +455,21 @@ html[data-theme="light"] .takeaway{background:linear-gradient(135deg,#fdf3d7,#fd
 .cert-sigs>div{min-width:180px;text-align:center}
 .sig-name{display:block;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.3rem;color:#141c2e}
 .sig-role{display:block;border-top:2px solid #e0d9cc;padding-top:6px;color:#5f6b7a;font-size:.9rem}
+
+/* declutter */
+.hero{padding:40px 0 28px}
+.dash{padding:16px}
+.stat{padding:10px 14px}
+.stat b{font-size:1.3rem}
+.coursebar{padding:12px 16px;margin-top:14px}
+.namerow.saved label,.namerow.saved input,.namerow.saved #saveNameBtn{display:none}
+.namerow.saved{padding:8px 16px;background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;margin-bottom:8px}
+.namerow .changeName{display:none;background:none;border:0;color:#ffd98a;font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px;padding:0}
+.namerow.saved .changeName{display:inline-block}
+.guidecard{border:2px solid var(--amber)}
+.guidecard ol{margin:8px 0 14px;padding-left:22px;line-height:1.9}
+#view-help ol,#view-help ul{line-height:1.85;padding-left:22px}
+#view-help h3{margin-top:24px}
 </style>
 </head>
 <body>
@@ -464,7 +479,7 @@ html[data-theme="light"] .takeaway{background:linear-gradient(135deg,#fdf3d7,#fd
     <p class="kicker">3-Month Online Training · 12 Weeks · 72 Hours · No Coding Needed</p>
     <h1>AI &amp; Automation Training Portal</h1>
     <p class="lede">Welcome, <span id="welcomeName">Learner</span>. A beginner-friendly course for students, job seekers, creators and small business owners: 3 sessions a week, 2 hours each (30 minutes teaching, 75 minutes practice, 15 minutes review). Build real outputs every week, finish with a capstone project and demo day — and earn your certificate.</p>
-    <div class="namerow" id="nameRow"><label for="learnerName">👤 Your name</label><input type="text" id="learnerName" placeholder="Enter your name" autocomplete="name" maxlength="60"><button type="button" class="btn amber small" id="saveNameBtn">Save name</button><span class="savestatus" id="nameHint">It personalises your portal and your certificate.</span></div>
+    <div class="namerow" id="nameRow"><label for="learnerName">👤 Your name</label><input type="text" id="learnerName" placeholder="Enter your name" autocomplete="name" maxlength="60"><button type="button" class="btn amber small" id="saveNameBtn">Save name</button><span class="savestatus" id="nameHint">It personalises your portal and your certificate.</span><button type="button" class="changeName" id="changeNameBtn">Change name</button></div>
     <div class="dash" aria-label="Your progress dashboard">
       <div class="ring" role="img" aria-label="Overall course progress">
         <svg width="128" height="128" viewBox="0 0 128 128">
@@ -503,6 +518,7 @@ html[data-theme="light"] .takeaway{background:linear-gradient(135deg,#fdf3d7,#fd
       <button type="button" data-view="ebooks">Ebooks &amp; Resources</button>
       <button type="button" data-view="prompts">Prompt Library</button>
       <button type="button" data-view="glossary">Glossary</button>
+      <button type="button" data-view="help">❓ How to use</button>
       <button type="button" id="themeBtn" aria-label="Switch day or night theme">🌙 Night</button>
     </div>
   </div>
@@ -519,6 +535,7 @@ html[data-theme="light"] .takeaway{background:linear-gradient(135deg,#fdf3d7,#fd
   <section class="view" id="view-ebooks" aria-label="Ebooks and resources"></section>
   <section class="view" id="view-prompts" aria-label="Prompt library"></section>
   <section class="view" id="view-glossary" aria-label="Glossary"></section>
+  <section class="view" id="view-help" aria-label="How to use this portal"></section>
 </main>
 
 <footer>AI &amp; Automation 3-Month Training · Golden rule: <strong>AI drafts, you verify, you approve — then it sends.</strong></footer>
@@ -1109,7 +1126,7 @@ var STORAGE_KEY="ai-automation-3-month-training-portal:v1";
 function defaultState(){return {completed:{},quiz:{},monthTest:{},checks:{},notes:{},quizDrafts:{},
  sessions:{},rubric:{},setupChecks:{},capstone:{choice:"",working:false,checks:{}},
  capstonePlan:{},demo:{checks:{}},
- final:null,finalAttempts:0,activity:[],name:"",certDate:"",voice:true,fontScale:1,bonusRead:{},theme:""}}
+ final:null,finalAttempts:0,activity:[],name:"",certDate:"",voice:true,fontScale:1,bonusRead:{},theme:"",seenGuide:false}}
 function normalizeState(s){
  var d=defaultState();if(!s||typeof s!=="object"||Array.isArray(s))return d;
  ["completed","quiz","monthTest","checks","notes","quizDrafts","sessions","rubric","setupChecks","capstonePlan"].forEach(function(k){
@@ -1127,6 +1144,7 @@ function normalizeState(s){
  if(typeof s.fontScale==="number"&&isFinite(s.fontScale))d.fontScale=s.fontScale;
  if(s.bonusRead&&typeof s.bonusRead==="object"&&!Array.isArray(s.bonusRead))d.bonusRead=s.bonusRead;
  if(s.theme==="dark"||s.theme==="light")d.theme=s.theme;
+ if(s.seenGuide)d.seenGuide=true;
  if(typeof s.certDate==="string")d.certDate=s.certDate;
  return d}
 var storageOK=true;
@@ -1157,7 +1175,8 @@ function applyTheme(){var t=state.theme;
  if(t!=="dark"&&t!=="light")t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
  document.documentElement.setAttribute("data-theme",t)}
 function learnerName(){var n=(state.name||"").trim();return n||"Learner"}
-function applyName(){var w=document.getElementById("welcomeName");if(w)w.textContent=learnerName();var inp=document.getElementById("learnerName");if(inp&&document.activeElement!==inp)inp.value=state.name||"";var hint=document.getElementById("nameHint");if(hint)hint.textContent=state.name?("Learning as "+state.name+" — change it any time."):"It personalises your portal and your certificate."}
+function applyName(){var w=document.getElementById("welcomeName");if(w)w.textContent=learnerName();
+ var row=document.getElementById("nameRow");if(row)row.classList.toggle("saved",!!state.name&&!row.classList.contains("editing"));var inp=document.getElementById("learnerName");if(inp&&document.activeElement!==inp)inp.value=state.name||"";var hint=document.getElementById("nameHint");if(hint)hint.textContent=state.name?("Learning as "+state.name+" — change it any time."):"It personalises your portal and your certificate."}
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function markActivity(){var d=todayStr();if(state.activity.indexOf(d)<0)state.activity.push(d);saveState()}
@@ -1261,7 +1280,13 @@ function updateDash(){
 }
 /* ================= COURSE MAP ================= */
 function renderMap(){
- var html='<div class="card"><h2>Course overview — 12 weeks, 72 hours, no coding</h2>'+
+ var html=(state.seenGuide?"":'<div class="card guidecard"><h2>👋 New here? Start in 3 steps</h2>'+
+ '<ol><li><strong>Enter your name</strong> at the top and tap Save name.</li>'+
+ '<li>Tap <strong>Continue learning →</strong> to open your next week.</li>'+
+ '<li>Each week: 🎬 watch · 📖 read · 🛠 do · 🗓 tick sessions · ✏️ quiz.</li></ol>'+
+ '<div class="rowflex"><button type="button" class="btn small" id="guideHelp">❓ Full guide: how to use this portal</button>'+
+ '<button type="button" class="btn small ghost" id="guideDismiss">Got it, hide this</button></div></div>')+
+ '<div class="card"><h2>Course overview — 12 weeks, 72 hours, no coding</h2>'+
  '<p class="muted">For beginners: students, job seekers, creators and small business owners. <strong>Schedule:</strong> 3 sessions a week, 2 hours each — every session is 30 minutes teaching, 75 minutes practice, 15 minutes review (36 sessions, 72 hours total). Tick each session complete inside its week; attendance needs 27 of 36 sessions (75%).</p>'+
  '<p><strong>By the end you will be able to:</strong></p><ul>'+
  '<li>Write clear prompts and check AI answers instead of trusting them</li>'+
@@ -1301,6 +1326,8 @@ function renderMap(){
  $("#view-map").innerHTML=html;
  document.querySelectorAll("[data-week]").forEach(function(b){b.addEventListener("click",function(){openLesson(+b.dataset.week)})});
  document.querySelectorAll("[data-monthtest]").forEach(function(b){b.addEventListener("click",function(){openMonthTest(+b.dataset.monthtest)})});
+ var gh=$("#guideHelp");if(gh)gh.addEventListener("click",function(){showView("help")});
+ var gd=$("#guideDismiss");if(gd)gd.addEventListener("click",function(){state.seenGuide=true;saveState();renderMap()});
  $("#expBtn").addEventListener("click",exportProgress);
  $("#impBtn").addEventListener("click",function(){$("#importFile").click()});
  $("#resetBtn").addEventListener("click",function(){confirmBox("Reset all progress?",
@@ -1882,6 +1909,40 @@ function renderPrompts(){
    ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — long-press the prompt text to copy it.")}ta.remove()}
  })});
 }
+
+function renderHelp(){
+ $("#view-help").innerHTML=
+ '<div class="card"><h2>❓ How to use this portal</h2>'+
+ '<p class="muted">Welcome'+(state.name?", <strong>"+esc(state.name)+"</strong>":"")+'! This portal is your classroom for the 12-week AI &amp; Automation course. Everything saves automatically on this device — just come back and continue.</p>'+
+ '<h3>Start here — 3 steps</h3><ol>'+
+ '<li><strong>Enter your name</strong> at the top of the page and tap <strong>Save name</strong>. It personalises your portal and your certificate.</li>'+
+ '<li>Tap <strong>Continue learning →</strong>. It always takes you to your next unfinished week.</li>'+
+ '<li>Follow the weekly rhythm below. Watch your <strong>Course progress</strong> bar grow.</li></ol>'+
+ '<h3>Your weekly rhythm (3 sessions × 2 hours)</h3><ol>'+
+ '<li>🎬 <strong>Watch</strong> the animated explainer — tap Play and listen to the tutor voice (🔊 button turns voice on/off).</li>'+
+ '<li>📖 <strong>Read</strong> the lesson, or read the chapter in <strong>Ebooks &amp; Resources</strong> — including the companion chapters. Use A− / A+ for text size.</li>'+
+ '<li>🛠 <strong>Do</strong> the practical task and tick each step. Write your notes in the box — they save as you type.</li>'+
+ '<li>🗓 <strong>Tick each session</strong> when you finish it. These ticks are your attendance (27 of 36 needed).</li>'+
+ '<li>✏️ <strong>Take the quiz.</strong> Instant feedback on every answer; 60% or more passes the week. Retake any time.</li>'+
+ '<li>Tap <strong>Mark lesson complete</strong> when you have read the lesson.</li></ol>'+
+ '<h3>Reading your progress</h3><ul>'+
+ '<li><strong>Course progress bar</strong> (top of page): your whole course in one number.</li>'+
+ '<li><strong>Week bars and chips</strong> on the Course Map: 📖 read · 🗓 sessions · 🛠 steps · ✏️ quiz score.</li>'+
+ '<li><strong>Overall grade</strong> is different: weekly outputs 30% · tests 20% · capstone 40% · demo 10%. Pass = 60%+ grade, 75% attendance, working capstone, all 12 weeks, final exam taken.</li></ul>'+
+ '<h3>Finding things</h3><ul>'+
+ '<li><strong>Course Map</strong> — all 12 weeks and month checkpoint tests.</li>'+
+ '<li><strong>Ebooks &amp; Resources</strong> — read the course book and companion chapters online.</li>'+
+ '<li><strong>Capstone &amp; Demo</strong> — your final project checklists.</li>'+
+ '<li><strong>Final Exam</strong> and <strong>Certificate</strong> — certificate unlocks when all pass rules are met. It is awarded by DAPDEK Global Ventures.</li>'+
+ '<li><strong>Prompt Library</strong> — copy-ready prompts. <strong>Glossary</strong> — plain-English word meanings, searchable.</li>'+
+ '<li><strong>🌙 Night / ☀️ Day</strong> button in the menu — switch theme for comfortable reading. It remembers your choice.</li></ul>'+
+ '<h3>Good to know</h3><ul>'+
+ '<li>Progress saves on <strong>this device and browser</strong>. Use <strong>Export backup</strong> on the Course Map to move it to another device.</li>'+
+ '<li>Golden rule of the course: <strong>AI drafts, you verify, you approve — then it sends.</strong></li>'+
+ '<li>Stuck on a lesson? Ask your chief tutor, Muse AI, in chat — bring your question and what you tried.</li></ul>'+
+ '<div class="rowflex"><button type="button" class="btn" id="helpContinue">Continue learning →</button></div></div>';
+ $("#helpContinue").addEventListener("click",function(){$("#continueBtn").click()});}
+
 function renderGlossary(){
  $("#view-glossary").innerHTML='<div class="card"><h2>📖 Glossary</h2>'+
  '<p class="muted">Plain-English meanings for every term in the course. Search to filter.</p>'+
@@ -1903,9 +1964,14 @@ applyTheme();
   state.theme=dark?"light":"dark";saveState();applyTheme();paint();
   toast(dark?"Day theme on.":"Night theme on — easy on the eyes. 🌙")})})();
 applyName();
-(function(){var inp=document.getElementById("learnerName"),btn=document.getElementById("saveNameBtn");function saveName(){state.name=inp.value.trim();saveState();applyName();toast(state.name?("Welcome, "+state.name+"! Your name is saved."):"Name cleared.")}if(btn)btn.addEventListener("click",saveName);if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveName()}});})();
+(function(){var inp=document.getElementById("learnerName"),btn=document.getElementById("saveNameBtn");function saveName(){state.name=inp.value.trim();saveState();
+ var row=document.getElementById("nameRow");if(row)row.classList.remove("editing");applyName();toast(state.name?("Welcome, "+state.name+"! Your name is saved."):"Name cleared.")}if(btn)btn.addEventListener("click",saveName);if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveName()}});
+ var cn=document.getElementById("changeNameBtn");
+ if(cn)cn.addEventListener("click",function(){var row=document.getElementById("nameRow");
+  if(row){row.classList.add("editing");row.classList.remove("saved")}
+  if(inp){inp.value=state.name||"";inp.focus()}});})();
 (function(){var t=document.getElementById("toTop");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>600)},{passive:true});t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})})})();
-renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();updateDash();saveState();
+renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();renderHelp();updateDash();saveState();
 </script>
 <button type="button" id="toTop" aria-label="Back to top">↑</button>
 </body>
