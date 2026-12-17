@@ -1132,7 +1132,7 @@ function certReady(){
 function progressPct(){return assessment().overall}
 function weekPct(id){var w=weekById(id),x=WEEK_EXTRA[id]||{};var p=0;
  if(state.completed[id])p+=25;
- if(state.quiz[id]!=null)p+=25*Math.min(state.quiz[id],100)/100;
+ if(state.quiz[id]!=null)p+=state.quiz[id]>=60?25:25*state.quiz[id]/100;
  var sess=(state.sessions[id]||[]).filter(Boolean).length;p+=25*sess/3;
  var steps=w.practical.steps.length,rub=x.rubric?x.rubric.length:0,tot=steps+rub,done=0;
  var c=state.checks[id]||[],r=state.rubric[id]||[];
