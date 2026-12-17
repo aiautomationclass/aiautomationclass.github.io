@@ -1153,7 +1153,7 @@ function assessHTML(){
 function download(name,content,type){var b=new Blob([content],{type:type||"text/plain"});var a=document.createElement("a");
  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
-function stopPlayer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
+function stopPlayer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null}if(window._sceneAudio){try{window._sceneAudio.pause()}catch(e){}window._sceneAudio=null}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
 function showView(name){stopPlayer();document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
  document.querySelectorAll("#tabRow button").forEach(function(b){
    if(b.dataset.view===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -1278,7 +1278,7 @@ function playerHTML(w){
  '<button type="button" class="play" id="playBtn">▶ Play explainer</button>'+
  '<button type="button" id="nextScene" aria-label="Next scene">Next →</button>'+
  '<button type="button" id="voiceBtn" aria-pressed="true">🔊 Voice on</button>'+'<span class="small" id="sceneCount"></span><span class="dots" id="sceneDots"></span></div></div>'+
- '<p class="small muted">Built-in animated explainer with voice narration — tap Play and listen. The captions carry the full narration too, so you can also read along in silence.</p>';
+ '<p class="small muted">Animated explainer narrated in our tutor voice — tap Play and listen. The captions carry the full narration too, so you can also read along in silence.</p>';
 }
 function wirePlayer(w){
  var idx=0,playing=false;
@@ -1297,9 +1297,8 @@ function wirePlayer(w){
   dots.querySelectorAll("button").forEach(function(d,i){d.setAttribute("aria-current",i===idx?"true":"false")});
  }
  var voiceBtn=$("#voiceBtn");
- function voiceOn(){return state.voice!==false&&!!window.speechSynthesis}
+ function voiceOn(){return state.voice!==false}
  function paintVoiceBtn(){if(!voiceBtn)return;
-   if(!window.speechSynthesis){voiceBtn.textContent="🔇 No voice on this device";voiceBtn.disabled=true;return}
    voiceBtn.textContent=state.voice===false?"🔇 Voice off":"🔊 Voice on";
    voiceBtn.setAttribute("aria-pressed",state.voice===false?"false":"true")}
  function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];
@@ -1315,6 +1314,17 @@ function wirePlayer(w){
    stopPlayer();
    if(!playing)return;
    if(!voiceOn()){playerTimer=setTimeout(advance,4200);return}
+   var src="audio/w"+(w.id<10?"0":"")+w.id+"s"+(idx+1)+".mp3";
+   var au=new Audio(src);window._sceneAudio=au;
+   var settled=false;
+   function fallback(){if(settled||!playing)return;settled=true;window._sceneAudio=null;speakDevice()}
+   au.onended=function(){if(settled)return;settled=true;window._sceneAudio=null;advance()};
+   au.onerror=fallback;
+   playerTimer=setTimeout(function(){if(!settled&&au.paused&&au.currentTime===0)fallback()},6000);
+   var pr=au.play();if(pr&&pr.catch)pr.catch(fallback);}
+ function speakDevice(){
+   if(!playing)return;
+   if(!window.speechSynthesis){playerTimer=setTimeout(advance,4200);return}
    var text=w.scenes[idx][0]+". "+w.scenes[idx][1];
    var u=new SpeechSynthesisUtterance(text);
    u.rate=0.95;u.pitch=1;u.lang="en-GB";
