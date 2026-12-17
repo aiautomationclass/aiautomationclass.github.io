@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI &amp; Automation — 3-Month Training Portal</title>
+<style>
+:root{
+  --navy:#0b2545; --navy2:#123a63; --teal:#0e9594; --teal-d:#0a7372; --amber:#f2b544;
+  --bg:#eef3f6; --card:#ffffff; --ink:#16283c; --muted:#5a6d80; --line:#d7e2ea;
+  --good:#177a4c; --good-bg:#e3f4ea; --bad:#b3372f; --bad-bg:#fbe9e7; --soft:#e8f3f3;
+  --shadow:0 10px 30px rgba(11,37,69,.10); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#081627; --card:#0f2438; --ink:#e8f0f6; --muted:#a7bccb; --line:#24435c;
+    --soft:#12333d; --good-bg:#123528; --bad-bg:#3d1d1a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+/* ---------- hero / dashboard ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--teal-d) 130%);
+  color:#fff;border-radius:0 0 28px 28px;padding:34px 0 26px;margin-bottom:18px}
+.hero .wrap{padding-bottom:0}
+.hero .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#9fd8d7;font-weight:700;margin:0 0 8px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.9rem,5vw,3rem);max-width:16em}
+.hero p.lede{margin:0 0 22px;color:#d5e6f2;max-width:44em;font-size:1.05rem}
+.dash{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:18px}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct b{font-size:1.7rem;line-height:1}
+.ring .pct span{font-size:.72rem;color:#bcd6e8;letter-spacing:.08em;text-transform:uppercase}
+.stats{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:1.35rem;line-height:1.15}
+.stat span{font-size:.82rem;color:#bcd6e8}
+.nextline{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.nextline p{margin:0;color:#eaf3fa}
+.savestatus{color:#bcd6e8;font-size:.88rem}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 20px;
+  font-weight:700;text-decoration:none;background:var(--teal);color:#fff;transition:background .15s}
+.btn:hover{background:var(--teal-d)}
+.btn.amber{background:var(--amber);color:#3a2a05}.btn.amber:hover{background:#e0a52f}
+.btn.ghost{background:transparent;color:var(--teal-d);border:2px solid var(--teal)}
+@media (prefers-color-scheme: dark){ .btn.ghost{color:#5fd3d2} }
+.btn.ghost:hover{background:var(--soft)}
+.btn.small{padding:7px 16px;min-height:38px;font-size:.92rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+/* ---------- nav ---------- */
+nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+nav.tabs .row{display:flex;flex-wrap:wrap;gap:8px}
+nav.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600}
+nav.tabs button[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ nav.tabs button[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:#04222a} }
+.view{display:none}.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{margin-top:0}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){ .stats{grid-template-columns:1fr 1fr} .grid2,.grid3{grid-template-columns:1fr} .dash{grid-template-columns:1fr;justify-items:center;text-align:center} .nextline{justify-content:center} }
+.pill{display:inline-block;background:var(--soft);color:var(--teal-d);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700}
+@media (prefers-color-scheme: dark){ .pill{color:#5fd3d2} }
+.pill.amber{background:#fdf0d5;color:#8a5d07}
+@media (prefers-color-scheme: dark){ .pill.amber{background:#3d2f10;color:var(--amber)} }
+/* course map */
+.month-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.weekrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;min-height:64px}
+.weekrow:hover{border-color:var(--teal)}
+.wknum{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800}
+.weekrow.done .wknum{background:var(--teal)}
+.weekrow .t{font-weight:700;display:block}
+.weekrow .s{color:var(--muted);font-size:.88rem;display:block}
+.weekrow .score{margin-left:auto;text-align:right;flex:none;font-weight:700;color:var(--teal-d)}
+@media (prefers-color-scheme: dark){ .weekrow .score{color:#5fd3d2} }
+/* lesson */
+.crumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.objectives{background:var(--soft);border-radius:14px;padding:16px 20px}
+.objectives ul{margin:6px 0 0;padding-left:20px}
+.theory h3{margin:26px 0 6px;color:var(--navy2)}
+@media (prefers-color-scheme: dark){ .theory h3{color:#9fd8d7} }
+.theory p{margin:0 0 12px;max-width:46em}
+.takeaway{border-left:5px solid var(--amber);background:#fdf6e3;padding:14px 18px;border-radius:0 14px 14px 0;margin:22px 0}
+@media (prefers-color-scheme: dark){ .takeaway{background:#2c2410} }
+.diagram{background:var(--soft);border-radius:14px;padding:18px;margin:18px 0;text-align:center}
+.diagram figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.diagram svg{max-width:100%;height:auto}
+/* explainer player */
+.player{background:var(--navy);color:#fff;border-radius:var(--radius);overflow:hidden;margin:18px 0}
+.stage{position:relative;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 20px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,#1d4e79 0%,var(--navy) 70%)}
+.stage .scene-art{height:96px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.node{width:58px;height:58px;border-radius:18px;background:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.05rem;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.node.amber{background:var(--amber);color:#3a2a05}.node.light{background:#dcebf5;color:var(--navy)}
+.node.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.arrow{color:#9fd8d7;font-size:1.5rem;font-weight:800}
+.stage h3{margin:0 0 6px;font-size:1.35rem}
+.stage .caption{margin:0;color:#d5e6f2;max-width:38em;min-height:3.2em}
+.pbar{height:8px;background:rgba(255,255,255,.18)}
+.pbar i{display:block;height:100%;background:var(--amber);width:0;transition:width .4s}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;background:rgba(0,0,0,.25)}
+.controls button{border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:8px 18px;font-weight:700}
+.controls button.play{background:var(--amber);color:#3a2a05;border-color:var(--amber);min-width:118px}
+.dots{display:flex;gap:8px;margin-left:auto}
+.dots button{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:.85rem}
+.dots button[aria-current="true"]{background:var(--teal);border-color:var(--teal)}
+/* practical + quiz */
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--card);resize:vertical}
+textarea:focus{border-color:var(--teal);outline:none}
+input[type=text],input[type=date],input[type=search]{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-height:46px}
+input[type=text]:focus,input[type=search]:focus{border-color:var(--teal);outline:none}
+.q{border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.q p.qt{font-weight:700;margin:0 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);
+  border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:48px}
+.opt:hover{border-color:var(--teal)}
+.opt .letter{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--teal-d);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+@media (prefers-color-scheme: dark){ .opt .letter{color:#5fd3d2} }
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.picked{border-color:var(--teal);background:var(--soft)}
+.explain{border-radius:12px;padding:12px 16px;margin-top:10px;display:none}
+.explain.show{display:block}
+.explain.good{background:var(--good-bg)} .explain.bad{background:var(--bad-bg)}
+.scorebox{text-align:center;padding:20px;border-radius:14px;background:var(--soft);margin:16px 0}
+.scorebox b{font-size:2rem;display:block}
+/* certificate */
+.cert{border:6px double var(--teal);border-radius:10px;padding:44px 30px;text-align:center;background:#fff;color:#16283c;position:relative}
+.cert .seal{width:92px;height:92px;margin:18px auto 4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd97a,var(--amber) 60%,#c98f1d);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;color:#6b4a05;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.cert h2{font-size:2rem;margin:6px 0;color:var(--navy)}
+.cert .name{font-family:Georgia,serif;font-size:2.1rem;color:var(--teal-d);border-bottom:2px solid var(--line);
+  display:inline-block;padding:0 26px 6px;margin:10px 0}
+.locklist{list-style:none;padding:0;margin:14px 0}
+.locklist li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;display:flex;gap:12px;align-items:center}
+.locklist .st{margin-left:auto;font-weight:800}
+/* misc */
+.promptbox{background:var(--navy);color:#eaf3fa;border-radius:14px;padding:18px 20px;white-space:pre-wrap;word-break:break-word}
+.gloss dt{font-weight:800;margin-top:16px;color:var(--navy2)}
+@media (prefers-color-scheme: dark){ .gloss dt{color:#9fd8d7} }
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+ol.steps li{margin:10px 0}
+code{background:var(--soft);padding:2px 8px;border-radius:6px;font-size:.92em}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:999px;
+  font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(4,18,32,.62);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:var(--card);border-radius:var(--radius);padding:26px;max-width:520px;width:100%;max-height:88vh;overflow:auto}
+.rowflex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sessionrow{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.sessionrow h4{margin:0 0 6px}
+.sessionrow p{margin:4px 0}
+.assess{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:12px 0}
+.assess .bar{grid-column:1/-1;height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+.assess .bar i{display:block;height:100%;background:var(--teal)}
+.example{background:var(--soft);border-radius:14px;padding:16px 20px;margin:18px 0}
+select{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);min-height:46px;max-width:100%}
+footer{color:var(--muted);text-align:center;padding:10px 16px 30px;font-size:.92rem}
+@media print{
+  nav.tabs,.hero .nextline,.no-print,footer,.toast{display:none!important}
+  body{background:#fff} .card{box-shadow:none;border:0} .view{display:none!important}
+  #view-certificate{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">3-Month Online Training · 12 Weeks · 72 Hours · No Coding Needed</p>
+    <h1>AI &amp; Automation Training Portal</h1>
+    <p class="lede">Welcome, Bolajoko. A beginner-friendly course for students, job seekers, creators and small business owners: 3 sessions a week, 2 hours each (30 minutes teaching, 75 minutes practice, 15 minutes review). Build real outputs every week, finish with a capstone project and demo day — and earn your certificate.</p>
+    <div class="dash" aria-label="Your progress dashboard">
+      <div class="ring" role="img" aria-label="Overall course progress">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle cx="64" cy="64" r="54" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/>
+          <circle id="ringArc" cx="64" cy="64" r="54" fill="none" stroke="#f2b544" stroke-width="12"
+            stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+        </svg>
+        <div class="pct"><b id="pctNum">0%</b><span>overall grade</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statWeeks">0 / 12</b><span>weeks completed</span></div>
+        <div class="stat"><b id="statSessions">0 / 36</b><span>sessions (attendance)</span></div>
+        <div class="stat"><b id="statGrade">0%</b><span>overall grade · pass 60%</span></div>
+        <div class="stat"><b id="statQuiz">—</b><span>quiz average</span></div>
+        <div class="stat"><b id="statStreak">0 days</b><span>study streak</span></div>
+        <div class="stat"><b id="statFinal">Not taken</b><span>final exam</span></div>
+      </div>
+    </div>
+    <div class="nextline">
+      <p id="nextText"><strong>Next lesson:</strong> Week 1 — What AI &amp; Automation Really Are</p>
+      <button class="btn amber" id="continueBtn" type="button">Continue learning →</button>
+      <span class="savestatus" id="saveStatus" role="status">✓ Progress saves automatically on this device</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Portal sections">
+  <div class="wrap" style="padding-bottom:0">
+    <div class="row" id="tabRow">
+      <button type="button" data-view="map" aria-current="page">Course Map</button>
+      <button type="button" data-view="capstone">Capstone &amp; Demo</button>
+      <button type="button" data-view="exam">Final Exam</button>
+      <button type="button" data-view="tools">Tools &amp; Setup</button>
+      <button type="button" data-view="certificate">Certificate</button>
+      <button type="button" data-view="ebooks">Ebooks &amp; Resources</button>
+      <button type="button" data-view="prompts">Prompt Library</button>
+      <button type="button" data-view="glossary">Glossary</button>
+      <button type="button" data-view="hosting">Host on GitHub</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="view active" id="view-map" aria-label="Course map"></section>
+  <section class="view" id="view-lesson" aria-label="Lesson reader"></section>
+  <section class="view" id="view-test" aria-label="Month test"></section>
+  <section class="view" id="view-capstone" aria-label="Capstone and demo"></section>
+  <section class="view" id="view-exam" aria-label="Final exam"></section>
+  <section class="view" id="view-tools" aria-label="Tools and setup"></section>
+  <section class="view" id="view-certificate" aria-label="Certificate"></section>
+  <section class="view" id="view-ebooks" aria-label="Ebooks and resources"></section>
+  <section class="view" id="view-prompts" aria-label="Prompt library"></section>
+  <section class="view" id="view-glossary" aria-label="Glossary"></section>
+  <section class="view" id="view-hosting" aria-label="GitHub hosting instructions"></section>
+</main>
+
+<footer>AI &amp; Automation 3-Month Training · Golden rule: <strong>AI drafts, you verify, you approve — then it sends.</strong></footer>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="box">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmText" class="muted"></p>
+    <div class="rowflex">
+      <button class="btn" id="confirmYes" type="button">Yes, continue</button>
+      <button class="btn ghost" id="confirmNo" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Import progress file">
+<script>
+"use strict";
+/* ================= COURSE DATA ================= */
+var MONTHS=[
+ {n:1,title:"Month 1 — Foundations & Prompting",goal:"Understand what AI really is, brief it like a professional with R-C-T-F, and check its work so it never misleads you."},
+ {n:2,title:"Month 2 — Agents, Tools & Automation Builds",goal:"Turn good prompts into agents and connected workflows that do multi-step work — with your approval switch always in place."},
+ {n:3,title:"Month 3 — Real-World Systems, Portfolio & Career",goal:"Build reliable systems for your business, prove your skills with a portfolio, and launch your next 90 days."}
+];
+var WEEKS=[
+{id:1,month:1,mins:45,ebook:"Ebook Part 1 · pp. 4–8",title:"What AI & Automation Really Are",
+ theme:"The golden chain behind every automation you will ever build.",
+ objectives:["Explain AI in one plain sentence","Tell the difference between AI and automation","Use the golden chain: Trigger → AI → You approve → Action","Spot three automation candidates in your own week"],
+ theory:[
+  ["AI, in one sentence","Artificial intelligence is software that does tasks we associate with human thinking: understanding language, recognising patterns, making predictions and creating content. Your phone unlocking with your face, email suggesting a reply, and a shop recommending products are all AI. Notice what they share: each one learned patterns from examples instead of following only hand-written rules. That is why AI feels flexible — and also why it can be confidently wrong, which we will handle in Week 4."],
+  ["Automation is the conveyor belt","Automation is different: it moves work from one step to the next without you carrying it. A trigger starts it (a new email arrives), steps happen in order, and an action finishes it (a reply is sent, a file is saved). Automation without AI is a conveyor belt carrying boxes. AI without automation is a smart assistant waiting for you to ask. Put them together and you get your project: new email arrives, AI reads and drafts, you approve, the reply sends."],
+  ["The golden chain — your safety switch","Every system in this course follows one chain: Trigger → AI reads, writes or decides → You approve → Action happens. The approval step is not a delay; it is your safety switch. The AI does the heavy lifting — reading, sorting, drafting — while you keep the final say wherever money, reputation or promises are involved. As you grow confident you can automate low-risk steps fully, but anything sent in your name keeps your yes in the chain."],
+  ["Choosing your first automation","Good first automations are frequent, rule-based and low-risk. Checking email three times a day, drafting replies, and preparing job or grant applications all qualify: they happen often, follow a pattern, and your approval step removes the risk. Bad first automations are rare, emotional or irreversible — paying invoices or sending contracts without review. This week you simply list candidates; by Week 8 you will build the email helper for real."]],
+ diagram:{labels:["Trigger","AI drafts","You approve","Action"],caption:"The golden chain. Your approval is the safety switch in every automation in this course."},
+ scenes:[["A new email arrives","The trigger fires. Nothing has been sent — the system has only noticed something happened."],
+  ["AI reads and drafts","The AI summarises the email in two lines and drafts a polite reply in your voice."],
+  ["You approve","You read, edit if needed, and give your yes. This step protects your name and your promises."],
+  ["The action happens","Only now is the reply sent — and a copy is saved so you always know what went out."]],
+ practical:{title:"Map your golden chain",steps:["List three repetitive tasks from your last week in the notes box","Circle (star) the one that is frequent, rule-based and low-risk","Write its golden chain: trigger, AI step, your approval, action","Note one thing the AI must never do without asking you"],
+  note:"Your three tasks and the golden chain for your first automation:"},
+ quiz:[
+  ["Which sentence best describes AI?",["A robot that thinks exactly like a human","Software that learns patterns to understand, predict or create","Any computer program with many rules","A faster kind of internet"],1,"AI learns patterns from examples, which is why it can handle language and predictions — and why it can also guess wrongly."],
+  ["In your email helper, what is the trigger?",["You pressing send","The AI writing a draft","A new email arriving","Saving a copy of the reply"],2,"The trigger is the event that starts the chain. Everything after it — drafting, approving, sending — follows from that arrival."],
+  ["Why keep a human approval step before sending?",["It makes the system slower and safer-looking","AI can invent facts or promise things you never agreed to","Email cannot be sent by software","Approval is required by law everywhere"],1,"Your approval is the safety switch. AI drafts well but can hallucinate details; your yes protects your name."],
+  ["Which is the best first automation?",["Paying supplier invoices automatically","Drafting replies to routine emails for your approval","Signing contracts on your behalf","Deleting old emails unread"],1,"Frequent, rule-based and low-risk wins. Drafting with approval saves time while keeping you in control."],
+  ["Automation without AI is best compared to…",["A smart assistant","A conveyor belt moving work step to step","A library","A calculator"],1,"Automation moves work along; AI adds understanding and drafting. Together they make your helper."]]},
+{id:2,month:1,mins:50,ebook:"Ebook Part 1 · pp. 4–8",title:"Generative AI, LLMs & How AI “Thinks”",
+ theme:"Meet the language brain behind your assistant — and its limits.",
+ objectives:["Place Generative AI on the AI family tree","Explain what an LLM is and how it produces text","Know why AI answers can sound perfect yet be wrong","Choose the right kind of AI tool for a task"],
+ theory:[
+  ["The AI family tree","AI is the big family. Inside it, machine learning learns patterns from data. Inside that, deep learning uses large neural networks — layers of simple units that together recognise complex patterns. Generative AI is the branch that creates new content: text, images, audio and code. Chat assistants live here. Agentic AI, which you meet in Month 2, adds goals, tools and loops so the AI can plan and act, not just answer."],
+  ["What an LLM really does","A large language model — LLM — is trained on enormous amounts of text. It learns which words tend to follow which, in which contexts. When you prompt it, it predicts a sensible continuation, word by word. That is why it writes fluent emails and cover letters: it has seen the shape of millions of them. It is also why it can invent a grant deadline: a plausible-sounding date is a good prediction, even when it is not a true one. Fluency is not truth."],
+  ["Tokens, context and memory","LLMs read text in chunks called tokens, roughly three-quarters of a word each. The context window is how much the model can hold in mind at once — your prompt, the email you pasted, and the conversation so far. When a chat grows very long, early details can fall out of view, which is why important facts should be repeated in the prompt itself. A fresh chat with a clear brief often beats a long, confused one."],
+  ["Picking the right tool for the job","Use a chat assistant for drafting, summarising and brainstorming. Use image tools for pictures, transcription tools for voice notes, and spreadsheet AI for numbers. The skill is not memorising brand names — tools change monthly — it is matching the job to the capability: language jobs to LLMs, pattern jobs to analysis tools, and repeated multi-step jobs to agents and automations. Your stack gets built properly in Week 5."]],
+ diagram:{labels:["AI","Machine learning","Generative AI","LLM assistant"],caption:"The family tree: each ring sits inside the one before it. Your email helper is an LLM assistant."},
+ scenes:[["Trained on mountains of text","The LLM studied books, articles and conversations to learn how language fits together."],
+  ["It predicts what comes next","Given your prompt, it builds an answer word by word, choosing likely continuations."],
+  ["Fluent is not the same as true","A confident sentence can still contain an invented date, name or qualification."],
+  ["Your job: brief and verify","You supply real facts and check the output. That partnership is the whole course."]],
+ practical:{title:"Interview your LLM",steps:["Ask your AI assistant to summarise a long email or article in 2 lines","Ask it the same question twice in fresh chats and compare answers","Ask something it cannot know (your private plans) and watch how it responds","Write down one strength and one limit you observed"],
+  note:"What your LLM did well, and where it guessed:"},
+ quiz:[
+  ["Generative AI is the branch of AI that…",["Only plays games","Creates new content such as text and images","Controls robots","Stores files"],1,"Generative AI creates; chat assistants, image makers and code helpers all live on this branch."],
+  ["An LLM produces text by…",["Searching a database of perfect answers","Predicting likely next words from patterns it learned","Copying one author's writing","Asking other AIs"],1,"Word-by-word prediction explains both its fluency and its occasional inventions."],
+  ["Why can an LLM invent a deadline confidently?",["It wants to deceive you","A plausible date is a good prediction even if untrue","Deadlines are secret","It reads your calendar"],1,"It optimises for sounding right, not for being right. Verification is your job."],
+  ["Your chat has grown long and the AI forgets your details. Best fix?",["Type in capital letters","Start fresh with a clear brief repeating the key facts","Send the same message ten times","Give up on AI"],1,"Context windows are limited. A fresh, complete brief restores the facts that matter."]]},
+{id:3,month:1,mins:55,ebook:"Ebook Part 2 · pp. 9–12",title:"Prompt Engineering with R-C-T-F",
+ theme:"Brief AI like a professional: Role, Context, Task, Format.",
+ objectives:["Write prompts using Role, Context, Task and Format","Turn a weak prompt into a strong one","Add safety rules that stop invention","Iterate: improve a draft with follow-up prompts"],
+ theory:[
+  ["A prompt is a brief, not a wish","“Reply to this email” forces the AI to guess: reply saying what, in what tone, how long? Guessing is where mistakes are born. Prompt engineering is simply briefing properly. The formula you already used for your grant prompt is R-C-T-F. Role: who the AI should be (“You are my grant assistant”). Context: the real facts it may use. Task: exactly what to produce. Format: length, tone and structure. Clear brief in, good work out."],
+  ["Context is where truth lives","The AI can only be accurate about facts you give it. Paste the email, the job advert, your real business details — then instruct it to use only those. Your grant prompt worked because the context was yours: software for individuals, corporate bodies and small business owners, exam study guides, cloud storage and licensed software. Without that, the AI fills gaps with plausible inventions. Feed it facts; forbid guessing."],
+  ["Safety lines that protect you","Add three guardrails to important prompts. First: “Use only the details provided.” Second: “Flag anything missing instead of inventing it.” Third: “Wait for my approval before anything is sent.” These lines turn the AI from an eager guesser into a careful assistant that shows you the gaps. In applications, a flagged gap is gold — it tells you exactly what to supply next."],
+  ["Iteration: drafts are conversations","First drafts are starting points. Iteration prompts refine them: “Make it under 120 words”, “More formal, keep every fact”, “Give me three opening lines to choose from”. Change one thing at a time so you can see what helped. Keep the versions you like — your prompt library (in this portal) grows into a personal asset you reuse for every email, job and grant application."]],
+ diagram:{labels:["Role","Context","Task","Format"],caption:"R-C-T-F: the four parts of a strong brief. Add safety lines for anything important."},
+ scenes:[["Weak prompt, wild guessing","“Reply to this email” leaves tone, length and content to chance."],
+  ["Add the Role and Context","“You are my assistant. Here is the email and my real details…” Now it has ground to stand on."],
+  ["Add Task and Format","“Summarise in 2 lines, draft a reply under 80 words, warm tone.” The shape is decided."],
+  ["Add the safety lines","“Flag missing facts. Wait for my approval.” Guessing is now against the rules."]],
+ practical:{title:"Write two R-C-T-F prompts",steps:["Write an email-reply prompt using all four R-C-T-F parts","Write a job-application prompt that uses only your real CV details","Run one prompt and iterate twice (shorter, then warmer)","Save both final prompts in the notes box for your library"],
+  note:"Your two polished R-C-T-F prompts:"},
+ quiz:[
+  ["In R-C-T-F, the C stands for…",["Creativity","Context — the real facts the AI may use","Commands","Checking"],1,"Context is where truth lives. Without your facts, the AI fills gaps with inventions."],
+  ["Which prompt will get the better cover letter?",["Write me a cover letter","You are my career assistant. Using only my CV details below, match my real experience to this job, under 250 words, flag gaps instead of inventing","Make me sound impressive","Cover letter please, urgent"],1,"Role, context, task, format and a safety rule — exactly the prompt you recognised in Lesson 3."],
+  ["“Flag anything missing instead of inventing it” helps because…",["It makes answers longer","Gaps become visible so you can supply real facts","The AI works faster","It sounds professional"],1,"A flagged gap is useful information. An invented fact is a hidden risk."],
+  ["The best way to improve a draft is to…",["Start over every time","Iterate: one clear change per follow-up prompt","Add more exclamation marks","Ask for it in another language"],1,"Small, single changes let you see what helped and keep what already works."],
+  ["Format instructions should include…",["Only the topic","Length, tone and structure","Your password","Nothing — AI decides"],1,"“Under 80 words, warm tone, bullet points” removes three guesses at once."]]},
+{id:4,month:1,mins:50,ebook:"Ebook Part 2 · pp. 9–12",title:"Hallucinations, Safety & Verification",
+ theme:"AI's biggest danger — and your four checks that defeat it.",
+ objectives:["Define a hallucination and spot one","Run the 4 checks: Facts, Source, Promise, Voice","Protect private information when using AI","Decide what AI may never do in your name"],
+ theory:[
+  ["What a hallucination is","A hallucination is when AI confidently invents something that is not true: five years of experience you do not have, a grant deadline that does not exist, a qualification you never earned. It does not sound unsure — it sounds perfect, and that is the danger. Hallucinations happen because the model predicts plausible text; when facts are missing, plausibility fills the hole. Your defence is not fear. It is a checking habit."],
+  ["Your four checks","Before anything is sent, run four checks. Facts: is every name, date and number true? Source: did it come from my real details, or did the AI guess? Promise: is it promising something I did not agree to — a price, a deadline, a meeting? Voice: does it sound like me? You used these on your grant introduction and confirmed every fact was true. That two-minute habit is what separates safe AI users from sorry ones."],
+  ["Privacy: what not to paste","Treat AI chats like a helpful stranger: useful, but not your diary. Do not paste passwords, bank details, identity numbers or other people's private information. For applications, share the details the task needs — your experience, your business description — and remove what it does not. Many tools offer settings to limit training on your data; learn where yours are. When in doubt, describe the situation without the sensitive numbers."],
+  ["Your never-list","Write a personal never-list now, while it is calm: never send without my approval; never invent qualifications, dates or prices; never promise discounts or deadlines; never share my private details. Put these lines inside your prompts and, later, inside your automations as rules. Month 1 ends with you able to brief AI and verify it. That is the foundation every agent and automation in Month 2 stands on."]],
+ diagram:{labels:["Facts","Source","Promise","Voice"],caption:"The four checks. Run them on every draft before your approval."},
+ scenes:[["A perfect-sounding draft","The grant letter reads beautifully — and claims a customer number you never gave."],
+  ["Check the facts","Names, dates, numbers: each one must trace back to something real."],
+  ["Check the promise","Did it promise a delivery date or price you never agreed? Remove or confirm it."],
+  ["Approve with confidence","Checked drafts earn your yes. Unchecked drafts never leave the building."]],
+ practical:{title:"Fact-check like a detective",steps:["Take an AI draft (your grant introduction is perfect)","Run the 4 checks and mark anything you cannot verify","Write your personal never-list of 4 rules","Paste the never-list into your notes for every future prompt"],
+  note:"Your never-list and what the 4 checks caught:"},
+ quiz:[
+  ["A hallucination is…",["AI refusing to answer","AI confidently inventing something untrue","A spelling mistake","AI asking a question"],1,"Confidence plus invention is the danger — it reads perfectly while being wrong."],
+  ["Your draft claims experience you do not have. You should…",["Send it — everyone exaggerates","Remove it and check every other fact before sending","Ask AI to make it sound even better","Delete your whole application"],1,"Exactly your Lesson 4 answer. One invention means the whole draft needs checking."],
+  ["Which should you never paste into an AI chat?",["Your business description","A job advert","Your bank password","An email you need summarised"],2,"Passwords and identity numbers never belong in prompts. Share only what the task needs."],
+  ["The Promise check asks…",["Is the grammar correct?","Is it committing me to something I did not agree to?","Is it long enough?","Does it rhyme?"],1,"Prices, deadlines and meetings promised by AI become your problem once sent."],
+  ["The safest overall workflow is…",["AI writes and sends instantly","AI drafts, you verify, you approve, then it sends","You write everything by hand forever","AI decides, you watch"],1,"Draft → verify → approve → send. The golden chain from Week 1, now with checks inside it."]]},
+{id:5,month:2,mins:55,ebook:"Ebook Part 4 · pp. 18–19",title:"Your AI Tools Stack for Everyday Work",
+ theme:"Choose a small, reliable toolkit instead of chasing every new app.",
+ objectives:["Build a tools stack by job, not by brand","Compare tools on quality, cost and privacy","Use AI inside email, documents and spreadsheets","Keep a simple tool audit you update quarterly"],
+ theory:[
+  ["Jobs first, brands second","A tools stack is the small set of AI tools you actually use, organised by job: one assistant for writing and thinking, one for documents and files, one for meetings or voice notes, one for images or design, and your automation platform from Week 7. Beginners drown by collecting apps. Professionals pick one tool per job, learn it deeply, and only switch when a real need appears. Your stack should fit on an index card."],
+  ["How to judge a tool","Test any tool with your real work, not its demo. Give two assistants the same email to summarise and the same grant paragraph to draft; compare accuracy, tone and how honestly each flags missing facts. Then check the boring things that matter: price after the free trial, whether your data trains their models, export options, and whether it connects to your email and files. A tool you cannot leave is a tool that owns you."],
+  ["AI inside the apps you already use","Much of your stack may already be switched on: AI drafting inside email, summarising inside documents, formulas and insights inside spreadsheets, captions inside meetings. These built-in helpers see your context directly, which makes them fast — and makes your Week 4 checks even more important, because one click can send. Use them for first drafts and summaries; keep approval for anything leaving your name."],
+  ["Your quarterly audit","Every three months, spend thirty minutes auditing: which tools did I use weekly, which am I paying for and ignoring, what new job appeared? Cancel the unused, upgrade the bottleneck, and note one skill to learn next. For your business — software and exam study guides — the stack that matters is writing, documents, customer replies and simple design. Small, known and paid-for beats large, shiny and forgotten."]],
+ diagram:{labels:["Write","Documents","Voice","Design","Automate"],caption:"One tool per job. Five jobs cover almost everything a small business needs."},
+ scenes:[["List your weekly jobs","Emails, applications, documents, study-guide content, customer replies."],
+  ["Match one tool to each job","No duplicates. Depth beats collection every time."],
+  ["Test with real work","Same email, same grant paragraph — compare honesty and accuracy."],
+  ["Audit every quarter","Cancel the unused, upgrade the bottleneck, keep the card small."]],
+ practical:{title:"Build your index-card stack",steps:["List your five weekly AI jobs","Name your current tool for each (or 'none yet')","Run one head-to-head test on a real email summary","Write your stack and one tool to cancel or learn"],
+  note:"My tools stack, job by job:"},
+ quiz:[
+  ["A good tools stack is organised by…",["Newest releases","Jobs you actually do each week","Most expensive first","What influencers use"],1,"Jobs first, brands second. One tool per job, learned deeply."],
+  ["The fairest way to compare two AI assistants is…",["Read their adverts","Give both the same real task and compare results","Pick the prettier logo","Use both forever"],1,"Real work reveals accuracy and honesty that demos hide."],
+  ["Built-in email AI is risky mainly because…",["It is slow","One click can send an unchecked draft in your name","It uses colour","It needs internet"],1,"Speed plus your name equals mandatory checks before sending."],
+  ["A quarterly tool audit should…",["Buy every new app","Cancel unused tools and upgrade the real bottleneck","Delete your files","Change everything at once"],1,"Small, known and used beats large, shiny and forgotten."]]},
+{id:6,month:2,mins:60,ebook:"Ebook Part 3 · pp. 13–17",title:"From Prompt to Agent: Goals, Steps & Tools",
+ theme:"Give AI a goal and watch it plan — while you hold the reins.",
+ objectives:["Explain what makes an agent different from a chatbot","Give an agent a goal, tools and boundaries","Use the plan → act → check loop safely","Design your application agent on paper"],
+ theory:[
+  ["Chatbot answers, agent pursues","A chatbot responds to one prompt at a time. An agent receives a goal — “prepare this grant application for my approval” — then plans steps, uses tools (reading files, searching, drafting), checks its own progress and continues until the goal is met or it needs you. The difference is not intelligence; it is loop and tools. That power is exactly why agents need boundaries written as clearly as goals."],
+  ["The agent loop","Agents work in a loop: plan the next step, act using a tool, observe the result, decide what is next. Reading a job advert, listing requirements, drafting a cover letter from your CV, flagging missing details — each turn of the loop is small and checkable. When a step fails, a good agent retries differently or asks you, rather than ploughing ahead. Watching the loop's steps is how you supervise without doing the work yourself."],
+  ["Boundaries are part of the design","Every agent brief needs four boundaries. Scope: what it may touch (this application, these files). Tools: what it may use (read email, draft — not send). Stops: when it must pause and ask (missing facts, unclear eligibility, any promise). Budget: how long or how much it may spend. Your never-list from Week 4 becomes the agent's constitution. An agent without boundaries is an employee without a job description."],
+  ["Your application agent, on paper","Design before you build. Goal: application ready for approval. Inputs: the advert or grant guidelines plus your real details. Steps: extract requirements, check eligibility and deadline, draft, flag gaps, present for approval. Tools: read, write drafts, save copies. Stops: anything missing, unclear or promising. Week 8 turns this paper design into a working system; this week, clarity on paper is the achievement."]],
+ diagram:{labels:["Goal","Plan","Act","Check","Approve"],caption:"The agent loop — plan, act, check — inside boundaries you set, ending at your approval."},
+ scenes:[["Give the goal","“Prepare this job application for my approval using only my CV.”"],
+  ["The agent plans","Requirements first, then matching experience, then the draft."],
+  ["It acts and checks","Each step is small: read, list, draft, flag the missing certificate date."],
+  ["It stops for you","Gaps and the final draft come to you. Nothing sends itself."]],
+ practical:{title:"Design your application agent",steps:["Write the agent's goal in one sentence","List its steps in order (at least five)","Write its scope, tools, stops and budget","Mark exactly where your approval sits in the loop"],
+  note:"My application agent design:"},
+ quiz:[
+  ["An agent differs from a chatbot because it…",["Is always smarter","Pursues a goal through planned steps and tools","Never makes mistakes","Needs no instructions"],1,"Loop plus tools plus goal — that is the agent difference."],
+  ["The agent loop is…",["Guess, send, hope","Plan, act, observe, decide","Read, delete, repeat","Ask, wait, forget"],1,"Small checkable steps, observed each turn, keep you in supervision."],
+  ["Which boundary matters most for applications?",["Font choice","Stop and ask when facts are missing or unclear","Work only at night","Use long words"],1,"Missing facts are where hallucinations breed. Stops protect you."],
+  ["Before building an agent you should…",["Buy the most expensive platform","Design goal, steps and boundaries on paper","Give it your passwords","Let it send one test application"],1,"Paper clarity first. Week 8 builds what you design here."]]}
+];
+WEEKS.push(
+{id:7,month:2,mins:60,ebook:"Ebook Part 5 · pp. 20–23",title:"Automation Platforms & Workflows",
+ theme:"Connect your apps so work flows without you carrying it.",
+ objectives:["Explain triggers, actions, filters and branches","Read a workflow diagram like a map","Choose between no-code platforms wisely","Plan error handling before you switch anything on"],
+ theory:[
+  ["The anatomy of a workflow","Every automation platform — the visual builders that connect your apps — uses the same anatomy. A trigger watches for an event: new email, new form entry, a time of day. Actions do things: create a draft, add a spreadsheet row, send you a notification. Filters decide whether to continue (“only if the email mentions an application”). Branches split paths (“job advert goes here, grant opportunity goes there”). Learn these four words and every platform becomes readable."],
+  ["Reading the map before building","Draw your workflow as boxes and arrows before touching any platform. For your email helper: new email → AI summarises and classifies → if application-related, draft reply and notify you → you approve → send and log. Drawing exposes missing steps cheaply: where does the copy get saved? What happens to emails that are not applications? Ten minutes with paper saves an hour of clicking in the wrong direction."],
+  ["Choosing a platform","Judge platforms on four things: does it connect to your email and files, how clear is its visual builder, what does it cost at your volume, and can you export or leave easily. Start with the free tier of one well-known builder and rebuild the same small workflow twice — the second build teaches more than the first. Platform loyalty is wasted; workflow thinking transfers everywhere, including to code later if you choose it."],
+  ["When things break — and they will","Automations fail quietly: a changed password, a full inbox, an AI step returning nonsense. Design for it. Add a notification when a run fails, keep a log of what was sent and when, and test with harmless examples before real ones. Most importantly, keep approval steps on anything leaving your name, so a broken workflow produces a draft you ignore — not a message you regret. Reliability is a design choice, not luck."]],
+ diagram:{labels:["Trigger","Filter","AI step","Notify you","Log"],caption:"Workflow anatomy: trigger, filter, actions, and a log so nothing fails silently."},
+ scenes:[["The trigger watches","A new email lands. The workflow wakes up on its own."],
+  ["The filter decides","Application-related? Continue. Newsletter? File it quietly."],
+  ["Actions do the work","Summarise, draft, notify you — in order, every time."],
+  ["The log remembers","What ran, what was sent, what failed. No silent surprises."]],
+ practical:{title:"Draw your workflow map",steps:["Draw boxes and arrows for your email helper","Label the trigger, filter, AI step and approval","Add where copies and logs are saved","Write what happens when a step fails"],
+  note:"My workflow map, step by step:"},
+ quiz:[
+  ["In a workflow, a filter…",["Sends email","Decides whether the workflow should continue","Stores passwords","Draws diagrams"],1,"Filters guard the path: only application emails continue to drafting."],
+  ["Why draw the workflow on paper first?",["Paper is traditional","Missing steps are cheap to fix on paper, costly in a platform","Platforms require drawings","It impresses clients"],1,"Ten minutes mapping saves an hour of building the wrong thing."],
+  ["A broken automation should ideally produce…",["A sent message you regret","A draft you can ignore plus a failure notification","Silence","A deleted inbox"],1,"Approval steps and failure alerts turn breakage into a shrug, not a crisis."],
+  ["The most transferable automation skill is…",["Memorising one platform's menus","Workflow thinking: triggers, filters, actions, logs","Typing speed","Buying premium tiers"],1,"Platforms change; the anatomy stays the same everywhere."]]},
+{id:8,month:2,mins:75,ebook:"Ebook Part 5 · pp. 20–23",title:"Build: Your Email + Application Helper",
+ theme:"Your running project becomes a real, working system.",
+ objectives:["Assemble the email helper end to end","Add job and grant tracks with shared safety rules","Test with harmless examples before real use","Keep records of everything sent"],
+ theory:[
+  ["Assembling the helper","This week the pieces join. Trigger: new email. AI step one: summarise in two lines, flag urgency, classify — job, grant, customer or other. AI step two: draft the reply or application material using your R-C-T-F prompts and real details. Your step: review with the four checks and approve. Action: send, then log what was sent, to whom, and when. Build it in your platform from Week 7, or run it semi-manually with prompts — the system design is identical either way."],
+  ["Two tracks, one constitution","Your job track: advert → requirements list → tailored draft from your real CV → approval → send → follow-up date logged. Your grant track: opportunity → eligibility and deadline check → draft from your real business details → approval → submit → copy and deadline record kept. Both tracks share one constitution: never invent, never send without your yes, flag gaps, keep copies. Shared rules, separate paths — that is clean system design."],
+  ["Testing like a professional","Never test on a real opportunity. Send yourself practice emails: a fake job advert, a pretend grant call, an angry customer note, a newsletter. Watch classification, drafts and flags. Deliberately include missing information and confirm the system asks instead of inventing. Only when practice runs bore you with their correctness do real applications enter the system. Boring is the goal; boring means reliable."],
+  ["Records are your memory","Every sent item gets a log line: date, recipient, what was sent, follow-up date. This log becomes gold — grant reports ask what you submitted, employers reply weeks later, and future-you deserves to know exactly what past-you promised. A simple spreadsheet is enough. The helper saves you drafting time; the log saves you from confusion. Both are the system."]],
+ diagram:{labels:["Email in","Classify","Draft","Approve","Send + log"],caption:"Your helper end to end. Two tracks — job and grant — share one safety constitution."},
+ scenes:[["Practice emails first","Fake advert, pretend grant, tricky customer. The system learns safely."],
+  ["Classification sorts the stream","Job, grant, customer, other — each to its own track."],
+  ["Drafts arrive for approval","With gaps flagged, never filled by invention."],
+  ["Send, log, follow up","Every promise recorded, every follow-up dated."]],
+ practical:{title:"Run your helper on practice material",steps:["Create three practice items: job advert, grant call, customer email","Run each through classify → draft → your 4 checks","Confirm missing facts were flagged, not invented","Start your sent-items log with these practice runs"],
+  note:"Practice run results and what to fix:"},
+ quiz:[
+  ["The first AI step in your helper should…",["Send a reply","Summarise, flag urgency and classify the email","Delete newsletters","Guess the sender's mood"],1,"Understanding before drafting. Classification routes each email to its track."],
+  ["Job and grant tracks share…",["The same draft text","One constitution: never invent, approve before sending, keep copies","The same deadline","Nothing"],1,"Separate paths, shared safety rules — clean design."],
+  ["Why test with practice applications first?",["Real ones are boring","Mistakes on practice material cost nothing","Platforms require it","Practice is faster"],1,"Boring, correct practice runs earn the right to handle real opportunities."],
+  ["Your sent-items log should record…",["Only successes","Date, recipient, what was sent and follow-up date","Your passwords","AI's opinions"],1,"The log is your memory for follow-ups, reports and promises made."],
+  ["If the helper cannot find a required fact, it must…",["Invent a plausible one","Flag it and wait for you","Skip the application silently","Ask the employer"],1,"Flag and wait — the rule that makes the whole system trustworthy."]]},
+{id:9,month:3,mins:60,ebook:"Ebook Part 6 · pp. 24–28",title:"Data, Documents & Knowledge Systems",
+ theme:"Teach AI from your own files — carefully and accurately.",
+ objectives:["Organise files so AI (and humans) can find truth","Understand retrieval: AI answering from your documents","Use spreadsheets with AI without corrupting numbers","Build a small knowledge base for your business"],
+ theory:[
+  ["Garbage in, gospel out","AI answers are only as good as the material you feed them. A folder of clearly named, current documents — price list, business description, CV versions, grant guidelines — produces accurate drafts. A pile of duplicates named “final_v2_REAL” produces confident confusion. Spend one hour organising: one home for source-of-truth documents, dates in filenames, old versions archived. Organisation is unglamorous and it is half of all AI quality."],
+  ["Retrieval: answering from your documents","Modern tools can search your files and answer using what they find — often called retrieval or RAG. Ask “what did we promise this customer?” and the AI finds the email and quotes it. The magic is grounding: answers tied to your documents hallucinate far less. The duty remains yours: check the quoted source, because retrieval can grab the wrong document with total confidence. Ask for citations and read them."],
+  ["Spreadsheets: numbers need guards","AI is brilliant at explaining spreadsheet formulas and spotting patterns, and careless with arithmetic at scale. Let it suggest formulas, categories and summaries — then verify totals with the spreadsheet's own calculations, never the AI's mental maths. Keep raw data untouched on one sheet and analysis on another, so experiments cannot corrupt records. Your application log from Week 8 is the perfect practice dataset."],
+  ["Your business knowledge base","Gather the documents your helper reaches for weekly: business description, services and prices, exam study guide catalogue, standard replies, application history. This small, maintained collection turns every prompt from “explain everything again” into “use the knowledge base”. Update it when facts change — a stale price list inside a knowledge base is a hallucination with a filing cabinet. Review monthly; retire what is wrong."]],
+ diagram:{labels:["Organise","Retrieve","Answer","Cite","Verify"],caption:"Grounded answers: your documents first, AI second, your verification always."},
+ scenes:[["One home for truth","Current price list, business description, CV — named and dated."],
+  ["Ask from your files","“What did we promise?” The AI searches before it speaks."],
+  ["Citations show the source","Every claim points to a document you can open."],
+  ["You verify the quote","Right document? Current version? Then approve."]],
+ practical:{title:"Build your knowledge base starter",steps:["Create one folder: business description, prices, services, CV","Rename files with clear names and dates","Ask AI three questions answered only from these files","Check every citation against the real document"],
+  note:"My knowledge base contents and test results:"},
+ quiz:[
+  ["AI answer quality depends most on…",["Asking politely","The accuracy and organisation of material you provide","Longer prompts always","Newer laptop"],1,"Garbage in, gospel out. Organised truth produces grounded drafts."],
+  ["Retrieval (RAG) reduces hallucinations because…",["It is newer","Answers are grounded in your actual documents","It types slower","It uses bigger fonts"],1,"Grounded in sources beats predicting from memory — still verify citations."],
+  ["For spreadsheet totals you should trust…",["AI's mental arithmetic","The spreadsheet's own formulas, checked by you","The first number shown","Rounded guesses"],1,"AI suggests formulas; the sheet calculates; you verify."],
+  ["A stale price list in your knowledge base is…",["Harmless","A hallucination waiting to be sent to customers","A backup","Required"],1,"Maintained truth only. Review monthly, retire what changed."]]},
+{id:10,month:3,mins:65,ebook:"Ebook Part 6 · pp. 24–28",title:"Business Automation Systems That Pay",
+ theme:"From one helper to a business that runs lighter.",
+ objectives:["Map customer journeys and find automation points","Automate follow-ups, support drafts and content","Measure time saved and money earned","Sell automation value without overpromising"],
+ theory:[
+  ["Follow the customer's journey","Draw how a customer finds you, asks questions, buys, and returns. At each step ask: is this frequent, rule-based and low-risk? Enquiry replies, study-guide recommendations, payment confirmations, gentle follow-ups and review requests usually qualify. Your exam study guide business, for example, can draft answers to common questions from your knowledge base — with approval — while you handle the personal conversations that build loyalty."],
+  ["Support and content, drafted not dumped","AI drafts; your voice decides. Build a library of approved answers for the ten questions customers ask most, then let AI personalise from those. For content, AI outlines and drafts study tips or product explanations from your real material; you edit for accuracy and warmth. The line is honesty: content that teaches truly builds a brand; content invented to fill a feed erodes one. Quality you can defend beats volume you cannot."],
+  ["Measure or it is a hobby","Track three numbers monthly: hours saved, response time, and applications or sales the system touched. If your helper drafts ten replies a week saving fifteen minutes each, that is over ten hours a month returned to building products. Numbers tell you where to automate next and when a paid tool earns its price. They also become portfolio evidence in Week 12 and grant-report gold."],
+  ["Offering automation to others","Your skills are sellable: small businesses around you drown in the same email and follow-up work. Start with one clear offer — an email-and-enquiry helper with approval steps — priced on time saved, delivered with the safety rules you live by. Never promise full autopilot where reputation is at stake; your honesty about human approval is the selling point, not a weakness. Clients buy calm, not magic."]],
+ diagram:{labels:["Enquiry","Draft reply","Approve","Follow up","Review"],caption:"A customer journey with automation at the frequent, low-risk steps."},
+ scenes:[["Map the journey","Find, ask, buy, return — where does work pile up?"],
+  ["Draft from approved answers","Ten common questions, answered in your voice, personalised by AI."],
+  ["Measure the saving","Hours returned, faster replies, more applications sent."],
+  ["Offer it to others","One clear helper, honest approval steps, priced on time saved."]],
+ practical:{title:"Map and measure one business flow",steps:["Draw your customer journey in five steps","Mark frequent, rule-based, low-risk points","Draft approved answers for three common questions","Estimate hours saved per month and write the number down"],
+  note:"My customer journey map and time-saving estimate:"},
+ quiz:[
+  ["The best business automation points are…",["Rare and emotional","Frequent, rule-based and low-risk","The owner's favourite tasks","Whatever is newest"],1,"Same rule as Week 1, now applied across the whole customer journey."],
+  ["AI content for your business should be…",["Invented to fill the feed","Drafted from your real material and edited by you","Copied from competitors","Published unchecked daily"],1,"Defensible quality builds brands; invented volume erodes them."],
+  ["Measuring hours saved matters because…",["It looks good in reports only","It guides what to automate next and proves value","AI requires it","Clients demand spreadsheets"],1,"Numbers turn a hobby into a system — and into portfolio evidence."],
+  ["When selling automation, your approval step is…",["A weakness to hide","A selling point: calm and safety clients can trust","Optional to mention","A reason to discount"],1,"Clients buy calm, not magic. Honesty about approval wins trust."]]},
+{id:11,month:3,mins:60,ebook:"Ebook Part 6 · pp. 24–28",title:"Testing, Costs, Privacy & Responsible AI",
+ theme:"Keep your systems accurate, affordable and worthy of trust.",
+ objectives:["Test automations with edge cases, not just happy paths","Estimate and control AI running costs","Apply privacy and consent basics","Write an AI use policy for your business"],
+ theory:[
+  ["Test the edges, not just the middle","Happy-path testing — one normal email — proves little. Edge cases reveal character: the email with missing information, the grant you are ineligible for, the customer asking for a discount you never offered, the message in another language. Feed your system ten tricky cases and record pass or fail. Every failure becomes a new rule or a new stop. Systems earn trust at the edges, where real life actually happens."],
+  ["Know what your AI costs","AI tools charge by subscription or by usage — tokens in, tokens out. Your helper summarising fifty emails a week is cheap; an agent looping carelessly overnight is not. Set budgets and alerts where platforms allow, choose smaller faster models for sorting and bigger ones only for final drafts, and review the bill monthly against hours saved from Week 10. Cost control is what lets a small business keep its systems running."],
+  ["Privacy and consent, plainly","Collect only data you need, keep it only as long as needed, and tell people what you are doing. Customer emails used to draft replies is normal business; selling or sharing their details is not. When AI helps write to customers, the message must still be true and yours — approval keeps it so. Laws differ by place, but the principle travels: treat other people's information the way you want yours treated."],
+  ["Your one-page AI policy","Write it down: what AI may draft, what it may never send alone, what data never enters prompts, who approves, how errors are fixed and apologised for. One page, plain language, shared with anyone who works with you. This policy protects customers, guides helpers and impresses grant reviewers, who increasingly ask how applicants use AI responsibly. Responsibility, documented, becomes an advantage."]],
+ diagram:{labels:["Test edges","Set budgets","Guard privacy","Write policy"],caption:"Trust is engineered: edge-case tests, cost limits, privacy care, a written policy."},
+ scenes:[["Feed it tricky cases","Missing facts, ineligible grant, discount you never offered."],
+  ["Watch the meter","Budgets and alerts stop a looping agent eating your month."],
+  ["Guard people's data","Need-to-know only, kept briefly, never sold or shared."],
+  ["Write the policy","One page that protects customers and impresses reviewers."]],
+ practical:{title:"Stress-test and write your policy",steps:["Create five edge-case inputs for your helper","Record pass/fail and the rule each failure teaches","Estimate your monthly AI cost versus hours saved","Draft your one-page AI use policy in the notes"],
+  note:"Edge-case results and my AI policy draft:"},
+ quiz:[
+  ["Edge-case testing matters because…",["Normal cases are dull","Real life fails at the edges: missing facts, odd requests","It uses more tokens","Platforms reward it"],1,"Systems earn trust where things get tricky, not where they are easy."],
+  ["A careless agent loop mainly threatens…",["Your typing speed","Your budget — usage costs can run away","Your screen","The weather"],1,"Budgets, alerts and right-sized models keep systems affordable."],
+  ["Customer data in your automations should be…",["Collected maximally, kept forever","Only what you need, kept briefly, never sold","Shared with other businesses","Pasted anywhere helpful"],1,"Need-to-know, short retention, no selling — the travelling principle."],
+  ["A written AI policy helps you…",["Avoid all work","Guide helpers, protect customers and impress reviewers","Replace approval steps","Hide AI use"],1,"Documented responsibility becomes a competitive advantage."]]},
+{id:12,month:3,mins:70,ebook:"Ebook Part 7 · pp. 29–30",title:"Portfolio, Career & Your 90-Day Launch",
+ theme:"Prove your skills, tell your story, plan the next quarter.",
+ objectives:["Assemble a portfolio from your course builds","Write your skills story for CVs and applications","Prepare interview and client talking points","Plan your next 90 days week by week"],
+ theory:[
+  ["Your portfolio is already built","Look back: a prompt library, an agent design, a workflow map, a working email-and-application helper, a knowledge base, edge-case test results and a written AI policy. That is a portfolio most beginners never assemble. Present each piece the same way: the problem, what you built, the safety rules inside it, and the measured result. Screenshots with private details removed, plus your logs' numbers, make it real."],
+  ["Telling your skills story","Employers and clients buy outcomes in plain words: “I built an email and application helper that drafts replies and grant applications from real details, flags missing facts, and never sends without approval — saving about ten hours a month.” Notice the structure: built what, how safely, with what result. Your grant applications gain the same strength: evidence of systems, not adjectives about passion."],
+  ["Talking points that hold up","Expect questions: What happens when AI is wrong? (Your four checks and approval step.) What would you automate first here? (Frequent, rule-based, low-risk — then measure.) How do you protect customer data? (Need-to-know, brief retention, policy.) Answer from your builds, not from theory. You have done the work; the interview is just narrating it honestly."],
+  ["The next 90 days","Month one: run your helper daily, log everything, fix one edge case a week. Month two: add one business flow from Week 10 and measure it. Month three: package one offer for other small businesses or apply your system to bigger grants and roles. Review monthly against numbers, keep learning one tool deeply, and teach someone else what you know — teaching cements mastery. Then take the final exam and claim your certificate."]],
+ diagram:{labels:["Builds","Evidence","Story","90-day plan"],caption:"Portfolio pieces become evidence; evidence becomes your story; story opens doors."},
+ scenes:[["Gather your builds","Prompts, agent design, helper, tests, policy — already a portfolio."],
+  ["Add the numbers","Hours saved, replies drafted, applications prepared."],
+  ["Tell it plainly","Built what, how safely, with what result."],
+  ["Launch the 90 days","Run, expand, package — one measured month at a time."]],
+ practical:{title:"Assemble your portfolio page",steps:["List your six strongest builds with problem and result","Write your three-sentence skills story","Draft answers to the three likely interview questions","Write your 90-day plan, one focus per month"],
+  note:"My portfolio list, skills story and 90-day plan:"},
+ quiz:[
+  ["A strong portfolio piece shows…",["Only a screenshot","Problem, what you built, safety rules and measured result","Your favourite colours","Tool logos"],1,"Evidence with numbers beats adjectives every time."],
+  ["Your skills story should lead with…",["Passion for AI","Built what, how safely, with what result","Every tool you have heard of","Your childhood"],1,"Outcomes in plain words are what employers and clients buy."],
+  ["“What happens when AI is wrong?” — your answer:",["It never is","Four checks, flagged gaps and approval before sending","We apologise afterwards","We switch tools"],1,"Your safety system is the answer — and you have run it for weeks."],
+  ["Month one of your 90-day plan is for…",["Buying more tools","Running the helper daily, logging and fixing edge cases","Rebranding","Resting"],1,"Daily use plus logs turns a course project into a business system."],
+  ["Teaching someone else helps because…",["It fills time","Teaching cements your own mastery","It is required","Students pay always"],1,"Explaining the golden chain locks it into your own thinking."]]}
+);
+var FINAL_EXAM=[
+ ["A new grant opportunity email arrives and your helper drafts an introduction claiming 500 customers you never mentioned. What failed?",["The trigger","Verification — an invented fact slipped past your checks","The log","The filter"],1,"Invented numbers are hallucinations. Facts and Source checks exist to catch exactly this."],
+ ["Which prompt is strongest for a job application?",["Write a cover letter, make me sound great","You are my career assistant. Using only my CV below, match my real experience to this advert, under 250 words, flag gaps","Cover letter urgent please","Copy a famous person's letter"],1,"Role, context from real details, task, format and a safety rule."],
+ ["Your agent keeps looping and spending budget overnight. The missing boundary was…",["Scope","Budget and stop conditions","Font size","Tools"],1,"Agents need budgets and stops, not just goals."],
+ ["An automation should send customer emails without approval when…",["It is in a hurry","Almost never — approval protects your name and promises","The customer is new","It is a weekend"],1,"Anything leaving your name keeps your yes in the chain."],
+ ["Retrieval from your documents helps mainly by…",["Making answers longer","Grounding answers in your real files with citations","Replacing verification","Speeding typing"],1,"Grounded plus cited — and you still verify the source."],
+ ["The best first automation for a small business is usually…",["Payroll","Frequent, rule-based, low-risk drafting with approval","Contract signing","Deleting records"],1,"The Week 1 rule, applied everywhere."],
+ ["An LLM's confident tone means…",["It verified the facts","Nothing about truth — fluency is prediction, not proof","It read your mind","A human wrote it"],1,"Fluency is not truth. Check facts, source, promise, voice."],
+ ["Your workflow filter should route grant emails to…",["The bin","The grant track: eligibility and deadline check first","Customers","Your personal inbox only"],1,"Classification routes; eligibility and deadlines come before drafting."],
+ ["Which belongs on your never-list?",["Never draft on Mondays","Never invent qualifications, dates or prices","Never use bullet points","Never summarise"],1,"Never invent, never send unapproved, never promise unagreed things."],
+ ["Measuring hours saved helps you…",["Impress the AI","Decide what to automate next and prove value","Avoid work","Fill spreadsheets"],1,"Numbers guide the next build and evidence the last one."],
+ ["A customer asks for a discount you never offered; the draft agrees. Which check catches it?",["Voice","Promise","Facts","Source"],1,"The Promise check: commitments you did not agree to."],
+ ["Edge-case testing means trying…",["Only perfect inputs","Missing facts, ineligible cases and odd requests","Bigger fonts","Faster clicking"],1,"Trust is earned at the edges."],
+ ["Customer data in automations should be…",["Kept forever just in case","Need-to-know, brief retention, never sold","Shared freely","Pasted into any tool"],1,"Privacy principle that travels across borders."],
+ ["Your portfolio's strongest evidence is…",["Tool logos","Problem, build, safety rules and measured result","Adjectives about passion","Course completion alone"],1,"Evidence with numbers tells your story."],
+ ["When a draft is nearly right, the professional move is…",["Start over","Iterate: one clear change per follow-up prompt","Send it anyway","Add exclamation marks"],1,"Iteration refines without losing what works."],
+ ["The golden chain, in order, is…",["Send → draft → approve → trigger","Trigger → AI drafts → you approve → action","Approve → trigger → send → draft","AI decides → sends → logs → you read"],1,"Trigger, AI, your approval, action — the whole course in one line."]];
+var GLOSSARY=[
+ ["Agent","AI given a goal, tools and a loop: it plans steps, acts, checks results and continues until done or it needs you."],
+ ["Automation","Work moving step to step without you carrying it, started by a trigger and finished by an action."],
+ ["Context window","How much text an LLM can hold in mind at once — your prompt, pasted material and conversation."],
+ ["Filter","A workflow guard that decides whether the process continues, e.g. only application emails proceed."],
+ ["Golden chain","Trigger → AI drafts → you approve → action. Your safety switch in every system."],
+ ["Hallucination","AI confidently inventing something untrue: a date, qualification or number that sounds perfect."],
+ ["Iteration","Improving a draft through follow-up prompts, one clear change at a time."],
+ ["Knowledge base","Your organised source-of-truth documents that AI answers and drafts from."],
+ ["LLM","Large language model: trained on vast text, predicts likely next words to produce fluent language."],
+ ["Never-list","Your written rules: never invent, never send unapproved, never promise unagreed things."],
+ ["Prompt","The brief you give AI. Strong prompts use R-C-T-F: Role, Context, Task, Format."],
+ ["R-C-T-F","Role, Context, Task, Format — the four parts of a professional prompt."],
+ ["Retrieval (RAG)","AI searching your documents and answering from what it finds, ideally with citations."],
+ ["Token","A chunk of text an LLM reads, roughly three-quarters of a word; usage is often priced in tokens."],
+ ["Trigger","The event that starts an automation: a new email, a form entry, a time of day."],
+ ["Workflow","Connected steps — trigger, filters, actions, logs — that move work from start to finish."]];
+var PROMPT_LIBRARY=[
+ {name:"Email reply helper (your blueprint prompt)",use:"Week 1 · daily email",text:"You are my assistant. Read this email. First, summarise it in 2 lines and tell me if it is urgent. Then draft a polite reply in simple, warm English. Keep the reply under 80 words. Do not invent any facts, dates, prices, or promises. If information is missing, write [I need to confirm this] instead of guessing. Wait for my approval before sending anything."},
+ {name:"Business / grant introduction (your first prompt pattern)",use:"Weeks 2–3 & 8 · grant track",text:"You are my grant assistant. My business helps individuals, corporate bodies and small business owners by providing software that makes work easier, for example exam study guides. If I receive this grant, it will help me buy cloud storage services and licensed software. Draft a short grant application introduction using only those details. Keep it under 200 words, in a warm and professional tone. Flag anything missing instead of inventing it, and wait for my approval before anything is sent."},
+ {name:"Job application cover letter",use:"Weeks 2–3 & 8 · job track",text:"You are my career assistant. Using only my CV details below, draft a cover letter for this job. Match my real experience to the job requirements, keep it under 250 words, and flag anything missing instead of inventing it. [Paste CV details] [Paste job advert]"},
+ {name:"Eligibility & deadline check",use:"Week 8 · before drafting",text:"You are my applications assistant. Read these grant guidelines. List: who is eligible, the deadline, required documents, and anything unclear. Compare eligibility with my details below and tell me honestly if I qualify. Do not guess — flag anything the guidelines do not state. [Paste guidelines] [Paste my details]"},
+ {name:"Iteration: shorten & warm",use:"Week 2 · refining drafts",text:"Improve the draft above: keep every fact exactly as it is, shorten it to under 120 words, and make the tone warmer. Do not add any new claims, numbers or promises. Show me only the revised draft."},
+ {name:"Fact-check my draft",use:"Week 3 · before approval",text:"You are my fact-checker. Compare this draft against the source details below. List every claim that is not supported by the source, every promise or commitment it makes, and anything that sounds unlike a real person. Do not rewrite yet — only report. [Paste draft] [Paste source details]"}];
+/* ================= CURRICULUM ALIGNMENT + EXPANSION =================
+   Aligned to Bolajoko's "AI & Automation — 3-Month Training" outline
+   (12 weeks · 3 sessions/week · 2 hours/session · 72 hours · no coding)
+   and expanded into a fuller course: session breakdowns, weekly outputs
+   with quality rubrics, worked examples, stretch tasks, capstone and
+   demo assessment. Existing theory, quizzes, explainers and diagrams are
+   re-mapped to the outline's week topics below. */
+MONTHS[0].title="Month 1 — AI Foundations";
+MONTHS[0].goal="What AI is and is not, prompting with goal/context/examples/format, writing and research you can trust, and your first images, voice and short video.";
+MONTHS[1].title="Month 2 — Automation";
+MONTHS[1].goal="Clean spreadsheet data, mapping a process end to end, no-code automations connecting forms, sheets, email and chat, and AI steps with human approval.";
+MONTHS[2].title="Month 3 — Applied Projects & Capstone";
+MONTHS[2].goal="A business FAQ assistant, earning with AI services, building and testing your capstone with real users, then portfolio and demo day.";
+var WEEK_EXTRA={
+1:{title:"What AI Is — and Is Not",theme:"Meet AI honestly: files, accounts, online safety, and comparing two assistants.",
+ objectives:["Explain what AI is and is not, in plain English","Organise files and accounts so AI work stays safe and findable","Apply online-safety rules: passwords, privacy, scams","Compare two AI assistants on the same real task"],
+ output:"A one-page 'My AI setup' sheet: accounts, file folders, safety rules, and your assistant comparison verdict.",
+ sessions:[["AI without the hype","Teach: what AI is/is not; the golden chain Trigger → AI → you approve → action","Practice: list three repetitive tasks from your week; star the frequent, rule-based, low-risk one","Review: explain AI in one sentence, out loud, without jargon"],
+ ["Files, accounts & safety","Teach: folder structure, clear filenames, strong passwords, two-step verification, spotting scams","Practice: create your course folders (Lessons, Outputs, Portfolio, Private) and tidy ten files","Review: run the safety checklist on every account you will use"],
+ ["Compare two assistants","Teach: how to judge an assistant — accuracy, honesty about gaps, tone, cost, privacy","Practice: give Muse and one other assistant (ChatGPT, Claude or Gemini) the same email to summarise and the same question; score both fairly","Review: choose your main assistant and write why"]],
+ example:"Your tutor Muse is part of this course: ask Muse to teach a topic in plain English, fact-check a draft, or plan your next automation — then approve before anything sends. Bolajoko's running project: a new email arrives (trigger), AI summarises and drafts a reply, Bolajoko checks and approves, then it sends. Every automation in this course keeps that approval step — draft → approve → send.",
+ mistakes:["Believing AI 'knows' things — it predicts plausible text, so it can invent facts","Pasting passwords, bank details or ID numbers into a chat","Collecting ten AI apps instead of learning one assistant deeply"],
+ terms:[["Generative AI","AI that creates new content: text, images, audio, video."],["LLM","Large language model — the text brain inside chat assistants."],["Two-step verification","A second proof it is you, beyond your password."]],
+ rubric:["Setup sheet lists accounts and folders clearly","Safety rules written in my own words","Both assistants tested on the identical task","Verdict gives a reason, not just a name"],
+ stretch:"Set up a password manager and turn on two-step verification everywhere; teach one person the golden chain.",
+ practical:{title:"Set up safely and compare assistants",steps:["Create course folders: Lessons, Outputs, Portfolio, Private","Turn on two-step verification for email and AI accounts","Write your safety rules: what never goes into a prompt","Test Muse and one other assistant on the same email summary","Complete your one-page 'My AI setup' sheet in the notes"],note:"My AI setup sheet — accounts, folders, safety rules, assistant verdict:"}},
+2:{title:"Prompting: Goal, Context, Examples, Format",theme:"Brief AI like a professional and build your library of 10 prompts.",
+ objectives:["Write prompts with goal, context, examples and format (R-C-T-F)","Turn a weak prompt into a strong one","Add safety lines that stop invention","Build and organise a personal library of 10 prompts"],
+ output:"A prompt library of 10 tested prompts, each with its purpose and one example result.",
+ sessions:[["The four-part brief","Teach: Role/Goal, Context, Task, Format — and why guessing causes mistakes","Practice: rewrite three weak prompts ('reply to this', 'write a letter') into full briefs","Review: swap-check — could a stranger run your prompt and get the same shape of answer?"],
+ ["Examples teach faster","Teach: showing one good example (few-shot) beats long explanations; iteration prompts","Practice: with Muse as your practice partner, draft your email-reply and grant-introduction prompts; iterate twice (shorter, warmer)","Review: keep the version that kept every fact and changed only what you asked"],
+ ["Build the library of 10","Teach: naming, tagging and storing prompts so future-you finds them in seconds","Practice: complete 10 prompts — email, summary, cover letter, grant, fact-check, lesson plan, caption, FAQ, spreadsheet help, meeting notes","Review: run each once; delete or fix any that invent facts"]],
+ example:"Your Lesson 5 grant prompt worked because the context was real: software for individuals, corporate bodies and small business owners, exam study guides, cloud storage and licensed software — plus 'flag anything missing instead of inventing it'.",
+ mistakes:["Asking for 'a cover letter' with no CV, no advert, no length","Letting AI invent qualifications to sound impressive","Saving prompts with names like 'prompt1' that mean nothing later"],
+ terms:[["Prompt","The brief you give AI."],["Context","The real facts AI may use — where truth lives."],["Iteration","Improving a draft with follow-up prompts, one change at a time."]],
+ rubric:["10 prompts, each named by its job","Every prompt states goal, context and format","Safety line present on anything sent in my name","Each prompt tested at least once"],
+ stretch:"Add example outputs to your three most-used prompts and share one prompt with a fellow learner for feedback.",
+ practical:{title:"Build your library of 10 prompts",steps:["Write prompts 1–3: email reply, summary, fact-check","Write prompts 4–6: cover letter, grant introduction, business letter","Write prompts 7–10: lesson/study help, social caption, FAQ answer, spreadsheet formula help","Run every prompt once and fix any that invent facts","List your 10 prompts with one-line purposes in the notes"],note:"My library of 10 prompts — names, purposes, best versions:"}},
+3:{title:"Writing & Research You Can Trust",theme:"Checking facts, protecting privacy, and producing a CV, a business letter and a fact-checked report.",
+ objectives:["Use AI for writing and research without surrendering judgement","Run the 4 checks: Facts, Source, Promise, Voice","Protect personal data and use AI honestly","Produce a CV, a business letter and a one-page fact-checked report"],
+ output:"Three documents: an updated CV, a business letter, and a one-page report with every claim checked against a source.",
+ sessions:[["Draft fast, check slowly","Teach: hallucinations; the 4 checks; asking AI for sources then opening them","Practice: fact-check an AI draft line by line; mark supported, unsupported, promised","Review: write your never-list (never invent, never send unapproved, never promise unagreed things)"],
+ ["CV and business letter","Teach: matching real experience to a job advert; business-letter structure and tone","Practice: draft your CV update and one business letter from your real details only","Review: read aloud — does it sound like you, and is every line true?"],
+ ["One-page research report","Teach: research questions, comparing sources, citing where each fact came from","Practice: research one topic for your business or studies; write one page with sources listed","Review: highlight any sentence you cannot trace to a source and fix or remove it"]],
+ example:"A grant introduction that claims '500 customers' you never mentioned fails the Facts check. Your approved draft passed because every claim traced back to details you supplied.",
+ mistakes:["Copying AI research without opening a single source","Letting AI add experience or qualifications to a CV","Pasting other people's private details into prompts"],
+ terms:[["Hallucination","AI confidently inventing something untrue."],["Citation","A pointer to the source a claim came from."],["Never-list","Your written rules AI must not break."]],
+ rubric:["CV contains only true, provable experience","Business letter is clear, polite and correctly structured","Report claims each trace to a named source","No private data shared beyond what the task needed"],
+ stretch:"Research two opposing views on one topic and write a balanced half-page summary with sources for both.",
+ practical:{title:"Produce and fact-check three documents",steps:["Draft your updated CV from real experience only","Draft one business letter (enquiry, introduction or follow-up)","Research one topic and list your sources","Write the one-page report; run the 4 checks on all three documents","Note what the checks caught in the notes box"],note:"What my 4 checks caught across the CV, letter and report:"}},
+4:{title:"Images, Voice & Short Video",theme:"Create a flyer, a voice-over and a 30-second video — a mini campaign, made honestly.",
+ objectives:["Create and edit images with AI and design tools","Record or generate a clear voice-over","Assemble a 30-second video with captions","Apply consent and ownership rules to people's images and work"],
+ output:"A mini campaign for a real or practice business: one flyer, one voice-over, one 30-second captioned video.",
+ sessions:[["Images and flyer design","Teach: image prompts (subject, style, colours, space for text); layout basics — one message, readable type","Practice: generate or choose an image and build a flyer in Canva for a study-guide or local business offer","Review: the 3-second test — can a stranger read the offer at arm's length?"],
+ ["Voice that sounds human","Teach: writing a 60-word voice script; recording clearly on a phone; AI voice options and disclosure","Practice: record your voice-over; clean pauses and background noise","Review: listen on phone speaker — every word clear?"],
+ ["30-second video","Teach: hook in 3 seconds, one message, captions always, end with one action (call, visit, message)","Practice: assemble flyer image + voice + captions in CapCut; export","Review: consent check — every face, voice and logo has permission"]],
+ example:"A local campaign: flyer for exam study guides ('Prepare with confidence — guides for your subjects'), a warm 20-second voice-over in your own voice, and a captioned video ending 'Send us a message to order yours.'",
+ mistakes:["Using a customer's photo or a celebrity's voice without consent","Cramming five offers onto one flyer","Publishing video without captions — most people watch on mute"],
+ terms:[["Consent","Permission from the person in the photo, voice or story."],["Ownership","Who may use, copy or sell a created work."],["Caption","On-screen text of what is spoken."]],
+ rubric:["Flyer: one clear offer, readable in 3 seconds","Voice-over: clear words, natural pace","Video: hook, one message, captions, one call to action","Consent/ownership checked for every asset"],
+ stretch:"Make a second version of the campaign for a school or church event, changing only audience and message.",
+ practical:{title:"Produce your mini campaign",steps:["Write the one offer your campaign promotes","Design the flyer (image + headline + contact/action)","Write a 60-word script and record the voice-over","Assemble the 30-second captioned video","Run the consent and ownership check; note results"],note:"My mini campaign — offer, script, and consent check:"}},
+5:{title:"Spreadsheets: Clean Data & Formulas",theme:"Turn messy lists into a sales and expense tracker you can trust.",
+ objectives:["Clean data: consistent names, dates, numbers and categories","Use core formulas: SUM, AVERAGE, COUNT, IF, and totals by category","Ask AI for formula help without corrupting your numbers","Build a working sales and expense tracker"],
+ output:"A sales and expense tracker with clean data, category totals, and a monthly summary you verified by hand.",
+ sessions:[["Clean data first","Teach: one row per record, one fact per cell, consistent categories, real dates and numbers","Practice: clean a messy list of sales/expenses — fix duplicates, spellings, mixed formats","Review: sort and filter — does every row behave?"],
+ ["Formulas that do the maths","Teach: SUM, AVERAGE, COUNTIF/SUMIF by category, IF for flags (e.g. overdue)","Practice: add totals, category summaries and a balance cell; ask AI to explain one formula, then test it","Review: verify three totals by calculator — the sheet calculates, AI only suggests"],
+ ["Your tracker, live","Teach: data sheet vs summary sheet; protecting raw data; simple charts","Practice: enter a week of real or practice sales and expenses; build the monthly summary","Review: could another person understand and update this tracker without you?"]],
+ example:"Recipe — category total: =SUMIF(CategoryRange,\"Sales\",AmountRange). Recipe — flag big expenses: =IF(Amount>50000,\"Review\",\"OK\"). Always test a formula on numbers you can check by hand first.",
+ mistakes:["Typing amounts as text ('₦5,000' in the cell) so formulas silently skip them","Trusting AI's mental arithmetic instead of the sheet's formulas","Editing raw data while analysing — keep a clean original"],
+ terms:[["Formula","An instruction in a cell that calculates from other cells."],["Category","A consistent label (Sales, Transport, Data) that totals can group by."],["Clean data","Consistent, correctly typed records a formula can trust."]],
+ rubric:["Data is clean: consistent categories, real numbers/dates","Totals and category summaries use formulas, not typed answers","Three totals verified independently","Summary readable by another person"],
+ stretch:"Add a simple chart of expenses by category and a second sheet tracking application deadlines and follow-ups.",
+ practical:{title:"Build your sales & expense tracker",steps:["Create columns: Date, Description, Category, Money in, Money out","Enter and clean at least 15 rows of data","Add SUM totals and SUMIF category summaries","Add an IF flag for items needing review","Verify three totals by hand and note the results"],note:"My tracker structure, key formulas, and verification results:"}},
+6:{title:"Mapping a Process: Trigger, Steps, Result",theme:"Draw any piece of work as a one-page workflow map before automating it.",
+ objectives:["Break a process into trigger, steps, decisions and result","Spot the frequent, rule-based, low-risk steps worth automating","Mark approval points and failure paths on the map","Produce a one-page workflow map for a real process"],
+ output:"A one-page workflow map of one real process (your email/application helper or a business flow), with approval and failure paths marked.",
+ sessions:[["Anatomy of a workflow","Teach: triggers, actions, filters, branches — the four words behind every platform","Practice: map 'new enquiry arrives' from first message to follow-up, step by step","Review: where does work wait, repeat, or go wrong?"],
+ ["Decisions and approvals","Teach: if/then branches; placing human approval where money, reputation or promises are involved","Practice: add branches (job vs grant vs customer) and your approval diamond to the map","Review: the never-list test — can anything send itself? It must not."],
+ ["Failure paths and logs","Teach: what happens when a step fails; notifications; keeping a sent-items log","Practice: add a failure path and a log step to every branch","Review: walk a tricky case through the map — missing facts, ineligible grant, angry customer"]],
+ example:"Your helper mapped: new email → summarise + classify → job track / grant track / customer track → draft from real details → your 4 checks and approval → send → log with follow-up date. Failure path: missing fact → flag and wait for you.",
+ mistakes:["Automating before mapping — building the wrong thing quickly","No failure path, so errors fail silently","Approval placed after sending, where it protects nothing"],
+ terms:[["Trigger","The event that starts a workflow."],["Filter","A guard deciding whether the workflow continues."],["Branch","A split path: if this, go here; else go there."]],
+ rubric:["Trigger, steps and result clearly drawn","Decisions shown as branches, not hidden in text","Approval point before anything leaves my name","Failure path and log included"],
+ stretch:"Map a second process — school or church admin (attendance, announcements, records) — and compare the two maps.",
+ practical:{title:"Draw your one-page workflow map",steps:["Choose one real process and name its trigger and result","List every step in order, including waiting points","Add decision branches and your approval point","Add failure paths and a log step","Describe the finished map in the notes box"],note:"My workflow map, step by step, with approval and failure paths:"}},
+7:{title:"No-Code Automation: Your First Live Workflow",theme:"Connect a form to a sheet and email with Zapier, Make or n8n — no coding needed.",
+ objectives:["Choose between Zapier, Make and n8n for your needs and budget","Build the classic recipe: form → sheet → email","Test with practice entries before going live","Keep a log and failure notification on every automation"],
+ output:"One live automation: a form submission lands in a spreadsheet and triggers a polite email — tested end to end.",
+ sessions:[["Pick your platform","Teach: comparing Zapier, Make and n8n — connections, clarity, free-plan limits (check current limits before you commit)","Practice: create your account and connect your form, sheet and email apps","Review: confirm what the free plan allows this month"],
+ ["Build form → sheet → email","Teach: trigger (new form response), action 1 (add sheet row), action 2 (send email from a template with merged fields)","Practice: build the recipe — e.g. study-guide enquiry form → enquiries sheet → 'Thank you, we received your enquiry' email","Review: submit three practice entries, including one with missing details"],
+ ["Go live safely","Teach: naming, turning on/off, run history, failure alerts, privacy of form data","Practice: switch on, send yourself a real test, check sheet row + email + log","Review: write down how to pause it and who to tell if it breaks"]],
+ example:"Recipe: Google Form 'Study guide enquiry' (name, subject, phone) → Google Sheet 'Enquiries' adds a row → email to you: 'New enquiry: {{name}} wants {{subject}}' → optional auto-reply to the enquirer. You still reply personally — the automation only carries and notifies.",
+ mistakes:["Going live without practice entries","Collecting form fields you do not need — privacy risk","No failure alert, so a broken connection loses enquiries quietly"],
+ terms:[["No-code","Building software by connecting blocks instead of writing code."],["Template","A reusable message with blanks the workflow fills in."],["Run history","The log of every time your automation fired."]],
+ rubric:["Form, sheet and email connected and working","Three practice entries processed correctly","Failure notification switched on","I can pause the automation and explain each step"],
+ stretch:"Add a branch: if the enquiry mentions 'grant' or 'job', also add it to your applications tracker sheet.",
+ practical:{title:"Build and test form → sheet → email",steps:["Create a short enquiry form (only fields you need)","Connect it to a spreadsheet as the trigger and first action","Add the email notification/reply action with a template","Submit three practice entries and check every result","Turn on failure alerts; note your pause procedure"],note:"My first live automation — recipe, test results, pause procedure:"}},
+8:{title:"AI Steps in Workflows: The Enquiry Assistant",theme:"Sort enquiries and draft replies with AI — tested, with your approval in the chain.",
+ objectives:["Add AI steps (summarise, classify, draft) inside a workflow","Write the prompts those steps run, with safety rules built in","Test with edge cases, not just happy paths","Run a tested enquiry assistant for email and applications"],
+ output:"A tested enquiry assistant: incoming messages are summarised, sorted (job / grant / customer / other) and drafted for your approval.",
+ sessions:[["Agents and AI steps","Teach: from chatbot to agent — goal, plan, act, check; boundaries: scope, tools, stops, budget","Practice: design your assistant on paper — inputs, steps, stops, approval point","Review: the constitution check — never invent, flag gaps, never send unapproved"],
+ ["Build the sorting + drafting flow","Teach: classify prompt, draft prompt per track, merging real details (CV, business description)","Practice: connect email/form → AI summary + category → draft reply → notify you with the draft (Muse can help you design and test each step)","Review: run five practice messages — job advert, grant call, customer question, newsletter, tricky discount request"],
+ ["Test like a professional","Teach: edge cases, pass/fail records, fixing rules instead of hoping","Practice: five edge cases (missing facts, ineligible grant, promise you never made); record results","Review: boring and correct on practice material earns real messages"]],
+ example:"A grant email arrives: AI summarises in two lines, tags it GRANT, checks deadline and eligibility against your real details, drafts the introduction, flags 'business registration number missing', and waits. You approve — then it sends, and the log records it.",
+ mistakes:["Letting the AI step send directly to save time","Testing only with easy, normal messages","Prompts inside workflows with no 'flag missing facts' rule"],
+ terms:[["Agent","AI pursuing a goal through planned steps and tools."],["Classify","Sorting a message into a category that routes it."],["Edge case","An unusual input that reveals how a system really behaves."]],
+ rubric:["Messages summarised and sorted correctly on tests","Drafts use only real details; gaps flagged","Approval required before anything sends","Edge-case results recorded with fixes"],
+ stretch:"Add a follow-up reminder: if no reply in five days, the assistant drafts a polite chase for your approval.",
+ practical:{title:"Build and test your enquiry assistant",steps:["Write the classify prompt and one draft prompt per track","Connect trigger → AI summary/category → draft → notify you","Run five practice messages and score the sorting","Run five edge cases; record pass/fail and fixes","Start your sent-items log with the practice runs"],note:"Enquiry assistant test results — sorting, drafts, edge cases:"}},
+9:{title:"Chatbots & FAQ Assistants for Business",theme:"Answer common questions from your own documents — a demo you can show.",
+ objectives:["Collect the questions customers actually ask","Build a knowledge base the assistant answers from","Set boundaries: what the assistant must hand over to a human","Demo a working FAQ assistant and test it with real questions"],
+ output:"A working FAQ assistant demo answering from your business documents, with a handover rule for anything it cannot answer.",
+ sessions:[["Questions first, tech second","Teach: mining emails and chats for the 10 most-asked questions; approved answers in your voice","Practice: write approved answers for your top 10 (prices, subjects, delivery, payment…)","Review: any answer you would not want sent word-for-word? Rewrite it now."],
+ ["Ground it in your documents","Teach: retrieval — answering from your files with citations; keeping the knowledge base current","Practice: load your business description, price list and FAQs; ask 10 test questions","Review: check every answer against the source document"],
+ ["Boundaries and demo","Teach: handover triggers (complaints, discounts, anything not in the documents); honest disclosure that it is an assistant","Practice: test five questions it must NOT answer alone; record the handover behaviour","Review: demo it to one person and note their questions"]],
+ example:"Study-guide FAQ assistant: 'Do you have guides for WAEC Mathematics?' → answers from your catalogue with price and how to order. 'Can I pay half now?' → hands over to you, because payment promises are yours to make.",
+ mistakes:["Letting the assistant invent prices or policies not in the documents","No handover rule, so complaints get cheerful nonsense","A stale price list in the knowledge base — wrong answers with confidence"],
+ terms:[["Chatbot","A conversational assistant answering questions in chat."],["FAQ","Frequently asked questions — and your approved answers."],["Handover","Passing the conversation to a human at the right moment."],["Knowledge base","Your organised source-of-truth documents."]],
+ rubric:["Top 10 questions with approved answers","Answers grounded in documents, checked against sources","Handover rule tested and working","Demo shown to at least one real person"],
+ stretch:"Add a second language greeting or a WhatsApp-style short-answer version of the FAQ.",
+ practical:{title:"Build your FAQ assistant demo",steps:["List your 10 most-asked customer questions","Write approved answers in your own voice","Load business documents as the knowledge base","Test 10 questions it should answer and 5 it must hand over","Demo it to one person; note feedback"],note:"My FAQ assistant — questions, handover rule, demo feedback:"}},
+10:{title:"Earning with AI: Services, Pricing & Client Briefs",theme:"Package one clear service, price it on value, and plan your capstone.",
+ objectives:["Turn your skills into one clear, honest service offer","Price by time saved and result, not by the hour alone","Take a client brief: problem, users, success, boundaries","Write your capstone plan: choice, scope, timeline, tests"],
+ output:"A one-page service offer with pricing, plus your written capstone plan.",
+ sessions:[["One clear offer","Teach: who it helps, what it does, what it never does (approval honesty as a selling point)","Practice: draft your offer — e.g. 'Enquiry assistant setup for small businesses: form, sheet, drafted replies, you approve'","Review: could a busy shop owner understand it in 30 seconds?"],
+ ["Pricing without fear","Teach: value pricing, setup fee + monthly care, free-plan tool costs, saying no to scope creep","Practice: calculate hours saved for a sample client and set two price options","Review: does the price cover your time, data and tool costs?"],
+ ["Client briefs and capstone plan","Teach: brief questions; capstone choices — customer enquiry system, social media content pipeline, school/church admin workflow, or your own idea","Practice: write your capstone plan (problem, users, workflow sketch, tools, approval point, test plan)","Review: scope check — buildable in Week 11, demoable in Week 12?"]],
+ example:"Pricing sketch: if an assistant saves a business 10 hours a month, a setup fee plus a small monthly care fee is easy to justify — you are selling calm and time, not 'AI magic'. Never promise full autopilot where reputation is at stake.",
+ mistakes:["Promising the AI will 'handle everything' with no human approval","Pricing so low it cannot cover data, power and your time","Starting the capstone with no written plan or test users"],
+ terms:[["Service offer","A clear package: who, what, result, price, boundaries."],["Client brief","The agreed problem, users and success measures before building."],["Capstone","Your final project proving the whole course in one build."]],
+ rubric:["Offer states who, what, result and boundaries","Pricing justified by time saved; costs covered","Capstone choice and plan written down","Test users identified for Week 11"],
+ stretch:"Interview one potential client or user for 15 minutes and refine the offer from their exact words.",
+ practical:{title:"Write your service offer and capstone plan",steps:["Draft your one-page service offer","Calculate a sample client's hours saved; set two prices","Choose your capstone from the four options","Write the capstone plan: problem, users, workflow, tools, tests","Name two people who will test it in Week 11"],note:"My service offer, pricing, and capstone plan:"}},
+11:{title:"Capstone Build & Testing with Users",theme:"Build it, break it, fix it — a working project with a user guide.",
+ objectives:["Build your capstone to the Week 10 plan","Test with real users and edge cases; record pass/fail","Control costs, privacy and consent in the build","Write a one-page user guide another person can follow"],
+ output:"A working capstone project, tested with users, plus a one-page user guide.",
+ sessions:[["Build the core first","Teach: smallest working version first; approval points; keeping a build log","Practice: build the main flow end to end with practice data","Review: demo the core to yourself — what is missing or fragile?"],
+ ["Test with real users","Teach: watching silently while users try; edge cases; fixing rules, not blaming users","Practice: two users complete real tasks; record every stumble and failure — bring the results to Muse to plan fixes","Review: fix the top three issues and retest"],
+ ["Guide, costs and policy","Teach: user-guide structure; AI running costs and budgets; your one-page AI use policy","Practice: write the guide; estimate monthly cost vs hours saved; draft the policy","Review: hand the guide to someone — can they run it without you?"]],
+ example:"Capstone example — customer enquiry system: form → sheet → AI summary and draft → owner approves → reply + log. Tested with a friend playing an impatient customer and one asking for a discount never offered: the draft must flag, not promise.",
+ mistakes:["Building every feature before the core flow works","Testing only on yourself — you already know the answers","No user guide, so the project dies when you are unavailable"],
+ terms:[["User testing","Watching real people use your build and recording what happens."],["User guide","Plain instructions so another person can run the system."],["AI use policy","Your written rules for drafting, approval, data and errors."]],
+ rubric:["Core flow works end to end","Tested by at least two real users; fixes recorded","Approval and privacy rules hold under edge cases","User guide followed successfully by another person"],
+ stretch:"Add one improvement your testers asked for and document the before/after in your portfolio.",
+ practical:{title:"Build, test and document your capstone",steps:["Build the core flow with practice data","Test with two real users; record pass/fail","Fix the top three issues and retest","Estimate monthly cost versus hours saved","Write the one-page user guide and AI use policy"],note:"Capstone build log — tests, fixes, costs, user guide outline:"}},
+12:{title:"Portfolio, Presentation & Demo Day",theme:"Prove your skills, tell your story, and present your capstone.",
+ objectives:["Assemble a portfolio from your 12 weekly outputs","Write your skills story for CVs, clients and grant applications","Structure a demo presentation: problem, build, safety, result","Plan your next 90 days and present on demo day"],
+ output:"A portfolio page and a demo-day presentation of your capstone, with your 90-day plan.",
+ sessions:[["Portfolio assembly","Teach: problem → build → safety rules → measured result, for each piece","Practice: select your six strongest outputs; remove private details from screenshots","Review: portfolio checklist — links/files open, numbers included, contact clear"],
+ ["Your skills story","Teach: 'I built X, safely, saving Y' for interviews, clients and grants; likely questions and honest answers","Practice: write your three-sentence story; rehearse answers (AI wrong? data safety? first automation?)","Review: record yourself; cut every adjective that has no evidence"],
+ ["Demo day","Teach: presentation structure — problem (1 min), live demo (3 min), safety + results (1 min), questions","Practice: rehearse twice with a timer; prepare a backup (screenshots) if data or power fails","Review: present, collect feedback, write your 90-day plan"]],
+ example:"Demo opening: 'Small businesses lose enquiries because replies are slow. I built an enquiry assistant that summarises, sorts and drafts — and never sends without the owner's approval. In testing it drafted 20 replies and flagged every missing fact.'",
+ mistakes:["Demoing with no backup plan for power or data failure","Listing tools instead of showing problem, build and result","Hiding the approval step — it is your strongest selling point"],
+ terms:[["Portfolio","Evidence of your builds, presented with results."],["Demo","A short live showing of your working project."],["Skills story","Built what, how safely, with what result — in plain words."]],
+ rubric:["Portfolio: six pieces with problem, build, safety, result","Skills story is three sentences with evidence","Demo rehearsed with timer and backup plan","90-day plan written, one focus per month"],
+ stretch:"Publish or share your portfolio with one employer, client or grant opportunity within two weeks.",
+ practical:{title:"Assemble portfolio and rehearse demo day",steps:["Select six strongest outputs for the portfolio","Write your three-sentence skills story","Build the demo: problem, live build, safety, result","Rehearse twice with a timer; prepare screenshot backup","Write your 90-day plan in the notes"],note:"My portfolio list, skills story, demo outline and 90-day plan:"}}
+};
+var CAPSTONE_CHOICES=["Customer enquiry system","Social media content pipeline","School or church admin workflow","My own idea"];
+var CAPSTONE_RUBRIC=["Capstone plan written (problem, users, workflow, tools)","Core flow built and working end to end","Human approval point in place before anything sends","Tested with at least two real users","Edge cases tested; fixes recorded","Privacy and consent rules respected in the build","One-page user guide written","Demo rehearsed with a backup plan"];
+var DEMO_RUBRIC=["Problem explained in one minute","Live demo of the working capstone","Safety rules and approval step shown","Results or time saved stated with evidence","Questions answered honestly, including limits"];
+var PLAN_FIELDS=[["problem","The problem — who struggles, with what, how often?"],["users","Users — who will use it, and who tests it in Week 11?"],["workflow","Workflow sketch — trigger → steps → approval → result"],["tools","Tools — which apps, free or paid, current limits checked?"],["approval","Approval point — what must a human check before it sends/acts?"],["tests","Test plan — practice cases, edge cases, success measures"],["offer","Service offer & pricing — who pays, setup + monthly, what is excluded?"]];
+var SETUP_ITEMS=["Laptop (or a reliable computer you can use for 2-hour sessions)","Email account you control, with two-step verification on","Internet access for sessions, plus a data backup plan","Power backup plan (charged battery, power bank or alternative venue)","Muse ready as your tutor, plus accounts: one other AI assistant to compare, Google Docs/Sheets/Forms, Canva/CapCut","Offline handouts saved: course handbook and your prompt library","A notebook or notes app for session reviews"];
+var TOOLS_LIST=[
+ ["⭐ Muse — your tutor & automation partner (start here)","Muse, Meta's personal AI agent","Bolajoko, this is me — your personal tutor for this course. I teach you chapter by chapter in plain English, build your ebooks, workbooks and this portal, draft emails and job/grant applications for your approval, remember where you left off, and help you plan automations with our golden rule: draft → approve → send. Bring me your practice tasks, your drafts to fact-check, and your capstone questions — we learn together, one lesson at a time."],
+ ["Other AI assistants","ChatGPT · Claude · Gemini","Writing, research, prompting, drafting. Compare them fairly in Week 1 (Muse included), pick the ones that earn their place, start free and check current limits."],
+ ["Design & video","Canva · CapCut","Flyers, social posts, captions and 30-second videos. Free plans cover this course."],
+ ["Documents & data","Google Docs · Sheets · Forms","Letters, trackers and enquiry forms that automations can connect to."],
+ ["Automation","Zapier · Make · n8n","No-code workflows: form → sheet → email → AI steps. Compare free-plan task limits before committing."],
+ ["Your rule for every tool","Free first, verify limits","Start on free plans, check current limits and privacy settings, and only pay when a tool proves it saves time."]];
+/* Re-map existing theory / quizzes / diagrams to the outline topics */
+(function(){
+ var T={},Q={},D={},S={};
+ WEEKS.forEach(function(w){T[w.id]=w.theory;Q[w.id]=w.quiz;D[w.id]=w.diagram;S[w.id]=w.scenes});
+ function W(id){return WEEKS.filter(function(w){return w.id===id})[0]}
+ W(1).theory=T[1].concat([
+  ["Files, accounts and online safety","AI work creates files, accounts and copies of your information, so organise before you create. Keep four folders — Lessons, Outputs, Portfolio, Private — and name files with dates and clear titles, so future-you can find the current version in seconds. Protect every account with a strong, unique password and two-step verification, and treat unexpected messages asking for codes or payment as scams until proven otherwise. Never paste passwords, bank details or identity numbers into an AI chat: describe the situation without the secrets."],
+  ["Comparing two AI assistants fairly","Give both assistants the identical task — the same email to summarise, the same question to answer — and judge the results, not the adverts. Which was more accurate? Which admitted what it did not know instead of inventing? Which tone sounds like you? Then check the boring things that matter: price after the free plan, privacy settings, and whether it connects to your email and files. One assistant learned deeply beats five assistants dabbled in."],
+  ["What AI is not","AI is not a person, not a search engine with guaranteed facts, and not responsible for what you send. It does not know your business until you tell it, does not remember everything forever, and does not care about your reputation — that care is your job, exercised through the approval step. Learners who understand these limits use AI boldly and safely; learners who believe the hype get burned by the first confident invention."]]);
+ W(2).theory=T[3];W(2).quiz=Q[3];W(2).diagram=D[3];W(2).scenes=S[3];
+ W(3).theory=T[4].concat([
+  ["Writing with AI: CVs and business letters","For a CV, paste the job advert and your real experience, then ask AI to match and phrase — never to add. Every line must be something you can prove in an interview. For a business letter, give the purpose, the reader, the facts and the tone; AI drafts the structure, you supply the truth and the final voice. Read both aloud: your ear catches stiffness and exaggeration your eyes forgive."],
+  ["Research without being misled","Start with a sharp question, ask AI for an overview and its sources, then open those sources yourself. Compare at least two independent sources for any fact you will publish or act on, note where each claim came from, and be suspicious of perfect agreement — real sources disagree at the edges. Your one-page report lists sources so a reader can verify you, which is what makes it trustworthy."]]);
+ W(3).quiz=Q[4];W(3).diagram=D[4];W(3).scenes=S[4];
+ W(4).theory=[
+  ["Images: prompt, generate, design","An image prompt works like any brief: subject, setting, style, colours, and space left for text. Generate or choose the image, then design around it in Canva — one headline, one offer, one contact or action, type large enough to read on a phone at arm's length. AI images can contain odd hands, garbled text and other people's likenesses, so inspect before you publish and never use a real person's face to sell something without their consent."],
+  ["Voice: script first, then record","A 30-second voice-over is about 60–75 spoken words. Write the script, read it aloud, cut every word that does not earn its place, then record in a quiet room with the phone close and steady. Your own voice builds trust for a local business; AI voices are an option for drafts or accessibility, but disclose them where honesty requires it and never clone someone else's voice without permission."],
+  ["Short video: hook, message, captions, action","Most viewers decide in three seconds and watch on mute. Open with the problem or the result, show one message, caption every word, and end with exactly one action: message us, visit, order. CapCut assembles image, voice and captions quickly; export, watch it on your phone with sound off, and only publish when it makes sense silent."],
+  ["Consent and ownership","Using AI does not erase other people's rights. Photos of customers, children, church or school members need consent; music, logos and artwork belong to their owners; and the terms of your design tools decide what you may sell. When in doubt, create it yourself, use clearly licensed assets, or ask permission in writing. Honest media protects your business and your name."]];
+ W(4).diagram={labels:["Flyer","Voice-over","Video","Consent check"],caption:"A mini campaign: one offer, three formats, consent checked before publishing."};
+ W(4).scenes=[["One offer, clearly stated","The flyer passes the 3-second test: offer, audience, action."],
+  ["Your voice, 60 words","Script written, read aloud, recorded clearly."],
+  ["30 seconds, captioned","Hook, one message, captions, one call to action."],
+  ["Consent before publishing","Every face, voice and logo has permission."]];
+ W(4).quiz=[
+  ["A flyer works when a stranger can grasp it in…",["30 seconds of study","About 3 seconds: offer, audience, action","Only after reading the small print","Never — flyers are decoration"],1,"One message, readable type, one action. The 3-second test."],
+  ["Before using a customer's photo in your campaign you need…",["A filter","Their consent","A bigger logo","AI approval"],1,"Consent protects the person and your business."],
+  ["Captions on short video matter because…",["They look modern","Most people watch on mute","Platforms require colour","They replace the voice"],1,"If it makes no sense silent, it does not work."],
+  ["A 30-second voice-over script is roughly…",["10 words","60–75 words","300 words","As long as possible"],1,"Write, read aloud, cut — then record."],
+  ["Cloning a famous person's voice for your advert is…",["Clever marketing","Not allowed without permission — consent and ownership apply","Fine if AI made it","Required for reach"],1,"AI does not erase other people's rights."]];
+ W(5).theory=[
+  ["Clean data: the unglamorous superpower","A spreadsheet can only calculate what it can read. One row per sale or expense, one fact per cell, the same category spelling every time (Sales, not sale/Sales/SALES), real dates, and numbers stored as numbers — not text with currency symbols typed in. Ten minutes cleaning saves hours of wrong totals. Keep the raw data on one sheet and your summaries on another, so experiments never corrupt records."],
+  ["Formulas: let the sheet do the maths","SUM adds a range, AVERAGE finds the middle, COUNTIF and SUMIF total by category, and IF flags what needs attention: =IF(amount>50000,\"Review\",\"OK\"). Ask AI to explain or draft a formula, then test it on numbers you can verify by calculator. The rule from your knowledge work holds: AI suggests, the spreadsheet calculates, you verify. Never trust AI's mental arithmetic over the sheet's own formulas."],
+  ["Building the tracker","Columns: Date, Description, Category, Money in, Money out. Below or beside, a summary block: total in, total out, balance, and SUMIF totals per category. Enter a week of data, check three totals by hand, and make the summary readable by another person — clear headings, no mystery cells. This tracker becomes evidence: for grants, for pricing decisions, and for your portfolio."],
+  ["AI help without corruption","AI is excellent at explaining formulas, suggesting categories and spotting odd patterns — and careless with arithmetic at scale. Paste small samples, not your whole financial life; ask for the formula, not the answer; and keep private details out of prompts. Used this way, AI makes you faster without making your numbers wrong."]];
+ W(5).diagram={labels:["Clean data","Formulas","Category totals","Verify"],caption:"Clean data in, formulas calculate, you verify — a tracker you can trust."};
+ W(5).scenes=[["Messy list, clean rules","Consistent categories, real numbers, real dates."],
+  ["Formulas do the maths","SUM, SUMIF by category, IF flags for review."],
+  ["Summary anyone can read","Totals, balance, categories — clearly headed."],
+  ["Verify three totals","Calculator-check before you trust the sheet."]];
+ W(5).quiz=[
+  ["Amounts typed as text like '₦5,000' in a cell cause…",["Faster formulas","Formulas to silently skip them","Better formatting","Automatic conversion always"],1,"Numbers must be stored as numbers for formulas to count them."],
+  ["=SUMIF(CategoryRange,\"Sales\",AmountRange) gives…",["The biggest sale","Total of amounts where category is Sales","A count of rows","An average"],1,"SUMIF totals by category — the tracker's workhorse."],
+  ["For totals you should trust…",["AI's mental arithmetic","The spreadsheet's formulas, verified by you","The first number shown","Rounded guesses"],1,"AI suggests formulas; the sheet calculates; you verify."],
+  ["Clean data means…",["Pretty colours","One row per record, consistent categories, real dates and numbers","Deleting old rows","Merging cells everywhere"],1,"Consistency is what formulas feed on."],
+  ["Raw data and summaries belong…",["Mixed in the same cells","On separate sheets so analysis cannot corrupt records","Only in your head","In the AI chat"],1,"Protect the original; analyse on a copy or summary sheet."]];
+ W(6).theory=T[7];W(6).quiz=Q[7];W(6).diagram=D[7];W(6).scenes=S[7];
+ W(7).theory=T[8].concat([
+  ["The classic recipe: form → sheet → email","Trigger: a new form response. Action one: add a row to your enquiries sheet. Action two: email you the details, and optionally auto-reply 'Thank you, we received your enquiry and will respond soon.' In Zapier these are Zaps, in Make they are scenarios, in n8n workflows — the anatomy is identical. Merge fields like {{name}} and {{subject}} personalise the template. Test with practice entries, including one missing details, before real enquiries depend on it."],
+  ["Choosing Zapier, Make or n8n","Judge on connections to your apps, clarity of the builder, free-plan limits (tasks/operations per month — check current limits, they change), and how easily you can leave. Zapier is the gentlest start, Make is visual and generous, n8n can be self-hosted for control. Platform loyalty is wasted; the workflow thinking you learned in Week 6 transfers everywhere."]]);
+ W(7).quiz=Q[8];W(7).diagram=D[8];W(7).scenes=S[8];
+ W(8).theory=T[6].concat([
+  ["Testing the assistant at the edges","Happy-path testing proves little. Feed edge cases: missing information, a grant you are ineligible for, a customer demanding a discount you never offered, a message in another language. Record pass or fail for each; every failure becomes a new rule, a new stop, or a better prompt. Boring, correct behaviour on practice material is what earns the assistant real messages."]]);
+ W(8).quiz=Q[6];W(8).diagram=D[6];W(8).scenes=S[6];
+ W(9).theory=T[9].concat([
+  ["From knowledge base to FAQ assistant","A chatbot is your knowledge base with a conversation wrapped around it. Collect the ten questions customers actually ask, write approved answers in your voice, and ground the assistant in your documents so it answers from your prices and policies — not from invention. The handover rule is the safety switch: complaints, discounts, payments and anything outside the documents go to a human. Disclose honestly that it is an assistant; customers forgive bots, they do not forgive being misled."]]);
+ W(10).theory=T[10].concat([
+  ["Pricing and the client brief","Price on value: hours saved, faster replies, enquiries no longer lost. A setup fee covers building and testing; a small monthly care fee covers checks, updates and tool costs. Before building for anyone, take a brief — problem, users, what success looks like, what the system must never do, and who approves. The brief protects the client from disappointment and you from endless unpaid changes."]]);
+ W(11).theory=T[11].concat([
+  ["Building the capstone in the open","Build the smallest working version first, with practice data, then test with real users while you watch silently and record every stumble. Fix rules and wording, not users. Your build log — decisions, failures, fixes, costs — becomes portfolio evidence and grant-report material. Finish with a one-page user guide: how to run it, how to pause it, what to do when it flags something, and who to contact."]]);
+ /* Apply titles, objectives, practical tasks and outputs */
+ WEEKS.forEach(function(w){var x=WEEK_EXTRA[w.id];if(!x)return;
+  w.title=x.title;w.theme=x.theme;w.objectives=x.objectives;
+  w.practical=x.practical;w.output=x.output;w.mins=360});
+})();
+/* Expanded prompt library, glossary and final exam */
+PROMPT_LIBRARY.push(
+ {name:"R-C-T-F master template (fill the blanks)",use:"Week 2 · every task",text:"Role: You are my [assistant / grant writer / career coach]. Context: [paste the real facts, documents or message — only what the task needs]. Task: [exactly what to produce]. Format: [length, tone, structure]. Safety: Use only the details provided. Flag anything missing instead of inventing it. Wait for my approval before anything is sent."},
+ {name:"Summarise anything in 2 lines",use:"Week 1 · daily",text:"Summarise the text below in exactly 2 lines: what it is about, and what (if anything) I must do or decide. Do not add facts that are not in the text. [Paste text]"},
+ {name:"Research with sources",use:"Week 3 · report",text:"Research this question: [question]. Give a short overview, then list the sources you used with links or names. Mark any claim you are unsure about. I will open the sources myself, so do not invent citations. Separate facts from opinions."},
+ {name:"CV matcher (truthful)",use:"Week 3 · job track",text:"You are my career assistant. Below are my real experience and a job advert. Rewrite my CV bullet points to match the advert's language WITHOUT adding experience I do not have. List any requirement I do not meet as a gap. [Paste experience] [Paste advert]"},
+ {name:"Business letter drafter",use:"Week 3 · business",text:"Draft a polite business letter. Purpose: [enquiry / introduction / follow-up]. Reader: [who]. Facts to include: [list]. Tone: warm and professional. Length: under 200 words. Flag anything missing instead of inventing it."},
+ {name:"Flyer copy in 3 lines",use:"Week 4 · campaign",text:"Write flyer copy for [offer] aimed at [audience]. Give me: one headline under 8 words, one supporting line, and one call to action. Three options each. No claims I have not provided: [paste real details]."},
+ {name:"30-second video script",use:"Week 4 · campaign",text:"Write a 60-word voice-over script for a 30-second video about [offer]. Structure: hook (problem or result), one benefit with proof from my details, one call to action. Conversational tone. Details I can prove: [list]."},
+ {name:"Spreadsheet formula helper",use:"Week 5 · tracker",text:"I use Google Sheets. My columns are: A Date, B Description, C Category, D Money in, E Money out. Give me the formula to [total money out where category is Transport], explain each part in plain English, and tell me how to test it on three rows by hand."},
+ {name:"FAQ answer builder",use:"Week 9 · assistant",text:"Using only the business details below, write approved answers to these customer questions in my voice: [questions]. Keep each answer under 50 words. If a question cannot be answered from the details, write HAND OVER TO HUMAN instead of guessing. [Paste business details]"},
+ {name:"Client brief interviewer",use:"Week 10 · services",text:"You are helping me prepare a client brief for an automation service. Ask me one question at a time about: the problem, who uses it, what success looks like, what the system must never do, and who approves messages. After 8 questions, summarise the brief."},
+ {name:"Capstone plan reviewer",use:"Weeks 10–11 · capstone",text:"Review my capstone plan below like a strict but kind tutor. Check: is the problem clear, is the scope buildable in one week, is there a human approval point, are test users named, what could fail? List the three biggest risks and one fix for each. [Paste plan]"});
+GLOSSARY.push(
+ ["Attendance (sessions)","In this self-paced portal: sessions you tick complete. 36 sessions total; 75% is 27."],
+ ["Capstone","Your final project — enquiry system, content pipeline, school/church admin, or your own idea — proving the whole course."],
+ ["Chatbot / FAQ assistant","A conversational helper answering common questions from your documents, handing over to a human when needed."],
+ ["Consent","Permission from the person in a photo, voice or story before you publish it."],
+ ["Demo day","Presenting your capstone: problem, live demo, safety, results, questions."],
+ ["Formula","A spreadsheet instruction that calculates from other cells, e.g. SUMIF totals by category."],
+ ["Handover","Passing a conversation from assistant to human at the right moment."],
+ ["No-code","Building workflows by connecting blocks (Zapier, Make, n8n) instead of writing code."],
+ ["Ownership","Who may use, copy or sell a created work — check tool terms and licences."],
+ ["Rubric","A quality checklist describing what 'good' looks like for an output."],
+ ["Service offer","A clear package: who it helps, what it does, result, price, boundaries."],
+ ["Session","One 2-hour study block: 30 min teaching, 75 min practice, 15 min review. Three per week."],
+ ["Weekly output","The tangible thing each week produces — counted toward 30% of your grade."],
+ ["Muse","Meta's personal AI agent and Bolajoko's tutor for this course: teaches in plain English, builds learning materials, drafts for approval, and helps plan automations — draft → approve → send."]);
+FINAL_EXAM.push(
+ ["Before publishing a campaign video featuring a customer's face, you must have…",["A filter","Their consent","More captions","AI approval"],1,"Consent and ownership apply even when AI helped make it."],
+ ["A tracker's category totals should come from…",["Typed answers","Formulas like SUMIF, verified by hand","AI's mental maths","Guesses"],1,"AI suggests formulas; the sheet calculates; you verify."],
+ ["The classic first automation recipe is…",["Email → delete → hope","Form → sheet → email notification","Chat → invoice → contract","Video → flyer → voice"],1,"Form replies land in a sheet and trigger an email — tested before live."],
+ ["Your FAQ assistant is asked for a discount not in your documents. It should…",["Invent a friendly discount","Hand over to a human","Ignore the customer","Quote a competitor"],1,"Handover rules protect prices, promises and trust."],
+ ["Pricing an automation service is strongest when based on…",["Tool logos","Hours saved and results for the client","How complex it sounds","The cheapest competitor"],1,"Sell calm and time saved, with approval honesty as the selling point."],
+ ["A capstone is ready for demo day when…",["It has the most features","It works, was tested with users, and has a user guide and backup plan","It never needs approval","Only you can operate it"],1,"Working, tested, documented, demoable — that is the standard."]);
+/* ================= STATE (auto-saved to localStorage; export/import is optional backup) ================= */
+var STORAGE_KEY="ai-automation-3-month-training-portal:v1";
+function defaultState(){return {completed:{},quiz:{},monthTest:{},checks:{},notes:{},quizDrafts:{},
+ sessions:{},rubric:{},setupChecks:{},capstone:{choice:"",working:false,checks:{}},
+ capstonePlan:{},demo:{checks:{}},
+ final:null,finalAttempts:0,activity:[],name:"Bolajoko",certDate:""}}
+function normalizeState(s){
+ var d=defaultState();if(!s||typeof s!=="object"||Array.isArray(s))return d;
+ ["completed","quiz","monthTest","checks","notes","quizDrafts","sessions","rubric","setupChecks","capstonePlan"].forEach(function(k){
+  if(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k]))d[k]=s[k]});
+ if(s.capstone&&typeof s.capstone==="object"){
+  if(typeof s.capstone.choice==="string")d.capstone.choice=s.capstone.choice;
+  d.capstone.working=!!s.capstone.working;
+  if(s.capstone.checks&&typeof s.capstone.checks==="object")d.capstone.checks=s.capstone.checks}
+ if(s.demo&&typeof s.demo==="object"&&s.demo.checks&&typeof s.demo.checks==="object")d.demo.checks=s.demo.checks;
+ if(typeof s.final==="number"&&isFinite(s.final))d.final=s.final;
+ if(typeof s.finalAttempts==="number"&&isFinite(s.finalAttempts))d.finalAttempts=s.finalAttempts;
+ if(Array.isArray(s.activity))d.activity=s.activity.filter(function(x){return typeof x==="string"});
+ if(typeof s.name==="string"&&s.name)d.name=s.name;
+ if(typeof s.certDate==="string")d.certDate=s.certDate;
+ return d}
+var storageOK=true;
+function loadState(){
+ try{var raw=window.localStorage.getItem(STORAGE_KEY);
+  return raw?normalizeState(JSON.parse(raw)):defaultState()}
+ catch(e){storageOK=false;return defaultState()}}
+var state=loadState();
+var saveTimer=null;
+function setSaveStatus(msg){
+ var el=document.getElementById("saveStatus");if(el)el.textContent=msg;
+ var el2=document.getElementById("saveStatusMap");if(el2)el2.textContent=msg}
+function saveState(){
+ try{window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOK=true;
+  setSaveStatus("✓ Progress saved automatically on this device");return true}
+ catch(e){storageOK=false;
+  setSaveStatus("⚠ Automatic saving is unavailable in this browser — export a backup before closing.");
+  return false}}
+function saveStateSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(saveState,250)}
+window.addEventListener("pagehide",function(){
+ if(saveTimer){clearTimeout(saveTimer);saveTimer=null}saveState()});
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="hidden")saveState()});
+var playerTimer=null;
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function markActivity(){var d=todayStr();if(state.activity.indexOf(d)<0)state.activity.push(d);saveState()}
+function streak(){if(!state.activity.length)return 0;var set={};state.activity.forEach(function(d){set[d]=1});
+ var n=0,cur=new Date();if(!set[todayStr()])cur.setDate(cur.getDate()-1);
+ while(set[cur.toISOString().slice(0,10)]){n++;cur.setDate(cur.getDate()-1)}return n}
+function weekById(id){return WEEKS.filter(function(w){return w.id===id})[0]}
+function moduleLabel(w){return MONTHS[w.month-1].title}
+function quizPassed(id){return state.quiz[id]!=null&&state.quiz[id]>=60}
+function moduleDone(id){return !!state.completed[id]&&quizPassed(id)}
+function finalPassed(){return state.final!=null&&state.final>=60}
+function sessionsDone(){var n=0;WEEKS.forEach(function(w){var a=state.sessions[w.id]||[];
+ for(var i=0;i<3;i++)if(a[i])n++});return n}
+function pctOf(done,total){return total?Math.round(done/total*100):0}
+function assessment(){
+ /* Weekly outputs 30% · Tests 20% · Capstone 40% · Demo presentation 10%.
+    Missing work counts as 0 until done, so the grade grows as you progress. */
+ var outDone=0,outTotal=0;
+ WEEKS.forEach(function(w){var x=WEEK_EXTRA[w.id];
+  var steps=w.practical.steps.length,rub=x?x.rubric.length:0;
+  outTotal+=steps+rub;
+  var c=state.checks[w.id]||[],r=state.rubric[w.id]||[];
+  for(var i=0;i<steps;i++)if(c[i])outDone++;
+  for(var j=0;j<rub;j++)if(r[j])outDone++});
+ var outputs=pctOf(outDone,outTotal);
+ var quizSum=0;WEEKS.forEach(function(w){quizSum+=state.quiz[w.id]||0});
+ var checkSum=0;MONTHS.forEach(function(m){checkSum+=state.monthTest[m.n]||0});
+ var tests=Math.round((quizSum/12)*0.4+(checkSum/3)*0.3+(state.final||0)*0.3);
+ var capDone=CAPSTONE_RUBRIC.filter(function(_,i){return state.capstone.checks[i]}).length;
+ var capstone=pctOf(capDone,CAPSTONE_RUBRIC.length);
+ var demoDone=DEMO_RUBRIC.filter(function(_,i){return state.demo.checks[i]}).length;
+ var demo=pctOf(demoDone,DEMO_RUBRIC.length);
+ var overall=Math.round(outputs*0.30+tests*0.20+capstone*0.40+demo*0.10);
+ var sess=sessionsDone();
+ return {outputs:outputs,tests:tests,capstone:capstone,demo:demo,overall:overall,
+  sessions:sess,attendance:pctOf(sess,36)}}
+function certReady(){
+ var done=WEEKS.filter(function(w){return moduleDone(w.id)}).length;
+ var a=assessment();
+ return done===12&&state.final!=null&&a.overall>=60&&a.sessions>=27&&!!state.capstone.working}
+function progressPct(){return assessment().overall}
+function assessHTML(){
+ var a=assessment();
+ function row(label,weight,val){return '<span><strong>'+label+'</strong> · '+weight+' of grade</span><strong>'+val+'%</strong>'+
+  '<span class="bar" role="img" aria-label="'+label+' '+val+' percent"><i style="width:'+val+'%"></i></span>'}
+ return '<div class="assess">'+row("Weekly outputs","30%",a.outputs)+row("Tests (quizzes, checkpoints, final exam)","20%",a.tests)+
+  row("Capstone project","40%",a.capstone)+row("Demo presentation","10%",a.demo)+'</div>'+
+  '<p><strong>Overall grade: '+a.overall+'%</strong> (pass: 60%+) · <strong>Attendance: '+a.sessions+' / 36 sessions ('+a.attendance+'%)</strong> (need 75% = 27 sessions) · Capstone working: <strong>'+(state.capstone.working?"yes ✓":"not yet")+'</strong></p>'+
+  '<p class="small muted">How the grade is built: weekly outputs from your practical steps + quality rubric ticks; tests blend weekly quizzes (40% of the tests mark), month checkpoints (30%) and the final exam (30%); capstone and demo from their checklists in Capstone &amp; Demo. Work not yet done counts as 0, so your grade climbs as you complete the course.</p>'}
+function download(name,content,type){var b=new Blob([content],{type:type||"text/plain"});var a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function stopPlayer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null}}
+function showView(name){stopPlayer();document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
+ document.querySelectorAll("#tabRow button").forEach(function(b){
+   if(b.dataset.view===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("#tabRow button").forEach(function(b){b.addEventListener("click",function(){
+ var v=b.dataset.view;
+ if(v==="exam")renderExam(); if(v==="certificate")renderCert(); if(v==="map")renderMap();
+ if(v==="capstone")renderCapstone(); if(v==="tools")renderTools();
+ showView(v)})});
+$("#continueBtn").addEventListener("click",function(){
+ var next=WEEKS.filter(function(w){return !moduleDone(w.id)})[0];
+ if(next)openLesson(next.id);
+ else if(certReady()){renderCert();showView("certificate")}
+ else if(state.final==null){renderExam();showView("exam")}
+ else{renderCert();showView("certificate")}});
+function updateDash(){
+ var pct=progressPct();$("#pctNum").textContent=pct+"%";
+ $("#ringArc").style.strokeDashoffset=(339.3*(1-pct/100)).toFixed(1);
+ var done=WEEKS.filter(function(w){return moduleDone(w.id)}).length;
+ $("#statWeeks").textContent=done+" / 12";
+ var a=assessment();
+ $("#statSessions").textContent=a.sessions+" / 36";
+ $("#statGrade").textContent=a.overall+"%";
+ var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k]});
+ $("#statQuiz").textContent=scores.length?Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length)+"%":"—";
+ var st=streak();$("#statStreak").textContent=st+(st===1?" day":" days");
+ $("#statFinal").textContent=state.final==null?"Not taken":state.final+"%"+(finalPassed()?" · Passed":" · Retake");
+ var next=WEEKS.filter(function(w){return !moduleDone(w.id)})[0];
+ $("#nextText").innerHTML=next?"<strong>Next lesson:</strong> Week "+next.id+" — "+esc(next.title)
+   :certReady()?"<strong>Course complete!</strong> Your certificate is ready."
+   :state.final==null?"<strong>All 12 weeks done!</strong> Time for the final exam."
+   :"<strong>Nearly there!</strong> Check your certificate checklist — grade, attendance or capstone may need finishing.";
+ $("#continueBtn").textContent=next?"Continue learning →":certReady()?"View my certificate →":state.final==null?"Take the final exam →":"Certificate checklist →";
+}
+/* ================= COURSE MAP ================= */
+function renderMap(){
+ var html='<div class="card"><h2>Course overview — 12 weeks, 72 hours, no coding</h2>'+
+ '<p class="muted">For beginners: students, job seekers, creators and small business owners. <strong>Schedule:</strong> 3 sessions a week, 2 hours each — every session is 30 minutes teaching, 75 minutes practice, 15 minutes review (36 sessions, 72 hours total). Tick each session complete inside its week; attendance needs 27 of 36 sessions (75%).</p>'+
+ '<p><strong>By the end you will be able to:</strong></p><ul>'+
+ '<li>Write clear prompts and check AI answers instead of trusting them</li>'+
+ '<li>Produce documents, designs, audio and short videos with AI</li>'+
+ '<li>Build automations connecting forms, sheets, email and chat</li>'+
+ '<li>Protect personal data and use AI honestly, with consent</li>'+
+ '<li>Show a portfolio and offer a simple paid service</li></ul>'+
+ '<div class="rowflex"><button class="btn small" type="button" id="expBtn">⬇ Export backup</button>'+
+ '<button class="btn small ghost" type="button" id="impBtn">⬆ Import backup</button>'+
+ '<button class="btn small ghost" type="button" id="resetBtn">Reset progress</button></div>'+
+ '<p class="small muted" id="saveStatusMap">'+(storageOK?"✓ Progress saved automatically on this device":"⚠ Automatic saving is unavailable in this browser — export a backup before closing.")+'</p>'+
+ '<p class="small muted">Your lessons, sessions, quiz and checkpoint scores, practical checklists and notes, capstone progress and final-exam status save automatically in this browser and are restored when you return — no export needed between study sessions. Export/import is only an optional backup, for moving progress to another device or browser or keeping a spare copy.</p></div>'+
+ '<div class="card"><h2>How you are assessed</h2>'+assessHTML()+
+ '<p class="muted"><strong>Pass rules:</strong> at least <strong>60% overall</strong>, at least <strong>75% attendance</strong> (27 of 36 sessions), a <strong>working capstone</strong>, all 12 weeks complete and the final exam taken. Your certificate unlocks when all five are met.</p></div>';
+ MONTHS.forEach(function(m){
+  html+='<div class="card"><div class="month-head"><h2>'+esc(m.title)+'</h2>'+
+   '<button class="btn small ghost" type="button" data-monthtest="'+m.n+'">Month '+m.n+' checkpoint test'+
+   (state.monthTest[m.n]!=null?" · "+state.monthTest[m.n]+"%":"")+'</button></div>'+
+   '<p class="muted">'+esc(m.goal)+'</p>';
+  WEEKS.filter(function(w){return w.month===m.n}).forEach(function(w){
+   var done=moduleDone(w.id);
+   var sess=(state.sessions[w.id]||[]).filter(Boolean).length;
+   html+='<button type="button" class="weekrow'+(done?" done":"")+'" data-week="'+w.id+'">'+
+    '<span class="wknum">'+(done?"✓":w.id)+'</span><span><span class="t">Week '+w.id+': '+esc(w.title)+'</span>'+
+    '<span class="s">'+esc(w.theme)+'</span>'+
+    '<span class="s">3 sessions · 6 hours · Output: '+esc(w.output||"")+'</span></span>'+
+    '<span class="score">'+(state.quiz[w.id]!=null?"Quiz "+state.quiz[w.id]+"%":"")+
+    (sess?'<span class="s">'+sess+'/3 sessions</span>':"")+'</span></button>';
+  });
+  html+='</div>';
+ });
+ $("#view-map").innerHTML=html;
+ document.querySelectorAll("[data-week]").forEach(function(b){b.addEventListener("click",function(){openLesson(+b.dataset.week)})});
+ document.querySelectorAll("[data-monthtest]").forEach(function(b){b.addEventListener("click",function(){openMonthTest(+b.dataset.monthtest)})});
+ $("#expBtn").addEventListener("click",exportProgress);
+ $("#impBtn").addEventListener("click",function(){$("#importFile").click()});
+ $("#resetBtn").addEventListener("click",function(){confirmBox("Reset all progress?",
+  "Lessons, quiz and checkpoint scores, practical notes and checklists, and final-exam results saved on this device will be cleared. Export a backup first if you want to keep them.",
+  function(){state=defaultState();updateDash();renderMap();saveState();
+   toast("Progress reset. Fresh start, Bolajoko.")})});
+}
+function exportProgress(){saveState();
+ download("ai-automation-progress.json",JSON.stringify(state,null,2),"application/json");
+ toast("Backup exported — keep this file safe.")}
+$("#importFile").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){try{var s=JSON.parse(r.result);
+  if(!s||typeof s!=="object"||!s.completed)throw new Error("bad");
+  state=normalizeState(s);
+  updateDash();renderMap();showView("map");saveState();
+  toast("Welcome back — backup imported and saved on this device.");
+ }catch(err){toast("That file could not be read as progress. Nothing changed.")}};
+ r.readAsText(f);e.target.value=""});
+var confirmCb=null;
+function confirmBox(title,text,cb){$("#confirmTitle").textContent=title;$("#confirmText").textContent=text;
+ confirmCb=cb;$("#confirmModal").classList.add("open")}
+$("#confirmYes").addEventListener("click",function(){$("#confirmModal").classList.remove("open");if(confirmCb)confirmCb()});
+$("#confirmNo").addEventListener("click",function(){$("#confirmModal").classList.remove("open")});
+/* ================= DIAGRAM + PLAYER ================= */
+function diagramSVG(labels){
+ var bw=132,gap=34,w=labels.length*(bw+gap)-gap,h=96,parts=[];
+ labels.forEach(function(lab,i){var x=i*(bw+gap),words=lab.split(" "),lines=[],cur="";
+  words.forEach(function(wd){if((cur+" "+wd).trim().length>13){lines.push(cur.trim());cur=wd}else cur+=" "+wd});
+  if(cur.trim())lines.push(cur.trim());
+  var fill=i===labels.length-2&&labels.length>3?"#f2b544":"#0e9594",tc=fill==="#f2b544"?"#3a2a05":"#ffffff";
+  parts.push('<rect x="'+x+'" y="18" width="'+bw+'" height="60" rx="16" fill="'+fill+'"/>');
+  lines.forEach(function(ln,j){parts.push('<text x="'+(x+bw/2)+'" y="'+(46+(j-(lines.length-1)/2)*17)+
+   '" text-anchor="middle" font-size="15" font-weight="700" fill="'+tc+'" font-family="inherit">'+esc(ln)+'</text>')});
+  if(i<labels.length-1)parts.push('<text x="'+(x+bw+gap/2)+'" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#0a7372">→</text>');
+ });
+ return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Diagram: '+esc(labels.join(", then "))+'">'+parts.join("")+'</svg>';
+}
+function playerHTML(w){
+ return '<div class="player" aria-label="Animated explainer for week '+w.id+'">'+
+ '<div class="stage"><div class="scene-art" id="sceneArt"></div><h3 id="sceneTitle"></h3>'+
+ '<p class="caption" id="sceneCap" aria-live="polite"></p></div>'+
+ '<div class="pbar"><i id="sceneBar"></i></div>'+
+ '<div class="controls"><button type="button" id="prevScene" aria-label="Previous scene">← Prev</button>'+
+ '<button type="button" class="play" id="playBtn">▶ Play explainer</button>'+
+ '<button type="button" id="nextScene" aria-label="Next scene">Next →</button>'+
+ '<span class="small" id="sceneCount"></span><span class="dots" id="sceneDots"></span></div></div>'+
+ '<p class="small muted">Built-in animated explainer — no internet or video hosting needed. Captions carry the full narration.</p>';
+}
+function wirePlayer(w){
+ var idx=0,playing=false;
+ var art=$("#sceneArt"),title=$("#sceneTitle"),cap=$("#sceneCap"),bar=$("#sceneBar"),
+     count=$("#sceneCount"),dots=$("#sceneDots"),playBtn=$("#playBtn");
+ dots.innerHTML=w.scenes.map(function(_,i){return '<button type="button" data-scene="'+i+'" aria-label="Scene '+(i+1)+'">'+(i+1)+'</button>'}).join("");
+ function draw(){
+  var labels=w.diagram.labels;
+  art.innerHTML=labels.map(function(l,i){
+   var cls=i===idx%labels.length?"node pulse":(i<labels.length-1?"node light":"node amber");
+   return (i?'<span class="arrow">→</span>':'')+'<span class="'+cls+'" title="'+esc(l)+'">'+esc(l.split(" ").map(function(x){return x[0]}).join("").slice(0,3).toUpperCase())+'</span>';
+  }).join("");
+  title.textContent=w.scenes[idx][0];cap.textContent=w.scenes[idx][1];
+  bar.style.width=((idx+1)/w.scenes.length*100)+"%";
+  count.textContent="Scene "+(idx+1)+" of "+w.scenes.length;
+  dots.querySelectorAll("button").forEach(function(d,i){d.setAttribute("aria-current",i===idx?"true":"false")});
+ }
+ function setPlaying(p){playing=p;playBtn.textContent=p?"⏸ Pause":"▶ Play explainer";stopPlayer();
+  if(p)playerTimer=setInterval(function(){if(idx>=w.scenes.length-1){setPlaying(false);return}idx++;draw()},3600)}
+ playBtn.addEventListener("click",function(){
+   if(!playing&&idx>=w.scenes.length-1)idx=0; setPlaying(!playing);draw()});
+ $("#prevScene").addEventListener("click",function(){setPlaying(false);idx=Math.max(0,idx-1);draw()});
+ $("#nextScene").addEventListener("click",function(){setPlaying(false);idx=Math.min(w.scenes.length-1,idx+1);draw()});
+ dots.querySelectorAll("button").forEach(function(d){d.addEventListener("click",function(){setPlaying(false);idx=+d.dataset.scene;draw()})});
+ draw();
+}
+/* ================= QUIZ ENGINE ================= */
+function renderQuiz(el,questions,opts){
+ opts=opts||{};
+ var draft=(state.quizDrafts&&state.quizDrafts[opts.id])||null;
+ var picked={},answered=0,correct=0,submitted=!!(draft&&draft.submitted);
+ if(draft&&draft.picked&&typeof draft.picked==="object"){
+  Object.keys(draft.picked).forEach(function(k){
+   var qi=+k,oi=draft.picked[k];
+   if(questions[qi]&&typeof oi==="number"&&oi>=0&&oi<questions[qi][1].length)picked[qi]=oi})}
+ function persistDraft(){state.quizDrafts=state.quizDrafts||{};
+  state.quizDrafts[opts.id]={picked:picked,submitted:submitted};saveState()}
+ var letters=["A","B","C","D"];
+ el.innerHTML=questions.map(function(q,qi){
+  return '<div class="q" data-q="'+qi+'"><p class="qt">'+(qi+1)+'. '+esc(q[0])+'</p>'+
+   q[1].map(function(op,oi){return '<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+
+    '<span class="letter">'+letters[oi]+'</span><span>'+esc(op)+'</span></button>'}).join("")+
+   '<div class="explain" id="'+opts.id+'-ex-'+qi+'" role="status"></div></div>';
+ }).join("")+'<div id="'+opts.id+'-result"></div>';
+ function finish(restored){
+  var pct=Math.round(correct/questions.length*100);
+  var pass=pct>=(opts.pass||60);
+  $("#"+opts.id+"-result").innerHTML='<div class="scorebox"><span>'+(opts.label||"Your score")+'</span><b>'+pct+'%</b>'+
+   '<p>'+correct+' of '+questions.length+' correct — '+(pass?"passed. Well done, Bolajoko! 🎉":"not yet at "+(opts.pass||60)+"%. Re-read the explanations and retake — you have got this.")+'</p>'+
+   '<button type="button" class="btn small ghost" id="'+opts.id+'-retake">Retake</button></div>';
+  $("#"+opts.id+"-retake").addEventListener("click",function(){
+   if(state.quizDrafts)delete state.quizDrafts[opts.id];saveState();
+   renderQuiz(el,questions,opts)});
+  if(opts.onDone)opts.onDone(pct,!!restored);
+ }
+ el.querySelectorAll(".opt").forEach(function(btn){btn.addEventListener("click",function(){
+  var qi=+btn.dataset.q,oi=+btn.dataset.o,q=questions[qi];
+  if(opts.exam){
+   if(submitted)return;picked[qi]=oi;persistDraft();
+   el.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(b){b.classList.toggle("picked",+b.dataset.o===oi)});
+   var done=Object.keys(picked).length;
+   var sb=$("#"+opts.id+"-submit");if(sb)sb.disabled=done<questions.length;
+   var cnt=$("#"+opts.id+"-count");if(cnt)cnt.textContent=done+" of "+questions.length+" answered";
+   return;
+  }
+  if(picked[qi]!=null)return;picked[qi]=oi;answered++;persistDraft();
+  var right=oi===q[2];if(right)correct++;
+  el.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(b){
+   var bo=+b.dataset.o;
+   if(bo===q[2])b.classList.add("correct");else if(bo===oi)b.classList.add("wrong");
+   b.disabled=true});
+  var ex=$("#"+opts.id+"-ex-"+qi);
+  ex.className="explain show "+(right?"good":"bad");
+  ex.innerHTML="<strong>"+(right?"✓ Correct. ":"✗ Not quite. ")+"</strong>"+esc(q[3]);
+  if(answered===questions.length)finish();
+ })});
+ if(opts.exam){
+  $("#"+opts.id+"-result").innerHTML='<div class="rowflex"><button type="button" class="btn" id="'+opts.id+'-submit" disabled>Submit exam</button>'+
+   '<span class="muted" id="'+opts.id+'-count">0 of '+questions.length+' answered</span></div>';
+  $("#"+opts.id+"-submit").addEventListener("click",function(){
+   submitted=true;paintExamResults();finish();persistDraft();
+  });
+ }
+ function paintExamResults(){
+  correct=0;
+  questions.forEach(function(q,qi){var oi=picked[qi];if(oi===q[2])correct++;
+   el.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(b){var bo=+b.dataset.o;
+    b.classList.remove("picked");
+    if(bo===q[2])b.classList.add("correct");else if(bo===oi)b.classList.add("wrong");b.disabled=true});
+   var ex=$("#"+opts.id+"-ex-"+qi);ex.className="explain show "+(oi===q[2]?"good":"bad");
+   ex.innerHTML="<strong>"+(oi===q[2]?"✓ Correct. ":"✗ Not quite. ")+"</strong>"+esc(q[3])})}
+ /* Restore answers saved from an earlier session */
+ if(opts.exam){
+  if(submitted){paintExamResults();finish(true)}
+  else if(Object.keys(picked).length){
+   Object.keys(picked).forEach(function(k){var qi=+k;
+    el.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(b){
+     b.classList.toggle("picked",+b.dataset.o===picked[qi])})});
+   var doneCount=Object.keys(picked).length;
+   var sb=$("#"+opts.id+"-submit");if(sb)sb.disabled=doneCount<questions.length;
+   var cnt=$("#"+opts.id+"-count");
+   if(cnt)cnt.textContent=doneCount+" of "+questions.length+" answered — restored from your last session";
+  }
+ }else if(Object.keys(picked).length){
+  questions.forEach(function(q,qi){if(picked[qi]==null)return;
+   var oi=picked[qi];answered++;if(oi===q[2])correct++;
+   el.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(function(b){var bo=+b.dataset.o;
+    if(bo===q[2])b.classList.add("correct");else if(bo===oi)b.classList.add("wrong");
+    b.disabled=true});
+   var ex=$("#"+opts.id+"-ex-"+qi);
+   ex.className="explain show "+(oi===q[2]?"good":"bad");
+   ex.innerHTML="<strong>"+(oi===q[2]?"✓ Correct. ":"✗ Not quite. ")+"</strong>"+esc(q[3])});
+  if(answered===questions.length)finish(true);
+ }
+}
+/* ================= LESSON ================= */
+function openLesson(id){
+ var w=weekById(id),m=MONTHS[w.month-1],x=WEEK_EXTRA[id]||{};
+ var checks=state.checks[id]||[],rub=state.rubric[id]||[],sess=state.sessions[id]||[];
+ var sessionsHTML=x.sessions?'<h3 class="serif" style="font-size:1.4rem">🗓 Your 3 sessions this week (2 hours each)</h3>'+
+  '<p class="muted">Each session: <strong>30 min teaching · 75 min practice · 15 min review</strong>. Tick a session when you finish it — these ticks are your attendance (27 of 36 needed).</p>'+
+  x.sessions.map(function(sn,i){return '<div class="sessionrow"><h4>Session '+(i+1)+' — '+esc(sn[0])+'</h4>'+
+   '<p><strong>Teach (30 min):</strong> '+esc(sn[1].replace(/^Teach: /,""))+'</p>'+
+   '<p><strong>Practice (75 min):</strong> '+esc(sn[2].replace(/^Practice: /,""))+'</p>'+
+   '<p><strong>Review (15 min):</strong> '+esc(sn[3].replace(/^Review: /,""))+'</p>'+
+   '<label class="check'+(sess[i]?" done":"")+'"><input type="checkbox" data-session="'+i+'"'+(sess[i]?" checked":"")+'><span>Session '+(i+1)+' complete</span></label></div>'}).join(""):"";
+ var extraHTML=(x.example?'<div class="example"><strong>Worked example:</strong> '+esc(x.example)+'</div>':"")+
+  (x.mistakes?'<h3>Common mistakes to avoid</h3><ul>'+x.mistakes.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>":"")+
+  (x.terms?'<h3>Key terms this week</h3><dl class="gloss">'+x.terms.map(function(t){return "<dt>"+esc(t[0])+"</dt><dd>"+esc(t[1])+"</dd>"}).join("")+"</dl>":"");
+ var html='<div class="crumb"><button type="button" class="btn small ghost" id="backMap">← Course map</button>'+
+  '<span class="pill">'+esc(m.title)+' · Week '+w.id+' of 12</span>'+
+  '<span class="pill amber">3 sessions · 6 hours</span><span class="pill">'+esc(w.ebook)+'</span></div>'+
+  '<div class="card"><h2 style="font-size:1.9rem;margin-bottom:4px">Week '+w.id+': '+esc(w.title)+'</h2>'+
+  '<p class="muted" style="margin-top:0">'+esc(w.theme)+'</p>'+
+  '<div class="objectives"><strong>By the end of this week you will be able to:</strong><ul>'+
+  w.objectives.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul></div>'+
+  (w.output?'<p><strong>Weekly output (counts toward 30% of your grade):</strong> '+esc(w.output)+'</p>':"")+
+  sessionsHTML+
+  '<h3 class="serif">🎬 Watch: animated explainer</h3>'+playerHTML(w)+
+  '<figure class="diagram">'+diagramSVG(w.diagram.labels)+'<figcaption>'+esc(w.diagram.caption)+'</figcaption></figure>'+
+  '<div class="theory"><h3 class="serif" style="font-size:1.4rem">📖 Read: the lesson</h3>'+
+  w.theory.map(function(t){return "<h3>"+esc(t[0])+"</h3><p>"+esc(t[1])+"</p>"}).join("")+'</div>'+
+  extraHTML+
+  '<div class="takeaway"><strong>Golden takeaway:</strong> '+esc(w.diagram.caption)+'</div>'+
+  '<div class="rowflex"><button type="button" class="btn" id="completeBtn">'+
+  (state.completed[id]?"✓ Lesson complete — tap to undo":"Mark lesson complete")+'</button>'+
+  '<span class="muted small">Companion reading: '+esc(w.ebook)+' in your AI Foundations &amp; Automation Bundle Ebook.</span></div></div>'+
+  '<div class="card"><h2>🛠 Practical task: '+esc(w.practical.title)+'</h2>'+
+  '<p class="muted">Step by step — tick each step as you finish it. Steps plus the quality rubric below make your weekly-output mark.</p>'+
+  w.practical.steps.map(function(s,i){return '<label class="check'+(checks[i]?" done":"")+'">'+
+   '<input type="checkbox" data-check="'+i+'"'+(checks[i]?" checked":"")+'><span>'+esc(s)+'</span></label>'}).join("")+
+  '<p><label for="noteBox"><strong>'+esc(w.practical.note)+'</strong></label></p>'+
+  '<textarea id="noteBox" placeholder="Write here — saves automatically on this device as you type.">'+esc(state.notes[id]||"")+'</textarea>'+
+  (x.rubric?'<h3>Quality checklist — is my output good enough?</h3>'+
+   x.rubric.map(function(r,i){return '<label class="check'+(rub[i]?" done":"")+'">'+
+    '<input type="checkbox" data-rubric="'+i+'"'+(rub[i]?" checked":"")+'><span>'+esc(r)+'</span></label>'}).join(""):"")+
+  (x.stretch?'<div class="example"><strong>Stretch challenge (fast learners):</strong> '+esc(x.stretch)+'</div>':"")+
+  '</div>'+
+  '<div class="card"><h2>✏️ Week '+w.id+' quiz</h2><p class="muted">Instant feedback on every answer. Score 60% or more to pass the week — retake as often as you like. Quizzes feed the tests mark (20% of your grade).</p>'+
+  '<div id="lessonQuiz"></div></div>'+
+  '<div class="rowflex" style="justify-content:space-between">'+
+  (id>1?'<button type="button" class="btn ghost" id="prevWeek">← Week '+(id-1)+'</button>':"<span></span>")+
+  (id<12?'<button type="button" class="btn" id="nextWeek">Week '+(id+1)+' →</button>'
+        :'<button type="button" class="btn amber" id="goExam">Go to final exam →</button>')+'</div>';
+ $("#view-lesson").innerHTML=html;showView("lesson");
+ wirePlayer(w);
+ $("#backMap").addEventListener("click",function(){renderMap();showView("map")});
+ $("#completeBtn").addEventListener("click",function(){
+  state.completed[id]=!state.completed[id];markActivity();saveState();updateDash();openLesson(id);
+  toast(state.completed[id]?"Lesson complete. Proud of you, Bolajoko.":"Lesson marked not complete.")});
+ document.querySelectorAll("[data-check]").forEach(function(c){c.addEventListener("change",function(){
+  state.checks[id]=state.checks[id]||[];state.checks[id][+c.dataset.check]=c.checked;
+  c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash()})});
+ document.querySelectorAll("[data-session]").forEach(function(c){c.addEventListener("change",function(){
+  state.sessions[id]=state.sessions[id]||[];state.sessions[id][+c.dataset.session]=c.checked;
+  c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash();
+  toast("Attendance: "+sessionsDone()+" of 36 sessions"+(sessionsDone()>=27?" — 75% reached ✓":""))})});
+ document.querySelectorAll("[data-rubric]").forEach(function(c){c.addEventListener("change",function(){
+  state.rubric[id]=state.rubric[id]||[];state.rubric[id][+c.dataset.rubric]=c.checked;
+  c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash()})});
+ $("#noteBox").addEventListener("input",function(e){state.notes[id]=e.target.value;saveStateSoon()});
+ renderQuiz($("#lessonQuiz"),w.quiz,{id:"wq"+id,label:"Week "+id+" quiz score",onDone:function(pct,restored){
+  if(state.quiz[id]==null||pct>state.quiz[id])state.quiz[id]=pct;
+  if(!restored)markActivity();saveState();updateDash();
+  if(!restored&&pct>=60)toast("Week "+id+" quiz passed with "+pct+"%!");
+ }});
+ if(id>1)$("#prevWeek").addEventListener("click",function(){openLesson(id-1)});
+ if(id<12)$("#nextWeek").addEventListener("click",function(){openLesson(id+1)});
+ else $("#goExam").addEventListener("click",function(){renderExam();showView("exam")});
+}
+/* ================= MONTH TEST + FINAL EXAM ================= */
+function openMonthTest(m){
+ var qs=[];WEEKS.filter(function(w){return w.month===m}).forEach(function(w){qs.push(w.quiz[0],w.quiz[2])});
+ $("#view-test").innerHTML='<div class="crumb"><button type="button" class="btn small ghost" id="backMap2">← Course map</button>'+
+  '<span class="pill">Checkpoint test</span></div><div class="card"><h2>'+esc(MONTHS[m-1].title)+' — checkpoint test</h2>'+
+  '<p class="muted">Eight questions drawn from this month\'s weeks, with instant feedback. Aim for 60% or more before moving on. Checkpoint tests feed the tests mark (20% of your grade).</p>'+
+  '<div id="monthQuiz"></div></div>';
+ showView("test");
+ $("#backMap2").addEventListener("click",function(){renderMap();showView("map")});
+ renderQuiz($("#monthQuiz"),qs,{id:"mt"+m,label:"Month "+m+" checkpoint score",onDone:function(pct,restored){
+  if(state.monthTest[m]==null||pct>state.monthTest[m])state.monthTest[m]=pct;
+  if(!restored)markActivity();saveState();updateDash()}});
+}
+function renderExam(){
+ var done=WEEKS.filter(function(w){return moduleDone(w.id)}).length;
+ $("#view-exam").innerHTML='<div class="card"><h2>🏆 Final comprehensive exam</h2>'+
+  '<p>Theory and practical scenarios from all three months — '+FINAL_EXAM.length+' questions. The exam is part of your tests mark (20% of the overall grade); the course pass mark is <strong>60% overall</strong> with 75% attendance and a working capstone. '+
+  'Answer every question, then submit to see your score and explanations. Retakes are allowed; your best score counts.</p>'+
+  '<p class="muted">Weeks completed so far: <strong>'+done+' of 12</strong>. '+
+  (state.final!=null?"Best exam score: <strong>"+state.final+"%</strong> ("+state.finalAttempts+" attempt"+(state.finalAttempts===1?"":"s")+").":"You have not taken the exam yet.")+
+  ' Your certificate unlocks when all 12 weeks are complete, this exam is taken, your overall grade is 60%+, attendance is 27+ of 36 sessions, and your capstone is marked working.</p>'+
+  '<div id="examQuiz"></div></div>';
+ renderQuiz($("#examQuiz"),FINAL_EXAM,{id:"final",exam:true,label:"Final exam score",onDone:function(pct,restored){
+  if(!restored)state.finalAttempts++;
+  if(state.final==null||pct>state.final)state.final=pct;
+  if(!restored)markActivity();saveState();updateDash();
+  if(!restored)toast(pct>=60?"Final exam passed with "+pct+"%! 🎉":"Exam scored "+pct+"% — review and retake, you are close.");
+ }});
+}
+/* ================= CERTIFICATE ================= */
+function renderCert(){
+ var done=WEEKS.filter(function(w){return moduleDone(w.id)}).length;
+ var a=assessment();
+ var unlocked=certReady();
+ var today=state.certDate||new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ var html='<div class="card no-print"><h2>🎓 Your certificate</h2>';
+ if(!unlocked){
+  html+='<p class="muted">Your certificate unlocks when all five pass rules are met:</p>'+
+  '<ul class="locklist">'+
+  '<li>📚 Complete all 12 weeks (lesson read + quiz 60%+)<span class="st">'+done+' / 12 '+(done===12?"✓":"")+'</span></li>'+
+  '<li>🏆 Take the final exam (part of the tests mark)<span class="st">'+(state.final==null?"Not taken":state.final+"% ✓")+'</span></li>'+
+  '<li>🎯 Overall grade at least 60% (outputs 30% · tests 20% · capstone 40% · demo 10%)<span class="st">'+a.overall+'% '+(a.overall>=60?"✓":"")+'</span></li>'+
+  '<li>🗓 Attendance at least 75% — 27 of 36 sessions<span class="st">'+a.sessions+' / 36 '+(a.sessions>=27?"✓":"")+'</span></li>'+
+  '<li>🛠 Capstone marked working in Capstone &amp; Demo<span class="st">'+(state.capstone.working?"Working ✓":"Not yet")+'</span></li></ul>'+
+  assessHTML()+
+  '<button type="button" class="btn" id="certContinue">Continue learning →</button>';
+ }else{
+  html+='<p>🎉 <strong>You earned it, Bolajoko.</strong> Personalise your certificate, then download it or print this page from your browser.</p>'+
+  '<div class="rowflex"><label>Your name<br><input type="text" id="certName" value="'+esc(state.name)+'"></label>'+
+  '<label>Date<br><input type="text" id="certDate" value="'+esc(today)+'"></label>'+
+  '<button type="button" class="btn" id="certDownload">⬇ Download certificate</button></div>';
+ }
+ html+='</div>';
+ if(unlocked){
+  html+='<div class="cert" id="certBox"><p style="letter-spacing:.18em;text-transform:uppercase;color:#0a7372;font-weight:700;margin:0">Certificate of Completion</p>'+
+  '<h2>AI &amp; Automation</h2><p style="margin:0">3-Month Comprehensive Online Training</p>'+
+  '<p class="muted" style="margin:18px 0 0">This is to certify that</p>'+
+  '<div class="name" id="certNameOut">'+esc(state.name)+'</div>'+
+  '<p style="max-width:34em;margin:10px auto">has completed the 12-week, 72-hour AI &amp; Automation training — AI foundations, prompting, writing and media, no-code automation, applied business projects and a tested capstone — with an overall grade of <strong>'+a.overall+'%</strong>, attendance of <strong>'+a.sessions+' of 36 sessions</strong>, and a final examination score of <strong>'+state.final+'%</strong>.</p>'+
+  (state.capstone.choice?'<p class="muted">Capstone: '+esc(state.capstone.choice)+'</p>':"")+
+  '<div class="seal" aria-hidden="true">★</div>'+
+  '<p class="muted" id="certDateOut">'+esc(today)+'</p>'+
+  '<p class="small muted">Golden rule of the course: AI drafts, you verify, you approve — then it sends.</p></div>';
+ }
+ $("#view-certificate").innerHTML=html;
+ if(!unlocked){$("#certContinue").addEventListener("click",function(){$("#continueBtn").click()});return}
+ $("#certName").addEventListener("input",function(e){state.name=e.target.value;saveStateSoon();$("#certNameOut").textContent=e.target.value||"Bolajoko"});
+ $("#certDate").addEventListener("input",function(e){state.certDate=e.target.value;saveStateSoon();$("#certDateOut").textContent=e.target.value});
+ $("#certDownload").addEventListener("click",function(){
+  var name=esc(state.name||"Bolajoko"),date=esc($("#certDate").value);
+  var doc="<!doctype html><html><head><meta charset='utf-8'><title>Certificate — "+name+"</title>"+
+   "<style>body{font-family:Georgia,serif;background:#eef3f6;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}"+
+   ".cert{background:#fff;border:6px double #0e9594;border-radius:10px;padding:50px 40px;text-align:center;max-width:760px;margin:20px;color:#16283c}"+
+   "h1{color:#0b2545}.name{font-size:2.2rem;color:#0a7372;border-bottom:2px solid #d7e2ea;display:inline-block;padding:0 26px 6px}"+
+   ".seal{width:92px;height:92px;margin:18px auto;border-radius:50%;background:#f2b544;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#6b4a05}</style></head><body>"+
+   "<div class='cert'><p style='letter-spacing:.18em;text-transform:uppercase;color:#0a7372;font-weight:700'>Certificate of Completion</p>"+
+   "<h1>AI &amp; Automation</h1><p>3-Month Comprehensive Online Training</p><p>This is to certify that</p>"+
+   "<div class='name'>"+name+"</div>"+
+   "<p>has completed the 12-week, 72-hour AI &amp; Automation training — AI foundations, prompting, writing and media, no-code automation, applied business projects and a tested capstone — with an overall grade of <strong>"+a.overall+"%</strong>, attendance of <strong>"+a.sessions+" of 36 sessions</strong>, and a final examination score of <strong>"+state.final+"%</strong>.</p>"+
+   "<div class='seal'>★</div><p>"+date+"</p><p><em>AI drafts, you verify, you approve — then it sends.</em></p></div></body></html>";
+  download("ai-automation-certificate.html",doc,"text/html");
+  toast("Certificate downloaded — open it in any browser to print.");
+ });
+}
+/* ================= CAPSTONE & DEMO / TOOLS & SETUP ================= */
+function renderCapstone(){
+ var a=assessment();
+ var html='<div class="card"><h2>🛠 Capstone &amp; demo day</h2>'+
+ '<p class="muted">Your capstone is <strong>40%</strong> of your grade and your demo presentation <strong>10%</strong>. Choose one project, plan it here (Week 10), build and test it with users (Week 11), then present it (Week 12). Everything on this page saves automatically.</p>'+
+ '<p><label for="capChoice"><strong>Capstone choice</strong></label><br><select id="capChoice">'+
+ '<option value="">— choose your capstone —</option>'+
+ CAPSTONE_CHOICES.map(function(c){return '<option'+(state.capstone.choice===c?" selected":"")+'>'+esc(c)+'</option>'}).join("")+
+ '</select></p>'+
+ '<div class="grid2">'+
+ '<div><h3>Capstone choices, explained</h3><ul>'+
+ '<li><strong>Customer enquiry system</strong> — form/email → sheet → AI summary and draft → owner approves → reply + log.</li>'+
+ '<li><strong>Social media content pipeline</strong> — ideas → AI drafts from real material → design/video → approval → posting schedule.</li>'+
+ '<li><strong>School or church admin workflow</strong> — attendance, announcements, records and follow-ups with approval.</li>'+
+ '<li><strong>Your own idea</strong> — any frequent, rule-based, low-risk process with a human approval point.</li></ul></div>'+
+ '<div><h3>Pricing &amp; service-offer guidance</h3><ul>'+
+ '<li>Price on value: hours saved and enquiries no longer lost, not on tool names.</li>'+
+ '<li>Charge a setup fee (build + test + guide) plus a small monthly care fee (checks, updates, tool costs).</li>'+
+ '<li>Start on free tool plans; check current limits before promising a client anything.</li>'+
+ '<li>Never promise full autopilot — your approval step is the selling point.</li>'+
+ '<li>Write what is excluded, so scope creep has a fence.</li></ul></div></div></div>'+
+ '<div class="card"><h2>📋 Capstone plan template</h2>'+
+ PLAN_FIELDS.map(function(f){return '<p><label for="plan-'+f[0]+'"><strong>'+esc(f[1])+'</strong></label>'+
+  '<textarea id="plan-'+f[0]+'" data-plan="'+f[0]+'" style="min-height:84px" placeholder="Write here — saves automatically.">'+esc(state.capstonePlan[f[0]]||"")+'</textarea></p>'}).join("")+
+ '</div>'+
+ '<div class="grid2"><div class="card"><h2>Capstone checklist (40%)</h2>'+
+ CAPSTONE_RUBRIC.map(function(r,i){return '<label class="check'+(state.capstone.checks[i]?" done":"")+'">'+
+  '<input type="checkbox" data-capcheck="'+i+'"'+(state.capstone.checks[i]?" checked":"")+'><span>'+esc(r)+'</span></label>'}).join("")+
+ '<label class="check'+(state.capstone.working?" done":"")+'" style="border-color:var(--teal)"><input type="checkbox" id="capWorking"'+(state.capstone.working?" checked":"")+'><span><strong>My capstone is working</strong> — tested end to end (required for the certificate)</span></label>'+
+ '<p class="muted">Capstone mark so far: <strong>'+a.capstone+'%</strong></p></div>'+
+ '<div class="card"><h2>Demo presentation (10%)</h2>'+
+ '<p class="muted">Structure: problem (1 min) → live demo (3 min) → safety rules and results (1 min) → questions. Prepare screenshots as backup if power or data fails.</p>'+
+ DEMO_RUBRIC.map(function(r,i){return '<label class="check'+(state.demo.checks[i]?" done":"")+'">'+
+  '<input type="checkbox" data-democheck="'+i+'"'+(state.demo.checks[i]?" checked":"")+'><span>'+esc(r)+'</span></label>'}).join("")+
+ '<p class="muted">Demo mark so far: <strong>'+a.demo+'%</strong></p></div></div>'+
+ '<div class="card"><h2>Your grade so far</h2>'+assessHTML()+'</div>';
+ $("#view-capstone").innerHTML=html;
+ $("#capChoice").addEventListener("change",function(e){state.capstone.choice=e.target.value;markActivity();saveState();updateDash()});
+ document.querySelectorAll("[data-plan]").forEach(function(t){t.addEventListener("input",function(){
+  state.capstonePlan[t.dataset.plan]=t.value;saveStateSoon()})});
+ document.querySelectorAll("[data-capcheck]").forEach(function(c){c.addEventListener("change",function(){
+  state.capstone.checks[+c.dataset.capcheck]=c.checked;
+  c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash();renderCapstone()})});
+ $("#capWorking").addEventListener("change",function(e){state.capstone.working=e.target.checked;
+  markActivity();saveState();updateDash();renderCapstone();
+  if(e.target.checked)toast("Capstone marked working — one pass rule met ✓")});
+ document.querySelectorAll("[data-democheck]").forEach(function(c){c.addEventListener("change",function(){
+  state.demo.checks[+c.dataset.democheck]=c.checked;
+  c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash();renderCapstone()})});
+}
+function renderTools(){
+ $("#view-tools").innerHTML=
+ '<div class="card"><h2>🧰 Tools for the course</h2>'+
+ '<p class="muted">Start with <strong>Muse</strong> — your tutor and automation partner for this course — then add the other tools as each week needs them. Start with free plans and check current limits before you rely on any tool — free tiers change. One tool per job, learned deeply, beats a pile of apps.</p>'+
+ TOOLS_LIST.map(function(t){return '<div class="sessionrow"><h4>'+esc(t[0])+' — '+esc(t[1])+'</h4><p>'+esc(t[2])+'</p></div>'}).join("")+
+ '</div>'+
+ '<div class="card"><h2>Learner requirements — setup checklist</h2>'+
+ '<p class="muted">Tick each item when it is ready. This checklist saves automatically, like everything else in the portal.</p>'+
+ SETUP_ITEMS.map(function(r,i){return '<label class="check'+(state.setupChecks[i]?" done":"")+'">'+
+  '<input type="checkbox" data-setup="'+i+'"'+(state.setupChecks[i]?" checked":"")+'><span>'+esc(r)+'</span></label>'}).join("")+
+ '<p class="muted">Offline handouts: download the course handbook from Ebooks &amp; Resources and keep your prompt library saved, so a power or data outage never stops a session.</p></div>';
+ document.querySelectorAll("[data-setup]").forEach(function(c){c.addEventListener("change",function(){
+  state.setupChecks[+c.dataset.setup]=c.checked;
+  c.closest(".check").classList.toggle("done",c.checked);markActivity();saveState();updateDash()})});
+}
+/* ================= EBOOKS / PROMPTS / GLOSSARY / HOSTING ================= */
+function renderEbooks(){
+ var rows=WEEKS.map(function(w){return '<li><strong>Week '+w.id+'</strong> '+esc(w.title)+' — <span class="muted">'+esc(w.ebook)+'</span></li>'}).join("");
+ $("#view-ebooks").innerHTML=
+ '<div class="grid2"><div class="card"><span class="pill">Your companion ebook · 32 pages</span>'+
+ '<h2>AI Foundations &amp; Automation Bundle Ebook</h2><p class="muted">The pictorial step-by-step ebook you already downloaded. Every week in this portal points to the matching part and pages, so you can read deeper after each lesson.</p>'+
+ '<p><strong>Parts:</strong> 1 AI Fundamentals (pp. 4–8) · 2 Prompt Engineering (9–12) · 3 Agentic AI (13–17) · 4 AI Tools Stack (18–19) · 5 AI Automation (20–23) · 6 Real-World Applications &amp; Projects (24–28) · 7 Careers &amp; 30-Day Plan (29–30) · Appendix: Prompt Library &amp; Glossary (31–32).</p></div>'+
+ '<div class="card"><span class="pill amber">Your companion workbook · 34 pages</span>'+
+ '<h2>Companion Workbook</h2><p class="muted">Exercises that pair with the ebook. Use it alongside each week\'s practical task here — write by hand there, keep your digital notes and prompt library here.</p>'+
+ '<button type="button" class="btn" id="handbookBtn">⬇ Download course handbook (.md)</button>'+
+ '<p class="small muted">A printable offline handbook of all 12 weeks: schedule, objectives, sessions, outputs, rubrics and capstone checklists.</p></div></div>'+
+ '<div class="card"><h2>Week-by-week reading map</h2><ul>'+rows+'</ul></div>';
+ $("#handbookBtn").addEventListener("click",function(){
+  var md="# AI & Automation — 3-Month Training Handbook\n\n12 weeks · 3 sessions/week · 2 hours/session · 72 hours · no coding. Each session: 30 min teaching, 75 min practice, 15 min review.\n\nAssessment: weekly outputs 30%, tests 20%, capstone 40%, demo 10%. Pass: 60%+ overall, 75% attendance (27/36 sessions), working capstone.\n\nGolden rule: AI drafts, you verify, you approve — then it sends.\n";
+  MONTHS.forEach(function(m){md+="\n## "+m.title+"\n"+m.goal+"\n";
+   WEEKS.filter(function(w){return w.month===m.n}).forEach(function(w){
+    var x=WEEK_EXTRA[w.id]||{};
+    md+="\n### Week "+w.id+": "+w.title+"\n"+w.theme+" ("+w.ebook+")\n\nObjectives:\n"+
+     w.objectives.map(function(o){return "- "+o}).join("\n")+
+     "\n\nWeekly output: "+(w.output||"")+
+     (x.sessions?"\n\nSessions:\n"+x.sessions.map(function(sn,i){return "- [ ] Session "+(i+1)+" "+sn[0]+" | "+sn[1]+" | "+sn[2]+" | "+sn[3]}).join("\n"):"")+
+     "\n\nPractical: "+w.practical.title+"\n"+w.practical.steps.map(function(s){return "- [ ] "+s}).join("\n")+
+     (x.rubric?"\n\nQuality checklist:\n"+x.rubric.map(function(r){return "- [ ] "+r}).join("\n"):"")+
+     (x.stretch?"\n\nStretch: "+x.stretch:"")+"\n";});});
+  md+="\n## Capstone & Demo\nChoices: "+CAPSTONE_CHOICES.join("; ")+".\n\nCapstone checklist:\n"+
+   CAPSTONE_RUBRIC.map(function(r){return "- [ ] "+r}).join("\n")+
+   "\n\nDemo checklist:\n"+DEMO_RUBRIC.map(function(r){return "- [ ] "+r}).join("\n")+"\n";
+  download("ai-automation-course-handbook.md",md,"text/markdown");toast("Handbook downloaded.")});
+}
+function renderPrompts(){
+ $("#view-prompts").innerHTML='<div class="card"><h2>📚 Your prompt library</h2>'+
+ '<p class="muted">Copy-ready prompts, including your own grant prompt pattern from Lesson 5. Tap copy, paste into your AI assistant, add your real details.</p></div>'+
+ PROMPT_LIBRARY.map(function(p,i){return '<div class="card"><div class="month-head"><h3 style="margin:0">'+esc(p.name)+'</h3>'+
+  '<span class="pill">'+esc(p.use)+'</span></div><div class="promptbox" style="margin:14px 0">'+esc(p.text)+'</div>'+
+  '<button type="button" class="btn small" data-copy="'+i+'">Copy prompt</button></div>'}).join("");
+ document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var text=PROMPT_LIBRARY[+b.dataset.copy].text;
+  function done(){toast("Prompt copied — paste it into your AI assistant.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+   ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — long-press the prompt text to copy it.")}ta.remove()}
+ })});
+}
+function renderGlossary(){
+ $("#view-glossary").innerHTML='<div class="card"><h2>📖 Glossary</h2>'+
+ '<p class="muted">Plain-English meanings for every term in the course. Search to filter.</p>'+
+ '<input type="search" id="glossSearch" placeholder="Search terms… e.g. agent" aria-label="Search glossary" style="width:100%">'+
+ '<dl class="gloss" id="glossList"></dl></div>';
+ function draw(q){var list=GLOSSARY.filter(function(g){return !q||(g[0]+" "+g[1]).toLowerCase().indexOf(q.toLowerCase())>=0});
+  $("#glossList").innerHTML=list.length?list.map(function(g){return "<dt>"+esc(g[0])+"</dt><dd>"+esc(g[1])+"</dd>"}).join("")
+   :'<p class="muted">No term matches “'+esc(q)+'” yet.</p>'}
+ draw("");$("#glossSearch").addEventListener("input",function(e){draw(e.target.value)});
+}
+function renderHosting(){
+ $("#view-hosting").innerHTML='<div class="card"><h2>🌐 Host this portal on GitHub Pages</h2>'+
+ '<p class="muted">This portal is one self-contained HTML file — no backend, no external APIs. It works offline after loading, which makes GitHub Pages hosting simple and free.</p>'+
+ '<ol class="steps">'+
+ '<li>Tap <strong>Download portal file</strong> below. You will get a file named <code>index.html</code>.</li>'+
+ '<li>On <strong>github.com</strong>, create a new repository — for example <code>ai-automation-portal</code> (public).</li>'+
+ '<li>In the repository, choose <strong>Add file → Upload files</strong> and upload <code>index.html</code>. Commit the change.</li>'+
+ '<li>Open <strong>Settings → Pages</strong>. Under “Build and deployment”, set Source to <strong>Deploy from a branch</strong>, branch <strong>main</strong>, folder <strong>/ (root)</strong>. Save.</li>'+
+ '<li>Wait a minute, refresh the Pages settings, and GitHub shows your live address — something like <code>https://your-username.github.io/ai-automation-portal/</code>.</li>'+
+ '<li>Open that address on your phone or laptop and bookmark it. To update the portal later, upload a fresh <code>index.html</code> over the old one.</li></ol>'+
+ '<div class="rowflex"><button type="button" class="btn" id="dlPortal">⬇ Download portal file (index.html)</button>'+
+ '<button type="button" class="btn ghost" id="expBtn2">⬇ Export backup</button></div>'+
+ '<p class="small muted">Progress saves automatically in the browser on each copy of the portal. Browser storage is separate for each device and web address, so to carry your current progress to the hosted copy, export a backup here and import it once there from the Course Map — after that, the hosted copy saves automatically too.</p></div>';
+ $("#dlPortal").addEventListener("click",function(){
+  download("index.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html");
+  toast("Portal file downloaded — upload it to GitHub as index.html.")});
+ $("#expBtn2").addEventListener("click",exportProgress);
+}
+/* ================= INIT ================= */
+renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();renderHosting();updateDash();saveState();
+</script>
+</body>
+</html>
