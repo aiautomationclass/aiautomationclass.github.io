@@ -1097,7 +1097,7 @@ function playerHTML(w){
  '<p class="small muted">Animated explainer narrated in our tutor voice — tap Play and listen. The captions carry the full narration too, so you can also read along in silence.</p>';
 }
 function wirePlayer(w){
- var idx=0,playing=false;
+ var idx=0,playing=false,paused=false,finished=false;
  var art=$("#sceneArt"),title=$("#sceneTitle"),cap=$("#sceneCap"),bar=$("#sceneBar"),
      count=$("#sceneCount"),dots=$("#sceneDots"),playBtn=$("#playBtn");
  dots.innerHTML=w.scenes.map(function(_,i){return '<button type="button" data-scene="'+i+'" aria-label="Scene '+(i+1)+'">'+(i+1)+'</button>'}).join("");
@@ -1124,7 +1124,7 @@ function wirePlayer(w){
      if(m.length)return m[0]}
    return en[0]||vs[0]||null}catch(e){return null}}
  function advance(){if(!playing)return;
-   if(idx>=w.scenes.length-1){setPlaying(false);return}
+   if(idx>=w.scenes.length-1){finished=true;paused=false;setPlaying(false);playBtn.textContent="↺ Play again from start";return}
    idx++;draw();speakScene()}
  function speakScene(){
    stopPlayer();
@@ -1150,11 +1150,12 @@ function wirePlayer(w){
    u.onend=fin;u.onerror=fin;
    playerTimer=setTimeout(fin,Math.max(5000,text.length*95));
    try{speechSynthesis.speak(u)}catch(e){fin()}}
- function setPlaying(p){playing=p;playBtn.textContent=p?"⏸ Pause":"▶ Play explainer";stopPlayer();
+ function setPlaying(p){playing=p;playBtn.textContent=p?"⏸ Pause":(paused?"▶ Resume":"▶ Play explainer");stopPlayer();
   if(p)speakScene()}
  playBtn.addEventListener("click",function(){
-   if(!playing&&idx>=w.scenes.length-1)idx=0;
-   draw();setPlaying(!playing)});
+   if(playing){paused=true;setPlaying(false);return}
+   if(finished||!paused){idx=0;finished=false}
+   paused=false;draw();setPlaying(true)});
  if(voiceBtn)voiceBtn.addEventListener("click",function(){
    state.voice=state.voice===false?true:false;saveState();paintVoiceBtn();
    if(playing)speakScene();
@@ -1162,9 +1163,9 @@ function wirePlayer(w){
  paintVoiceBtn();
  if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)
    speechSynthesis.onvoiceschanged=function(){paintVoiceBtn()};
- $("#prevScene").addEventListener("click",function(){setPlaying(false);idx=Math.max(0,idx-1);draw()});
- $("#nextScene").addEventListener("click",function(){setPlaying(false);idx=Math.min(w.scenes.length-1,idx+1);draw()});
- dots.querySelectorAll("button").forEach(function(d){d.addEventListener("click",function(){setPlaying(false);idx=+d.dataset.scene;draw()})});
+ $("#prevScene").addEventListener("click",function(){paused=true;finished=false;setPlaying(false);idx=Math.max(0,idx-1);draw()});
+ $("#nextScene").addEventListener("click",function(){paused=true;finished=false;setPlaying(false);idx=Math.min(w.scenes.length-1,idx+1);draw()});
+ dots.querySelectorAll("button").forEach(function(d){d.addEventListener("click",function(){paused=true;finished=false;setPlaying(false);idx=+d.dataset.scene;draw()})});
  draw();
 }
 /* ================= QUIZ ENGINE ================= */
