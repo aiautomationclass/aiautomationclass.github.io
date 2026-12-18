@@ -1117,12 +1117,7 @@ function wirePlayer(w){
  function paintVoiceBtn(){if(!voiceBtn)return;
    voiceBtn.textContent=state.voice===false?"🔇 Voice off":"🔊 Voice on";
    voiceBtn.setAttribute("aria-pressed",state.voice===false?"false":"true")}
- function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];
-   var en=vs.filter(function(v){return /^en[-_]/i.test(v.lang||"")});
-   var pref=["en-NG","en-GB","en-US"];
-   for(var i=0;i<pref.length;i++){var m=en.filter(function(v){return (v.lang||"").replace("_","-").toLowerCase()===pref[i].toLowerCase()});
-     if(m.length)return m[0]}
-   return en[0]||vs[0]||null}catch(e){return null}}
+ function pickVoice(){return pickFemaleVoice()}
  function advance(){if(!playing)return;
    if(idx>=w.scenes.length-1){finished=true;paused=false;setPlaying(false);playBtn.textContent="↺ Play again from start";return}
    idx++;draw();speakScene()}
@@ -1130,7 +1125,7 @@ function wirePlayer(w){
    stopPlayer();
    if(!playing)return;
    if(!voiceOn()){playerTimer=setTimeout(advance,4200);return}
-   var src="audio3/w"+(w.id<10?"0":"")+w.id+"s"+(idx+1)+".mp3";
+   var src="audio3/w"+(w.id<10?"0":"")+w.id+"s"+(idx+1)+".mp3"+audioVer();
    var au=new Audio(src);window._sceneAudio=au;
    var settled=false;
    function fallback(){if(settled||!playing)return;settled=true;window._sceneAudio=null;speakDevice()}
@@ -1515,6 +1510,20 @@ function stopReadAloud(){var nt=nativeTTS();if(nt)try{nt.stop()}catch(e){}
  if(window.speechSynthesis)try{window.speechSynthesis.cancel()}catch(e){}
  _raActive=false;if(_raBtn)_raBtn.textContent="🔊 Read aloud";_raBtn=null;
  document.querySelectorAll("[data-readaloud]").forEach(function(b){b.textContent="🔊 Read aloud"})}
+function pickFemaleVoice(){try{var vs=speechSynthesis.getVoices()||[];
+  var en=vs.filter(function(v){return /^en([-_]|$)/i.test(v.lang||"")});
+  var pool=en.length?en:vs;if(!pool.length)return null;
+  var fem=["zira","aria","jenny","samantha","google uk english female","hazel","susan","catherine","libby","sonia","natasha","clara","emma","joanna","salli","kimberly","amy","nicole","karen","moira","tessa","veena","fiona","allison","ava","serena","kate","stephanie","michelle","female","woman"];
+  var male=["david","mark","george","ryan","guy","christopher","eric","brian","justin","matthew","daniel","alex","fred","thomas","james","google uk english male","male","man"];
+  function score(v){var n=(v.name||"").toLowerCase(),s=0,i;
+    for(i=0;i<fem.length;i++)if(n.indexOf(fem[i])>=0)s+=100;
+    for(i=0;i<male.length;i++)if(n.indexOf(male[i])>=0)s-=100;
+    var lang=(v.lang||"").replace("_","-").toLowerCase();
+    if(lang==="en-gb")s+=8;else if(lang==="en-ng")s+=7;else if(lang==="en-us")s+=6;
+    else if(lang.indexOf("en")===0)s+=3;
+    if(v.default)s+=1;return s}
+  return pool.slice().sort(function(a,b){return score(b)-score(a)})[0]||null}catch(e){return null}}
+function audioVer(){try{return (location.protocol.indexOf("http")===0||/Electron/i.test(navigator.userAgent))?"?v=107":""}catch(e){return ""}}
 function readAloudText(text,btn){
  var nt=nativeTTS();
  var webOk=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
@@ -1532,7 +1541,9 @@ function readAloudText(text,btn){
   }catch(e){_raActive=false;if(btn)btn.textContent="🔊 Read aloud";
    toast("Read aloud could not start on this device.")}
   return}
- chunks.forEach(function(c,i){var u=new SpeechSynthesisUtterance(c);u.rate=0.98;
+ var fv=pickFemaleVoice();
+ chunks.forEach(function(c,i){var u=new SpeechSynthesisUtterance(c);u.rate=0.98;u.pitch=1;
+  if(fv){u.voice=fv;u.lang=fv.lang}
   if(i===chunks.length-1){u.onend=function(){window.__ttsDone()};u.onerror=function(){window.__ttsDone()}}
   window.speechSynthesis.speak(u)})}
 function wireReadAloud(scope){
