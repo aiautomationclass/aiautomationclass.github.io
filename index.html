@@ -1886,19 +1886,33 @@ var BOOKS=[{"id": "ebook", "title": "AI Foundations & Automation — Ebook", "pd
 function bookById(id){return BOOKS.filter(function(b){return b.id===id})[0]}
 function bookChapterById(cid){for(var i=0;i<BOOKS.length;i++){var b=BOOKS[i];
  for(var j=0;j<b.chapters.length;j++)if(b.chapters[j].id===cid)return{book:b,index:j,chapter:b.chapters[j]}}return null}
-function stopReadAloud(){if(window.speechSynthesis)window.speechSynthesis.cancel();
+var _raActive=false,_raBtn=null;
+function nativeTTS(){try{return (window.AndroidTTS&&typeof AndroidTTS.speak==="function")?AndroidTTS:null}catch(e){return null}}
+window.__ttsDone=function(){_raActive=false;if(_raBtn)_raBtn.textContent="🔊 Read aloud";_raBtn=null;
+ document.querySelectorAll("[data-readaloud]").forEach(function(b){b.textContent="🔊 Read aloud"})};
+function stopReadAloud(){var nt=nativeTTS();if(nt)try{nt.stop()}catch(e){}
+ if(window.speechSynthesis)try{window.speechSynthesis.cancel()}catch(e){}
+ _raActive=false;if(_raBtn)_raBtn.textContent="🔊 Read aloud";_raBtn=null;
  document.querySelectorAll("[data-readaloud]").forEach(function(b){b.textContent="🔊 Read aloud"})}
 function readAloudText(text,btn){
- if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("Read aloud is not supported on this device.");return}
- if(window.speechSynthesis.speaking){stopReadAloud();return}
+ var nt=nativeTTS();
+ var webOk=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+ if(!nt&&!webOk){toast("Read aloud is not supported on this device.");return}
+ if(_raActive||(webOk&&window.speechSynthesis.speaking)){stopReadAloud();return}
  var clean=String(text||"").replace(/\s+/g," ").trim();if(!clean)return;
- var chunks=[],rest=clean;
- while(rest.length>220){var cut=rest.lastIndexOf(". ",220);if(cut<80)cut=rest.lastIndexOf(" ",220);if(cut<80)cut=220;
+ var limit=nt?500:220,chunks=[],rest=clean;
+ while(rest.length>limit){var cut=rest.lastIndexOf(". ",limit);if(cut<80)cut=rest.lastIndexOf(" ",limit);if(cut<80)cut=limit;
   chunks.push(rest.slice(0,cut+1));rest=rest.slice(cut+1).trim()}
  if(rest)chunks.push(rest);
  if(btn)btn.textContent="⏹ Stop reading";
+ _raBtn=btn||null;_raActive=true;
+ if(nt){try{nt.stop();chunks.forEach(function(c){nt.speak(c)});
+   if(typeof nt.isReady==="function"&&!nt.isReady())toast("Preparing the reading voice…");
+  }catch(e){_raActive=false;if(btn)btn.textContent="🔊 Read aloud";
+   toast("Read aloud could not start on this device.")}
+  return}
  chunks.forEach(function(c,i){var u=new SpeechSynthesisUtterance(c);u.rate=0.98;
-  if(i===chunks.length-1)u.onend=function(){if(btn)btn.textContent="🔊 Read aloud"};
+  if(i===chunks.length-1){u.onend=function(){window.__ttsDone()};u.onerror=function(){window.__ttsDone()}}
   window.speechSynthesis.speak(u)})}
 function wireReadAloud(scope){
  (scope||document).querySelectorAll("[data-readaloud]").forEach(function(b){
