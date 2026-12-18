@@ -474,7 +474,7 @@ html[data-theme="light"] .takeaway{background:linear-gradient(135deg,#fdf3d7,#fd
 .tablink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 
 /* theme palettes */
-#paletteBtn{order:-2}#themeBtn{order:-1;margin-left:0}
+#paletteBtn{order:-3}#themeBtn{order:-2;margin-left:0}#syncBtn{order:-1}
 .palette-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 18px;box-shadow:var(--shadow)}
 .palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .palette-grid button{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;min-height:52px;text-align:left}
@@ -553,6 +553,7 @@ html[data-palette]:not([data-palette="dapdek"]) .theory h3::before,html[data-pal
       <a class="tablink" href="level3.html">🎓 Level 3 AI Engineer →</a>
       <button type="button" id="paletteBtn" aria-label="Choose colour theme">🎨 Theme</button>
       <button type="button" id="themeBtn" aria-label="Switch day or night theme">🌙 Night</button>
+      <button type="button" id="syncBtn" aria-label="Sync progress across devices">☁️ Sync</button>
     </div>
   </div>
 </nav>
@@ -567,6 +568,28 @@ html[data-palette]:not([data-palette="dapdek"]) .theory h3::before,html[data-pal
       <button type="button" data-palette="ocean"><span class="sw" style="background:linear-gradient(135deg,#082f49 55%,#0284c7)"></span>Ocean Blue</button>
     </div>
     <p class="muted small">Your choice saves on this device. Use 🌙 Night / ☀️ Day for dark or light reading.</p>
+  </div>
+  <div id="syncPanel" class="palette-panel" hidden>
+    <strong>☁️ Sync progress across devices</strong>
+    <p class="muted small">Optional and off by default. No account, no password — one sync code links your phone, laptop and the online portal. The app still works fully offline; sync only happens when you are online.</p>
+    <div id="syncOff">
+      <p><button type="button" class="btn" id="syncGen">Generate my sync code</button></p>
+      <p class="muted small">Already have a code from another device? Enter it here:</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <input id="syncCodeInput" type="text" placeholder="DAP-XXXX-XXXX" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:170px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;letter-spacing:1px">
+        <button type="button" class="btn" id="syncJoin" style="height:48px">Use this code</button>
+      </div>
+    </div>
+    <div id="syncOnBox" hidden>
+      <p>Your sync code: <strong id="syncCodeShow" style="letter-spacing:1px"></strong>
+      <button type="button" class="btn ghost" id="syncCopy">Copy</button></p>
+      <p class="muted small">Enter this same code on your other device to link it. Keep it private — anyone with the code can see this progress.</p>
+      <p class="muted small" id="syncStatus"></p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="syncNow">Sync now</button>
+        <button type="button" class="btn ghost" id="syncOffBtn">Turn off sync</button>
+      </div>
+    </div>
   </div>
 
 <main class="wrap">
@@ -814,7 +837,7 @@ var STORAGE_KEY="ai-automation-level2-advanced-portal:v1";
 function defaultState(){return {completed:{},quiz:{},monthTest:{},checks:{},notes:{},quizDrafts:{},
  sessions:{},rubric:{},setupChecks:{},capstone:{choice:"",working:false,checks:{}},
  capstonePlan:{},demo:{checks:{}},
- final:null,finalAttempts:0,activity:[],name:"",certDate:"",voice:true,fontScale:1,bonusRead:{},bookRead:{},theme:"",seenGuide:false,palette:"dapdek"}}
+ final:null,finalAttempts:0,activity:[],name:"",certDate:"",voice:true,fontScale:1,bonusRead:{},bookRead:{},theme:"",seenGuide:false,palette:"dapdek",syncCode:"",syncOn:false,updatedAt:0,lastSync:0}}
 function normalizeState(s){
  var d=defaultState();if(!s||typeof s!=="object"||Array.isArray(s))return d;
  ["completed","quiz","monthTest","checks","notes","quizDrafts","sessions","rubric","setupChecks","capstonePlan"].forEach(function(k){
@@ -836,6 +859,10 @@ function normalizeState(s){
  if(s.seenGuide)d.seenGuide=true;
  if(["dapdek","teal","purple","forest","sunset","ocean"].indexOf(s.palette)>=0)d.palette=s.palette;
  if(typeof s.certDate==="string")d.certDate=s.certDate;
+ if(typeof s.syncCode==="string"&&/^DAP-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(s.syncCode))d.syncCode=s.syncCode;
+ d.syncOn=!!s.syncOn&&!!d.syncCode;
+ if(typeof s.updatedAt==="number"&&isFinite(s.updatedAt))d.updatedAt=s.updatedAt;
+ if(typeof s.lastSync==="number"&&isFinite(s.lastSync))d.lastSync=s.lastSync;
  return d}
 var storageOK=true;
 function loadState(){
@@ -847,8 +874,11 @@ var saveTimer=null;
 function setSaveStatus(msg){
  var el=document.getElementById("saveStatus");if(el)el.textContent=msg;
  var el2=document.getElementById("saveStatusMap");if(el2)el2.textContent=msg}
+var syncSuppress=false;
 function saveState(){
+ if(!syncSuppress)state.updatedAt=Date.now();
  try{window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOK=true;
+  if(!syncSuppress&&window.__scheduleSync)window.__scheduleSync();
   setSaveStatus("✓ Progress saved automatically on this device");return true}
  catch(e){storageOK=false;
   setSaveStatus("⚠ Automatic saving is unavailable in this browser — export a backup before closing.");
@@ -1773,6 +1803,102 @@ applyName();
   if(row){row.classList.add("editing");row.classList.remove("saved")}
   if(inp){inp.value=state.name||"";inp.focus()}});})();
 (function(){var t=document.getElementById("toTop");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>600)},{passive:true});t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})})})();
+
+/* ===== Optional progress sync by sync code (dapdek-sync worker) ===== */
+(function(){
+ var SYNC_URL="https://dapdek-sync.dapdekglobalventures.workers.dev";
+ var APP_ID=STORAGE_KEY.indexOf("level2")>=0?"ai-training-2":(STORAGE_KEY.indexOf("level3")>=0?"ai-training-3":"ai-training-1");
+ var ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+ function genCode(){var a=new Uint8Array(8);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)});
+  function part(o){var s="";for(var i=0;i<4;i++)s+=ALPHA[a[o+i]%ALPHA.length];return s}
+  return "DAP-"+part(0)+"-"+part(4)}
+ function payload(){var d=JSON.parse(JSON.stringify(state));delete d.syncCode;delete d.syncOn;delete d.lastSync;return d}
+ function unionObj(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b){if(o[k]==null)o[k]=b[k];
+   else if(typeof o[k]==="number"&&typeof b[k]==="number")o[k]=Math.max(o[k],b[k]);
+   else if(o[k]===true||b[k]===true)o[k]=true}return o}
+ function merge(remote){
+  var local=state, newer=(remote.updatedAt||0)>=(local.updatedAt||0)?remote:local, m=normalizeState(newer);
+  ["completed","quiz","monthTest","checks","rubric","setupChecks","bonusRead","bookRead"].forEach(function(k){
+   m[k]=unionObj(local[k]||{},remote[k]||{})});
+  ["notes","quizDrafts","capstonePlan"].forEach(function(k){var o=unionObj(remote[k]||{},local[k]||{});
+   // newer side wins per note
+   var src=newer===remote?remote:local;for(var key in (src[k]||{}))o[key]=src[k][key];m[k]=o});
+  m.sessions={};var sk={};Object.keys(local.sessions||{}).concat(Object.keys(remote.sessions||{})).forEach(function(k){sk[k]=1});
+  Object.keys(sk).forEach(function(k){var a=(local.sessions||{})[k]||[],b=(remote.sessions||{})[k]||[],o=[];
+   for(var i=0;i<Math.max(a.length,b.length);i++)o[i]=!!(a[i]||b[i]);m.sessions[k]=o});
+  m.capstone.checks=unionObj((local.capstone||{}).checks||{},(remote.capstone||{}).checks||{});
+  m.demo.checks=unionObj((local.demo||{}).checks||{},(remote.demo||{}).checks||{});
+  m.final=Math.max(local.final||0,remote.final||0)||null;
+  m.finalAttempts=Math.max(local.finalAttempts||0,remote.finalAttempts||0);
+  var act={};(local.activity||[]).concat(remote.activity||[]).forEach(function(x){act[x]=1});
+  m.activity=Object.keys(act).sort();
+  if(!m.name)m.name=local.name||remote.name||"";
+  m.syncCode=local.syncCode;m.syncOn=local.syncOn;m.lastSync=local.lastSync;
+  m.updatedAt=Math.max(local.updatedAt||0,remote.updatedAt||0);
+  return m}
+ var busy=false,timer=null;
+ function status(msg){var el=document.getElementById("syncStatus");if(el)el.textContent=msg}
+ function lastSyncText(){return state.lastSync?("Last synced: "+new Date(state.lastSync).toLocaleString()):"Not synced yet on this device."}
+ function paint(){var on=!!(state.syncOn&&state.syncCode);
+  var a=document.getElementById("syncOff"),b=document.getElementById("syncOnBox");
+  if(a)a.hidden=on;if(b)b.hidden=!on;
+  var show=document.getElementById("syncCodeShow");if(show)show.textContent=state.syncCode||"";
+  var btn=document.getElementById("syncBtn");if(btn)btn.textContent=on?"☁️ Sync on":"☁️ Sync";
+  status(lastSyncText())}
+ function rerender(){applyTheme();applyName();
+  ["renderMap","renderCapstone","renderExam","renderTools","renderCert","renderEbooks","renderPrompts","renderGlossary","renderHelp","updateDash"].forEach(function(f){
+   if(typeof window[f]==="function")try{window[f]()}catch(e){}})}
+ function syncNow(manual){
+  if(!state.syncOn||!state.syncCode||busy)return Promise.resolve(false);
+  if(navigator.onLine===false){if(manual)toast("You are offline — sync will happen when you are back online.");return Promise.resolve(false)}
+  busy=true;status("Syncing…");
+  var url=SYNC_URL+"/sync/"+APP_ID+"/"+state.syncCode;
+  return fetch(url).then(function(r){return r.status===404?null:r.json()}).then(function(remote){
+   if(remote&&remote.ok&&remote.data){
+    var merged=merge(normalizeState(remote.data));
+    merged.updatedAt=Math.max(merged.updatedAt,remote.updatedAt||0);
+    var changed=JSON.stringify(payload())!==JSON.stringify((function(){var d=JSON.parse(JSON.stringify(merged));delete d.syncCode;delete d.syncOn;delete d.lastSync;return d})());
+    state=merged;syncSuppress=true;saveState();syncSuppress=false;rerender();
+    if(!changed&&remote.updatedAt>=(state.updatedAt||0)){state.lastSync=Date.now();syncSuppress=true;saveState();syncSuppress=false;
+     busy=false;paint();if(manual)toast("Already up to date ☁️");return true}
+   }
+   state.updatedAt=Math.max(state.updatedAt||0,Date.now());
+   return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({data:payload(),updatedAt:state.updatedAt})}).then(function(r){return r.json()}).then(function(res){
+    busy=false;
+    if(res&&res.ok){state.lastSync=Date.now();syncSuppress=true;saveState();syncSuppress=false;paint();
+     if(manual)toast("Progress synced ☁️");return true}
+    status("Sync did not finish — will retry. "+lastSyncText());
+    if(manual)toast("Sync did not finish. Check your connection and try again.");return false});
+  }).catch(function(){busy=false;status("Sync did not finish — will retry when online. "+lastSyncText());
+   if(manual)toast("Sync did not finish. Check your connection.");return false})}
+ window.__scheduleSync=function(){if(!state.syncOn)return;clearTimeout(timer);
+  timer=setTimeout(function(){syncNow(false)},4000)};
+ window.addEventListener("online",function(){syncNow(false)});
+ var panel=document.getElementById("syncPanel"),btn=document.getElementById("syncBtn");
+ if(btn&&panel)btn.addEventListener("click",function(){panel.hidden=!panel.hidden;paint();
+  if(!panel.hidden)panel.scrollIntoView({behavior:"smooth",block:"nearest"})});
+ var gen=document.getElementById("syncGen");
+ if(gen)gen.addEventListener("click",function(){state.syncCode=genCode();state.syncOn=true;saveState();paint();
+  toast("Sync on ☁️ Your code: "+state.syncCode);syncNow(true)});
+ var join=document.getElementById("syncJoin");
+ if(join)join.addEventListener("click",function(){
+  var v=(document.getElementById("syncCodeInput").value||"").trim().toUpperCase();
+  if(!/^DAP-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(v)){toast("That code does not look right — format DAP-XXXX-XXXX.");return}
+  state.syncCode=v;state.syncOn=true;saveState();paint();toast("Sync on ☁️ Linking this device…");syncNow(true)});
+ var now=document.getElementById("syncNow");
+ if(now)now.addEventListener("click",function(){syncNow(true)});
+ var off=document.getElementById("syncOffBtn");
+ if(off)off.addEventListener("click",function(){state.syncOn=false;saveState();paint();
+  toast("Sync turned off. Progress stays on this device.")});
+ var copy=document.getElementById("syncCopy");
+ if(copy)copy.addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(state.syncCode).then(function(){toast("Sync code copied.")});
+  else toast("Your code: "+state.syncCode)});
+ paint();
+ if(state.syncOn)setTimeout(function(){syncNow(false)},800);
+})();
+
 renderMap();renderCapstone();renderExam();renderTools();renderCert();renderEbooks();renderPrompts();renderGlossary();renderHelp();updateDash();saveState();
 </script>
 <button type="button" id="toTop" aria-label="Back to top">↑</button>
